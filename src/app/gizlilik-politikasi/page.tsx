@@ -18,7 +18,7 @@ export default function GizlilikPolitikasiPage() {
         <Breadcrumb items={[{ name: "Gizlilik Politikası" }]} />
       </div>
 
-      <main className="py-12 lg:py-16 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-8">
           
           <div className="space-y-4">
@@ -87,7 +87,7 @@ export default function GizlilikPolitikasiPage() {
           </article>
 
         </div>
-      </main>
+      </section>
     </div>
   )
 }

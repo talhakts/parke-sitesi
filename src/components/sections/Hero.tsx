@@ -21,7 +21,7 @@ export function Hero({
   title = "İstanbul", 
   highlight = "Parke Döşeme", 
   subtitle = "ve Parke Ustası Hizmeti",
-  description = "İstanbul Anadolu Yakası, Gebze ve tüm İstanbul genelinde uzman usta işçiliği ile laminat parke döşeme, süpürgelik montajı ve zemin tamiri çözümleri. Lazer metre ile yerinde ücretsiz keşif fırsatı.",
+  description = "Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Gebze genelinde uzman parke ustası işçiliği ile laminat parke döşeme, süpürgelik montajı ve parke tamiri. Lazer metre ile yerinde ücretsiz keşif.",
   imageAlt = "İstanbul parke ustası profesyonel parke döşeme hizmeti",
   customH1
 }: HeroProps) {
@@ -117,7 +117,7 @@ export function Hero({
                   <Ruler className="w-8 h-8" />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-foreground">Ücretsiz Keşif Fırsatı</h3>
+              <p className="text-2xl font-bold text-foreground">Ücretsiz Keşif Fırsatı</p>
               <p className="text-foreground/70">
                 Evinize veya iş yerinize gelip alanınızı lazer metreyle ölçüyor, zemin düzlüğünü inceliyor ve şeffaf işçilik teklifinizi hazırlıyoruz.
               </p>

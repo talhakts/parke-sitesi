@@ -10,23 +10,32 @@ import { districts } from "@/lib/districts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "İstanbul Parke Ustası | Laminat Parke Döşeme – Parke Ustam",
-  description: "İstanbul Anadolu Yakası başta olmak üzere tüm İstanbul ve Kocaeli bölgesinde uzman laminat parke döşeme, süpürgelik montajı ve parke tamiri hizmeti. Ücretsiz keşif için arayın.",
+  title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
+  description: "Pendik, Kartal ve İstanbul Anadolu & Avrupa Yakası'nda uzman parke ustası. Laminat parke döşeme, süpürgelik montajı ve parke tamiri için ücretsiz keşif.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "İstanbul Parke Ustası | Laminat Parke Döşeme – Parke Ustam",
-    description: "İstanbul genelinde ve Anadolu Yakası'nda uzman işçilikle profesyonel laminat parke döşeme, süpürgelik montajı ve zemin çözümleri.",
+    title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
+    description: "Pendik, Kartal, İstanbul Anadolu ve Avrupa Yakası genelinde uzman işçilikle laminat parke döşeme, süpürgelik montajı ve parke tamiri.",
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "İstanbul Parke Ustası - Laminat Parke Döşeme ve Süpürgelik Montajı",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "İstanbul Parke Ustası | Laminat Parke Döşeme – Parke Ustam",
-    description: "İstanbul genelinde ve Anadolu Yakası'nda uzman işçilikle profesyonel laminat parke döşeme, süpürgelik montajı ve zemin çözümleri.",
+    title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
+    description: "Pendik, Kartal, İstanbul Anadolu ve Avrupa Yakası genelinde uzman işçilikle laminat parke döşeme, süpürgelik montajı ve parke tamiri.",
+    images: ["/images/hero-bg.webp"],
   },
   verification: {
     google: "nxNAelE9Xq4PEkBsAt_2pd6MJv2gfB8jfbX00f1LKeg",
@@ -38,12 +47,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const anadoluDistricts = districts
+    .filter((d) => d.region === "Anadolu Yakası")
+    .sort((a, b) => {
+      const order = ["pendik", "kartal", "maltepe", "tuzla", "kadikoy", "atasehir", "umraniye"];
+      const ia = order.indexOf(a.slug);
+      const ib = order.indexOf(b.slug);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.name.localeCompare(b.name, "tr");
+    });
+  const avrupaDistricts = districts.filter((d) => d.region === "Avrupa Yakası");
+  const kocaeliDistricts = districts.filter((d) => ["gebze", "darica", "cayirova"].includes(d.slug));
+
   const allAreas = [
-    "İstanbul",
+    "Pendik, İstanbul",
+    "Kartal, İstanbul",
     "İstanbul Anadolu Yakası",
     "İstanbul Avrupa Yakası",
-    "Kocaeli",
-    ...districts.map((d) => `${d.name}, ${d.region === "Kocaeli" ? "Kocaeli" : "İstanbul"}`)
+    "İstanbul",
+    ...anadoluDistricts
+      .filter((d) => d.slug !== "pendik" && d.slug !== "kartal")
+      .map((d) => `${d.name}, İstanbul`),
+    ...avrupaDistricts.map((d) => `${d.name}, İstanbul`),
+    ...kocaeliDistricts.map((d) => `${d.name}, Kocaeli`),
   ];
 
   const structuredData = {
@@ -54,11 +82,22 @@ export default function RootLayout({
         "@id": `${siteConfig.url}/#business`,
         "name": siteConfig.name,
         "url": siteConfig.url,
+        "logo": `${siteConfig.url}/icon.svg`,
         "image": `${siteConfig.url}/images/hero-bg.webp`,
         "telephone": siteConfig.phoneRaw,
         "email": siteConfig.email,
         "priceRange": "₺₺",
-        "areaServed": allAreas.slice(0, 25),
+        "areaServed": allAreas,
+        "knowsAbout": [
+          "Parke Ustası",
+          "Laminat Parke Döşeme",
+          "Süpürgelik Montajı",
+          "Parke Tamiri",
+          "Eski Parke Sökümü",
+          "SPC ve LVT Zemin Kaplama",
+          "Yerden Isıtmalı Parke Döşeme",
+          "Masif Parke ve Sistre Cila"
+        ],
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -73,7 +112,7 @@ export default function RootLayout({
         "@id": `${siteConfig.url}/#website`,
         "url": siteConfig.url,
         "name": siteConfig.name,
-        "description": "İstanbul parke ustası ve profesyonel parke döşeme hizmetleri",
+        "description": "Pendik, Kartal ve İstanbul genelinde parke ustası ve profesyonel laminat parke döşeme hizmetleri",
         "publisher": {
           "@id": `${siteConfig.url}/#business`
         },

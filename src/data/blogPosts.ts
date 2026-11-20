@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-10",
     readTime: "5 dk okuma",
     category: "Bakım & Tamir",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "Laminat parkelerde en sık karşılaşılan kabarma, şişme ve bombe yapma sorunlarının nedenleri ve doğru genleşme payı (dilatasyon) teknikleri.",
     sections: [
       {
@@ -78,7 +78,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-18",
     readTime: "6 dk okuma",
     category: "Malzeme Rehberi",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "Mutfak, salon ve ıslak hacimler için laminat ile %100 suya dayanıklı SPC vinil zeminlerin dayanıklılık, ısı yalıtımı ve maliyet karşılaştırması.",
     sections: [
       {
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-25",
     readTime: "4 dk okuma",
     category: "Teknik Bilgi",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "Yerden ısıtmalı zeminlerde kullanılacak parke kalınlığı, folyolu şilte tipi ve ilk çalıştırmada dikkat edilmesi gereken termal kurallar.",
     sections: [
       {
@@ -144,7 +144,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-03-01",
     readTime: "5 dk okuma",
     category: "Uygulama",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "Evinizi boşaltmadan oda oda eşya kaydırarak parke yenileme süreci, toz önlemleri ve işçilik detayları.",
     sections: [
       {
@@ -174,7 +174,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-03-08",
     readTime: "4 dk okuma",
     category: "Tasarım & Seçim",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "V kanallı derzli parkelerin estetik ve dayanıklılık avantajları, temizlik kolaylığı ve derzsiz parkelerle karşılaştırması.",
     sections: [
       {
@@ -205,7 +205,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-03-15",
     readTime: "6 dk okuma",
     category: "Fiyat Rehberi",
-    draft: true, // TODO(sahibi onaylayınca false yapacak)
+    draft: false,
     excerpt: "Laminat parke m² işçilik fiyatları, süpürgelik tül metresi, eski zemin sökümü ve eşya durumunun toplam bütçeye etkisi.",
     sections: [
       {

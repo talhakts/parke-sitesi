@@ -33,12 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ilce } = await params;
   const district = getDistrictBySlug(ilce);
 
-  if (!district) {
+  if (!district || district.region === 'Kocaeli') {
     return {};
   }
 
-  const title = `${district.name} Parke Ustası | Laminat Parke & Süpürgelik`;
-  const description = `${district.name} genelinde laminat parke döşeme, süpürgelik montajı ve zemin tamiri. Usta işçiliği, şeffaf fiyatlar ve yerinde ücretsiz keşif için hemen arayın.`;
+  const info = getDistrictInfo(ilce);
+  const title = info?.metaTitle || `${district.name} Parke Ustası | Laminat Parke & Süpürgelik`;
+  const description = info?.metaDescription || `${district.name} genelinde laminat parke döşeme, süpürgelik montajı ve parke tamiri. Usta işçiliği, şeffaf fiyatlar ve yerinde ücretsiz keşif için hemen arayın.`;
 
   const isIndexable = isDistrictIndexable(district.slug);
 
@@ -59,11 +60,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parke Ustam",
       locale: "tr_TR",
       type: "website",
+      images: [
+        {
+          url: "/images/hero-bg.webp",
+          width: 1200,
+          height: 630,
+          alt: `${district.name} Parke Ustası ve Laminat Parke Döşeme`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: ["/images/hero-bg.webp"],
     },
   };
 }
@@ -72,7 +82,7 @@ export default async function DistrictPage({ params }: Props) {
   const { ilce } = await params;
   const district = getDistrictBySlug(ilce);
 
-  if (!district) {
+  if (!district || district.region === 'Kocaeli') {
     notFound();
   }
 
@@ -153,6 +163,8 @@ export default async function DistrictPage({ params }: Props) {
     </h1>
   );
 
+  const heroDescription = `${district.name} ve çevresinde (${district.region}) uzman parke ustası kadromuzla laminat parke döşeme, 45° gönye lake süpürgelik montajı, eski parke sökümü ve parke tamiri hizmeti. Lazer metre ile yerinde ücretsiz keşif.`;
+
   return (
     <div className="flex flex-col w-full">
       <script
@@ -164,7 +176,7 @@ export default async function DistrictPage({ params }: Props) {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'İstanbul', href: '/' },
+          { name: 'İstanbul', href: '/#bolgeler' },
           { name: `${district.name} Parke Ustası` }
         ]} />
       </div>
@@ -172,15 +184,15 @@ export default async function DistrictPage({ params }: Props) {
       <Hero 
         imageAlt={`${district.name} parke ustası laminat parke döşeme istanbul`}
         customH1={h1Heading}
-        description={info.intro}
+        description={heroDescription}
       />
       <TrustBadges />
       <Services />
       <DistrictContent district={info} />
       <PriceCalculator />
       <WhyUs />
-      <Gallery districtName={district.name} />
-      <Testimonials />
+      <Gallery districtName={district.name} districtSlug={district.slug} />
+      <Testimonials districtName={district.name} />
       <Contact initialDistrict={`${district.name} (İstanbul)`} />
     </div>
   );

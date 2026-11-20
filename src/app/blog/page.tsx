@@ -19,7 +19,7 @@ export default function BlogIndexPage() {
         <Breadcrumb items={[{ name: "Blog & Zemin Rehberi" }]} />
       </div>
 
-      <main className="py-12 lg:py-16 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-12">
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -82,7 +82,7 @@ export default function BlogIndexPage() {
           </div>
 
         </div>
-      </main>
+      </section>
     </div>
   )
 }

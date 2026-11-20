@@ -1,16 +1,17 @@
 import { MetadataRoute } from 'next';
 import { districts } from '@/lib/districts';
 import { isDistrictIndexable } from '@/lib/districtData';
+import { blogPosts } from '@/data/blogPosts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.parkeustam.com';
-  const lastUpdated = new Date('2026-03-15T00:00:00.000Z');
+  const lastUpdated = new Date('2026-11-20T00:00:00.000Z');
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: lastUpdated,
-      changeFrequency: 'monthly',
+      changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
@@ -77,20 +78,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/aydinlatma-metni`,
       lastModified: lastUpdated,
       changeFrequency: 'yearly',
-      priority: 0.4,
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/gizlilik-politikasi`,
       lastModified: lastUpdated,
       changeFrequency: 'yearly',
-      priority: 0.4,
+      priority: 0.3,
     },
   ];
 
+  const topPriorityDistricts = ['pendik', 'kartal'];
   const priorityAsianDistricts = [
-    'pendik', 'kartal', 'maltepe', 'tuzla', 'kadikoy',
-    'umraniye', 'atasehir', 'sancaktepe', 'sultanbeyli',
-    'cekmekoy', 'uskudar'
+    'maltepe', 'tuzla', 'kadikoy', 'umraniye', 'atasehir',
+    'sancaktepe', 'sultanbeyli', 'cekmekoy', 'uskudar', 'beykoz'
   ];
 
   // Sadece indexable: true olan ilçeler sitemap'e dahil edilir
@@ -99,22 +100,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const districtUrls: MetadataRoute.Sitemap = indexableDistricts.map((district) => {
     const isIstanbul = district.region !== 'Kocaeli';
     const regionPath = isIstanbul ? 'istanbul' : 'kocaeli';
-    const isPendik = district.slug === 'pendik';
+    const isTopPriority = topPriorityDistricts.includes(district.slug);
     const isPriorityAsian = priorityAsianDistricts.includes(district.slug);
 
-    let priority = 0.7;
+    let priority = 0.75;
     let changeFreq: 'weekly' | 'monthly' = 'monthly';
 
-    if (isPendik) {
+    if (isTopPriority) {
       priority = 0.95;
       changeFreq = 'weekly';
     } else if (isPriorityAsian) {
       priority = 0.9;
       changeFreq = 'weekly';
     } else if (isIstanbul) {
-      priority = 0.8;
+      priority = 0.85;
       changeFreq = 'monthly';
-    } else if (district.slug === 'gebze') {
+    } else if (['gebze', 'darica', 'cayirova'].includes(district.slug)) {
       priority = 0.85;
       changeFreq = 'weekly';
     }
@@ -127,8 +128,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // Yayındaki blog yazıları sitemap'e dahil edilir
+  const blogUrls: MetadataRoute.Sitemap = blogPosts
+    .filter((post) => !post.draft)
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(`${post.date}T00:00:00.000Z`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+    }));
+
   return [
     ...staticRoutes,
     ...districtUrls,
+    ...blogUrls,
   ];
 }

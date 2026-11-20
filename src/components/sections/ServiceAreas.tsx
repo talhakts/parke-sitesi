@@ -8,8 +8,27 @@ import Link from 'next/link'
 import { districts } from '@/lib/districts'
 
 export function ServiceAreas() {
-  const avrupa = districts.filter(d => d.region === "Avrupa Yakası");
-  const anadolu = districts.filter(d => d.region === "Anadolu Yakası");
+  const anadoluOrder = [
+    "pendik", "kartal", "maltepe", "tuzla", "kadikoy", "atasehir",
+    "umraniye", "sancaktepe", "sultanbeyli", "cekmekoy", "uskudar", "beykoz", "sile", "adalar"
+  ];
+  const avrupaOrder = [
+    "besiktas", "sisli", "bakirkoy", "sariyer", "basaksehir", "beylikduzu",
+    "kucukcekmece", "bahcelievler", "avcilar", "fatih", "eyupsultan", "kagithane", "beyoglu", "zeytinburnu"
+  ];
+
+  const sortByOrder = (list: typeof districts, order: string[]) =>
+    [...list].sort((a, b) => {
+      const ia = order.indexOf(a.slug);
+      const ib = order.indexOf(b.slug);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.name.localeCompare(b.name, "tr");
+    });
+
+  const anadolu = sortByOrder(districts.filter(d => d.region === "Anadolu Yakası"), anadoluOrder);
+  const avrupa = sortByOrder(districts.filter(d => d.region === "Avrupa Yakası"), avrupaOrder);
   const kocaeli = districts.filter(d => d.region === "Kocaeli");
 
   return (
@@ -27,19 +46,31 @@ export function ServiceAreas() {
               Hizmet <span className="text-primary">Bölgelerimiz</span>
             </h2>
             <p className="text-lg text-foreground/70 max-w-lg">
-              İstanbul&apos;un tüm ilçelerinde (Anadolu ve Avrupa Yakası) ve Kocaeli bölgelerinde profesyonel parke döşeme hizmeti sunuyoruz.
+              Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Kocaeli (Gebze, Darıca, Çayırova) genelinde profesyonel parke ustası ve parke döşeme hizmeti sunuyoruz.
             </p>
             
-            <div className="space-y-6 pt-4 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
+            <div className="space-y-6 pt-4 max-h-[420px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
               <div>
-                <h3 className="font-semibold text-lg mb-3 text-primary">İstanbul Anadolu Yakası</h3>
+                <h3 className="font-semibold text-lg mb-3 text-primary">İstanbul Anadolu Yakası (Öncelikli Bölge)</h3>
                 <div className="flex flex-wrap gap-2">
-                  {anadolu.map((district, idx) => (
-                    <Link href={`/istanbul/${district.slug}`} key={idx} className="flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors">
-                      <MapPin className="w-3 h-3 shrink-0" />
-                      <span>{district.name}</span>
-                    </Link>
-                  ))}
+                  {anadolu.map((district, idx) => {
+                    const isTop = district.slug === "pendik" || district.slug === "kartal";
+                    return (
+                      <Link
+                        href={`/istanbul/${district.slug}`}
+                        key={idx}
+                        title={`${district.name} Parke Ustası`}
+                        className={`flex items-center gap-1 text-sm px-3 py-1.5 rounded-full transition-colors border ${
+                          isTop
+                            ? "bg-primary/10 border-primary/50 text-primary font-semibold hover:bg-primary hover:text-primary-foreground"
+                            : "bg-background border-border hover:border-primary hover:text-primary"
+                        }`}
+                      >
+                        <MapPin className="w-3 h-3 shrink-0" />
+                        <span>{district.name}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
               
@@ -47,7 +78,12 @@ export function ServiceAreas() {
                 <h3 className="font-semibold text-lg mb-3 text-primary">İstanbul Avrupa Yakası</h3>
                 <div className="flex flex-wrap gap-2">
                   {avrupa.map((district, idx) => (
-                    <Link href={`/istanbul/${district.slug}`} key={idx} className="flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors">
+                    <Link
+                      href={`/istanbul/${district.slug}`}
+                      key={idx}
+                      title={`${district.name} Parke Ustası`}
+                      className="flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors"
+                    >
                       <MapPin className="w-3 h-3 shrink-0" />
                       <span>{district.name}</span>
                     </Link>
@@ -59,7 +95,12 @@ export function ServiceAreas() {
                 <h3 className="font-semibold text-lg mb-3 text-primary">Kocaeli & Çevresi</h3>
                 <div className="flex flex-wrap gap-2">
                   {kocaeli.map((district, idx) => (
-                    <Link href={`/kocaeli/${district.slug}`} key={idx} className="flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors">
+                    <Link
+                      href={`/kocaeli/${district.slug}`}
+                      key={idx}
+                      title={`${district.name} Parke Ustası`}
+                      className="flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors"
+                    >
                       <MapPin className="w-3 h-3 shrink-0" />
                       <span>{district.name}</span>
                     </Link>

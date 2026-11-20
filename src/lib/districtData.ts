@@ -24,10 +24,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "kadikoy",
     name: "Kadıköy",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Moda ve Fenerbahçe'nin tarihi ve yüksek tavanlı apartmanlarında ses yalıtımlı şilte ve gönye süpürgelik; sahil şeridinde neme dirençli parkeler.",
-    neighborhoods: ['Caferağa (Moda)', 'Fenerbahçe', 'Caddebostan', 'Suadiye', 'Bostancı', 'Erenköy', 'Göztepe', 'Kozyatağı', 'Feneryolu', 'Acıbadem', 'Rasimpaşa'],
+    indexable: true,
+    verified: true,
+    metaTitle: "Kadıköy Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Kadıköy Moda, Caddebostan, Suadiye, Bostancı ve Göztepe'de parke ustası. Laminat parke döşeme, lake süpürgelik ve parke tamiri için ücretsiz keşif.",
+    housingNotes: "Moda ve Fenerbahçe'nin tarihi ve yüksek tavanlı apartmanlarında ses yalıtımlı şilte ve 45° gönye lake süpürgelik; sahil şeridinde neme dirençli AC4/32. sınıf parkeler.",
+    neighborhoods: ['Caferağa (Moda)', 'Fenerbahçe', 'Caddebostan', 'Suadiye', 'Bostancı', 'Erenköy', 'Göztepe', 'Kozyatağı', 'Feneryolu', 'Acıbadem', 'Rasimpaşa', 'Sahrayıcedit'],
     intro: "Kadıköy'ün tarihi apartmanlarından sahil şeridindeki modern rezidanslarına kadar tüm konut tiplerinde uzman zemin çözümleri sunuyoruz. Moda, Caddebostan, Suadiye ve Fenerbahçe gibi nem ve yoğun kullanıma maruz kalan bölgelerde yüksek dayanımlı laminat ve lamine parke montajı yapıyoruz. Kadıköy parke ustası arayışınızda saha tecrübemizle titiz işçilik ve doğru montaj sağlıyoruz.",
     neighbors: [
       { name: "Üsküdar", slug: "uskudar", region: "istanbul" },
@@ -58,8 +60,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "uskudar",
     name: "Üsküdar",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Üsküdar Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Üsküdar Çengelköy, Altunizade, Acıbadem, Beylerbeyi ve Kuzguncuk'ta parke ustası. Neme dayanıklı laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
+    housingNotes: "Kuzguncuk ve Beylerbeyi'ndeki köklü apartmanlarda kapı kotunu bozmayan hassas montaj ve akustik şilte; Altunizade ve Çengelköy sitelerinde derzli laminat uygulamaları.",
+    neighborhoods: ['Altunizade', 'Çengelköy', 'Beylerbeyi', 'Kuzguncuk', 'Acıbadem', 'Bulgurlu', 'Ünalan', 'Kısıklı', 'Salacak', 'Mimar Sinan', 'Valide-i Atik'],
     intro: "Üsküdar'ın köklü semtleri olan Kuzguncuk, Çengelköy, Beylerbeyi ve Altunizade'de ahşap zemin sıcaklığını modern parke çözümleriyle buluşturuyoruz. Boğaz hattının neme duyarlı havasına uygun 1. sınıf laminat ve masif parke seçeneklerimizle evlerinize estetik katıyoruz. Üsküdar parke döşeme hizmetimizle zeminlerinizi kusursuz ve uzun ömürlü hale getiriyoruz.",
     neighbors: [
       { name: "Kadıköy", slug: "kadikoy", region: "istanbul" },
@@ -87,9 +93,11 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "atasehir",
     name: "Ataşehir",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Batı Ataşehir ve finans merkezi rezidanslarında akustik ses yalıtımlı AC4/AC5 parke; İçerenköy konutlarında zemin düzeltme.",
+    indexable: true,
+    verified: true,
+    metaTitle: "Ataşehir Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Ataşehir Batı Ataşehir, İçerenköy, Barbaros ve Küçükbakkalköy'de parke ustası. Yerden ısıtma uyumlu laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
+    housingNotes: "Batı Ataşehir ve finans merkezi rezidanslarında akustik ses yalıtımlı AC4/AC5 parke ve yerden ısıtma şiltesi; İçerenköy ve Kayışdağı konutlarında şap kontrolü ve zemin düzeltme.",
     neighborhoods: ['Atatürk', 'Barbaros', 'Küçükbakkalköy', 'İçerenköy', 'Kayışdağı', 'İnönü', 'Mevlana', 'Örnek', 'Esatpaşa', 'Yeniçamlıca'],
     intro: "Ataşehir'in modern kuleleri, site içi lüks daireleri ve kurumsal ofisleri için dayanıklı ve estetik parke uygulamaları gerçekleştiriyoruz. Batı Ataşehir, İçerenköy ve Küçükbakkalköy bölgelerinde yoğun yaya trafiğine ve yerden ısıtma sistemlerine tam uyumlu zeminler hazırlıyoruz. Ataşehir parke ustası ekibimiz, taahhüt edilen sürede temiz ve kusursuz teslimat sunar.",
     neighbors: [
@@ -118,10 +126,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "maltepe",
     name: "Maltepe",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Bağdat Caddesi uzantısındaki sahil dairelerinde lake süpürgelikli lüks laminat; Zümrütevler ve tepelik bölgelerde şap kot farkı tesviyesi.",
-    neighborhoods: ['Bağlarbaşı', 'Yalı', 'Feyzullah', 'Altayçeşme', 'İdealtepe', 'Küçükyalı', 'Çınar', 'Zümrütevler', 'Başıbüyük', 'Gülsuyu', 'Aydınevler'],
+    indexable: true,
+    verified: true,
+    metaTitle: "Maltepe Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Maltepe Küçükyalı, İdealtepe, Altayçeşme, Bağlarbaşı ve Zümrütevler'de parke ustası. Laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
+    housingNotes: "Bağdat Caddesi uzantısındaki sahil dairelerinde lake süpürgelikli derzli laminat; Zümrütevler ve Başıbüyük hattında şap kot farkı tesviyesi ve nem bariyerli şilte.",
+    neighborhoods: ['Bağlarbaşı', 'Yalı', 'Feyzullah', 'Altayçeşme', 'İdealtepe', 'Küçükyalı', 'Çınar', 'Zümrütevler', 'Başıbüyük', 'Gülsuyu', 'Aydınevler', 'Cevizli'],
     intro: "Maltepe sahil hattından Başıbüyük ve Zümrütevler sırtlarına kadar tüm konut ve iş yerlerinde profesyonel parke döşeme yapıyoruz. Küçükyalı, İdealtepe ve Altayçeşme'deki daire yenilemelerinde şık renk kartelaları ve kaliteli süpürgeliklerle evinizi dönüştürüyoruz. Maltepe parke ustası kadromuz uzman tecrübesiyle her metrekarede özenli işçilik sunmaktadır.",
     neighbors: [
       { name: "Kadıköy", slug: "kadikoy", region: "istanbul" },
@@ -149,26 +159,105 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "kartal",
     name: "Kartal",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Kordonboyu sahil şeridinde deniz nemi bariyerli zeminler; Soğanlık, Karlıktepe ve Yakacık hattında kentsel dönüşümle yenilenen modern apartman daireleri.",
-    neighborhoods: ['Kordonboyu', 'Atalar', 'Petrol İş', 'Karlıktepe', 'Soğanlık Yeni', 'Soğanlık Orta', 'Uğur Mumcu', 'Cevizli', 'Çavuşoğlu', 'Yakacık'],
-    intro: "Kartal'ın kentsel dönüşümle yenilenen modern projelerinde ve sahil sitelerinde yüksek standartlı laminat parke uygulamaları yürütüyoruz. Soğanlık, Uğur Mumcu, Atalar ve Rahmanlar semtlerinde her bütçeye uygun dayanıklı zemin seçenekleri hazırlıyoruz. Kartal parke döşeme hizmetimizle evinizi kısa sürede sıcak ve prestijli bir görünüme kavuşturuyoruz.",
+    indexable: true,
+    verified: true,
+    metaTitle: "Kartal Parke Ustası | Laminat Parke ve Süpürgelik",
+    metaDescription: "Kartal Kordonboyu, Soğanlık, Yakacık, Cevizli ve Atalar'da uzman parke ustası. Laminat parke döşeme, lake süpürgelik ve parke tamiri için ücretsiz keşif.",
+    customH1Text: "Kartal Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Kordonboyu ve Atalar sahil şeridinde deniz nemine karşı buhar bariyerli şilte ve parafin korumalı derzli parke; Soğanlık, Karlıktepe, Cevizli ve Yakacık hattında kentsel dönüşümle yenilenen yeni nesil sitelerde akustik şilte ve 8–10 cm lake süpürgelik uygulamaları.",
+    neighborhoods: [
+      'Kordonboyu', 'Atalar', 'Petrol İş', 'Karlıktepe', 'Soğanlık Yeni', 'Soğanlık Orta',
+      'Uğur Mumcu', 'Cevizli', 'Çavuşoğlu', 'Yakacık Yeni', 'Yakacık Çarşı', 'Hürriyet',
+      'Esentepe', 'Orhantepe', 'Topselvi', 'Yalı'
+    ],
+    intro: "Kartal'ın Kordonboyu sahil hattından Soğanlık, Yakacık, Uğur Mumcu, Cevizli ve Atalar'a kadar kentsel dönüşümle yenilenen modern sitelerinde ve mevcut apartman dairelerinde uzman parke döşeme çözümleri sunuyoruz. Kartal parke ustası ekibimiz; 8mm, 10mm ve 12mm derzli/derzsiz laminat parke montajı, 45° gönye kesim lake süpürgelik, eski parke sökümü ve kabaran parke tamiri alanında titiz işçilik ve yerinde ücretsiz keşif hizmeti verir.",
     neighbors: [
-      { name: "Maltepe", slug: "maltepe", region: "istanbul" },
       { name: "Pendik", slug: "pendik", region: "istanbul" },
+      { name: "Maltepe", slug: "maltepe", region: "istanbul" },
       { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" },
-      { name: "Sultanbeyli", slug: "sultanbeyli", region: "istanbul" }
+      { name: "Sultanbeyli", slug: "sultanbeyli", region: "istanbul" },
+      { name: "Tuzla", slug: "tuzla", region: "istanbul" }
     ],
     highlights: [
-      "Kartal'daki yeni konut projelerine ve tadilattaki evlere uygun fiyat teklifleri",
-      "Derzli ve derzsiz laminat modellerinde zengin renk alternatifleri",
-      "Zamanında teslimat ve sıfır atık, temiz çalışma prensibi"
+      "Kartal merkez, Soğanlık, Yakacık, Cevizli ve tüm mahallelere yerinde ücretsiz keşif",
+      "Kordonboyu sahil nemine uygun buhar bariyerli şilte ve 8–12 mm genleşme payı standardı",
+      "Kentsel dönüşüm ve eşyalı dairelerde 45° gönye süpürgelik işçiliği ve temiz teslimat"
+    ],
+    servicesDetail: [
+      {
+        title: "Kartal Laminat Parke Döşeme",
+        desc: "Kartal'daki yeni site ve yenileme daireleri için AC4/AC5 32. ve 33. sınıf derzli veya derzsiz laminat parke montajı. Lazer ölçüm ve doğru kilit yerleşimiyle sessiz, uzun ömürlü zeminler.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Kartal Süpürgelik Montajı",
+        desc: "6 cm, 8 cm ve 10 cm beyaz lake, MDF veya suya dayanıklı polimer süpürgeliklerin 45 derece gönye kesimle duvar köşelerine sıfır oturtulması.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Kartal Parke Tamiri ve Lokal Onarım",
+        desc: "Sahil nemi veya yetersiz dilatasyon nedeniyle kabaran, gıcırdayan ya da su hasarı gören parkelerin komple sökülmeden lokal tamiri ve parça değişimi.",
+        link: "/hizmetler/parke-tamiri"
+      },
+      {
+        title: "Kartal Eski Parke Sökümü ve Zemin Hazırlığı",
+        desc: "Tadilat sürecindeki Kartal dairelerinde eski laminat, halıfleks veya yapışkanlı parkelerin sökümü, harç kazıma, moloz çuvallama ve şap kontrolü.",
+        link: "/hizmetler/eski-parke-sokumu"
+      }
+    ],
+    processSteps: [
+      {
+        title: "1. Ücretsiz Keşif ve Mastar Kontrolü",
+        desc: "Kartal'daki adresinize gelerek lazer metre ile net metrekare ölçümü yapar, şapın düzlüğünü ve nem durumunu kontrol ederiz."
+      },
+      {
+        title: "2. Eski Zemin Temizliği ve Şilte Serimi",
+        desc: "Zemindeki harç kalıntıları temizlenir; sahil nemini ve adımlama sesini kesen 2–3 mm kapalı hücreli nem bariyerli şilte serilir."
+      },
+      {
+        title: "3. Kilitli Parke Döşeme ve Dilatasyon",
+        desc: "Doğal ışık yönüne uygun dizilimle parkeler kilitlenir. Kabarmayı önlemek için duvar diplerinde 8–12 mm genleşme payı bırakılır."
+      },
+      {
+        title: "4. 45° Gönye Süpürgelik ve Eşik Profilleri",
+        desc: "Seçilen lake veya MDF süpürgelikler gönye testere ile boşluksuz kesilip monte edilir; seramik geçişlerine uygun kot çıtaları takılır."
+      },
+      {
+        title: "5. Kapı Kontrolü ve Temiz Teslim",
+        desc: "Kapı altı sürtmeleri kontrol edilir, kesim atıkları çuvallanır ve zemin tertemiz şekilde teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Toplam Metrekare: Kartal'daki daire veya ofisin net alanı arttıkça birim m² işçilik bedeli daha avantajlı hale gelir.",
+      "Boş / Eşyalı Daire Durumu: Eşyalı evlerde mobilyaların oda oda kaydırılarak korunması ek iş gücü gerektirir.",
+      "Eski Parke Sökümü ve Şap Hazırlığı: Mevcut zemin sökümü, çivi temizliği ve lokal tesviye ihtiyacı maliyeti etkiler.",
+      "Süpürgelik Tipi ve Tül Metresi: Standart süpürgelik ile 8–10 cm lake MDF gönye kesimli süpürgelik işçiliği farklıdır.",
+      "Kat ve Asansör Erişimi: Özellikle asansörsüz eski apartmanlarda malzeme taşıma planlaması keşifte netleştirilir."
     ],
     faqs: [
       {
-        question: "Kartal'da metrekare işçilik fiyatları nasıl hesaplanır?",
-        answer: "Süpürgelik metre tülü, zemin durumu ve alanın büyüklüğüne göre en şeffaf fiyatı ücretsiz keşifte sunuyoruz."
+        question: "Kartal'da parke döşeme işlemi kaç günde tamamlanır?",
+        answer: "Kartal genelinde standart 80–100 m² boş bir dairenin laminat parke döşeme ve süpürgelik montajını genellikle 1 iş günü içinde tamamlayıp teslim ediyoruz."
+      },
+      {
+        question: "Kartal Soğanlık, Yakacık, Cevizli ve Kordonboyu'na ücretsiz keşif geliyor musunuz?",
+        answer: "Evet, Kartal'ın tüm mahallelerine ücretsiz yerinde keşif hizmeti sunuyoruz. Lazer metre ile ölçüm alıp şap durumunu inceledikten sonra net işçilik teklifi veriyoruz."
+      },
+      {
+        question: "Kartal'da metrekare parke işçilik fiyatları nasıl hesaplanır?",
+        answer: "Fiyatlar net metrekare, süpürgelik tül metresi, dairenin eşyalı veya boş olması ve eski parke söküm ihtiyacına göre belirlenir. Keşif sonrası sürpriz ek masraf çıkmaz."
+      },
+      {
+        question: "Kordonboyu ve Atalar sahil kesiminde hangi parkeyi önerirsiniz?",
+        answer: "Sahil hattındaki yüksek bağıl nem nedeniyle kenarları parafin korumalı AC4/32. sınıf suya dirençli laminat parke veya mutfak/antre alanları için %100 suya dayanıklı SPC zemin öneriyoruz."
+      },
+      {
+        question: "Kartal'da eşyalı evde parke değişimi yapıyor musunuz?",
+        answer: "Evet, evi tamamen boşaltmanıza gerek kalmadan mobilyaları oda oda dikkatlice kaydırarak parke ve süpürgelik yenilemesi yapıyoruz."
+      },
+      {
+        question: "Kartal'da sadece tek oda parke veya süpürgelik montajı için geliyor musunuz?",
+        answer: "Evet, tek oda laminat değişimi, kabaran parke tamiri, kapı geçiş profili ve lake süpürgelik yenileme işleriniz için de Kartal genelinde hizmet veriyoruz."
       }
     ]
   },
@@ -176,11 +265,11 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "pendik",
     name: "Pendik",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Kurtköy ve Yenişehir bölgesinde yeni site ve villa tipi konutlar; sahil ve alt mahallelerde eski apartmanlar ve nem bariyerli şilte ihtiyacı.",
+    indexable: true,
+    verified: true,
+    housingNotes: "Kurtköy ve Yenişehir bölgesinde yerden ısıtmalı yeni site ve villa tipi konutlar; Batı Mahallesi, Kaynarca ve Güzelyalı sahil hattında eski apartmanlar ve nem bariyerli şilte ihtiyacı.",
     metaTitle: "Pendik Parke Ustası | Laminat Parke ve Süpürgelik",
-    metaDescription: "Pendik'te laminat parke döşeme, parke tamiri ve süpürgelik montajı hizmetlerini inceleyin. Şeffaf işçilik fiyatları ve ücretsiz yerinde keşif fırsatı.",
+    metaDescription: "Pendik Kurtköy, Yenişehir, Kaynarca ve Batı Mahallesi'nde uzman parke ustası. Laminat parke döşeme, parke tamiri ve süpürgelik montajı için ücretsiz keşif.",
     customH1Text: "Pendik Parke Ustası ve Laminat Parke Döşeme",
     intro: "Pendik genelinde Batı Mahallesi sahil kesiminden Kurtköy, Yenişehir, Çamlık ve Kaynarca'ya kadar konut, ofis ve villa projelerinde uzman parke döşeme çözümleri sunuyoruz. Pendik parke ustası ekibimiz; 8mm, 10mm ve 12mm derzli laminat parke, 6-10 cm lake süpürgelik montajı, kabaran parke tamiri ve eski zemin yenileme alanında titiz usta işçiliği sağlar. Yerinde ücretsiz keşif yaparak net metraj ve şeffaf işçilik teklifi veriyoruz.",
     neighbors: [
@@ -286,9 +375,11 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "tuzla",
     name: "Tuzla",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Marina ve sahil hattında neme dirençli derzli parke; Tepeören ve Akfırat müstakil villalarında yerden ısıtma uyumlu geniş planklar.",
+    indexable: true,
+    verified: true,
+    metaTitle: "Tuzla Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Tuzla Aydınlı, Postane, Yayla, İçmeler ve Tepeören'de parke ustası. Neme dayanıklı laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
+    housingNotes: "Marina ve sahil hattında neme dirençli derzli parke; Tepeören ve Akfırat müstakil villalarında yerden ısıtma uyumlu geniş planklar ve akustik şilte.",
     neighborhoods: ['Postane', 'Cami', 'İstasyon', 'Aydınlı', 'Yayla', 'Şifa', 'Mimarsinan', 'İçmeler', 'Tepeören', 'Akfırat'],
     intro: "Tuzla Marina çevresi, Aydınlı, Postane ve Tepeören villa bölgelerinde modern ve lüks zemin döşeme hizmeti vermekteyiz. Kocaeli sınırına komşu konumuyla Tuzla'da hem konut hem de sanayi/ofis tipi dayanıklı parke montajları yapıyoruz. Tuzla parke ustası ekibimiz nem ve ısı farklarına karşı en dayanıklı ürünleri uzmanlıkla uygular.",
     neighbors: [
@@ -313,9 +404,11 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "umraniye",
     name: "Ümraniye",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Şerifali ve Çakmak yeni konut projelerinde hızlı temiz montaj; Alemdağ Caddesi çevresi ticari ofis ve mağazalarda AC5 dayanım.",
+    indexable: true,
+    verified: true,
+    metaTitle: "Ümraniye Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Ümraniye Şerifali, Çakmak, Atakent ve Ihlamurkuyu'da uzman parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik montajı için ücretsiz keşif.",
+    housingNotes: "Şerifali ve Çakmak yeni konut projelerinde hızlı temiz montaj; Alemdağ Caddesi ve Finans Merkezi çevresi ticari ofislerde AC5 dayanımlı parke.",
     neighborhoods: ['Atakent', 'Atatürk', 'Çakmak', 'Ihlamurkuyu', 'Şerifali', 'Tepeüstü', 'Madenler', 'Armağanevler', 'İstiklal', 'Namık Kemal'],
     intro: "İstanbul Finans Merkezi'nin kalbinde yer alan Ümraniye'de hem kurumsal iş yerlerine hem de modern aile konutlarına zemin çözümleri sağlıyoruz. Çakmak, Ihlamurkuyu, Atakent ve Şerifali'de kaliteli laminat parke ve süpürgelik uygulamaları yürütüyoruz. Ümraniye parke ustası kadromuzla hızlı, temiz ve uzun yıllar güvenle kullanacağınız zeminler kuruyoruz.",
     neighbors: [
@@ -340,8 +433,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "cekmekoy",
     name: "Çekmeköy",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Çekmeköy Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Çekmeköy Taşdelen, Alemdağ, Madenler ve Mimar Sinan'da parke ustası. Villa ve site daireleri için laminat parke döşeme ve süpürgelik montajı.",
+    housingNotes: "Taşdelen ve Alemdağ'daki orman kenarı villa sitelerinde nem bariyerli ısı yalıtımlı şilte; yeni site dairelerinde yerden ısıtmaya uyumlu derzli laminat parke.",
+    neighborhoods: ['Taşdelen', 'Alemdağ', 'Mimar Sinan', 'Mehmet Akif', 'Hamidiye', 'Merkez', 'Çamlık', 'Ekşioğlu', 'Nişantepe', 'Ömerli'],
     intro: "Çekmeköy'ün doğayla iç içe villa siteleri, Alemdağ ve Taşdelen bölgesindeki modern konutları için estetik parke uygulamaları yapıyoruz. Orman havasının nem dengesini gözeten yalıtımlı şilteler ve yüksek kaliteli laminat parkelerle zeminlerinizi koruyoruz. Çekmeköy parke ustası hizmetimizle yaşam alanlarınıza değer katıyoruz.",
     neighbors: [
       { name: "Ümraniye", slug: "umraniye", region: "istanbul" },
@@ -365,8 +462,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "sancaktepe",
     name: "Sancaktepe",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Sancaktepe Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Sancaktepe Samandıra, Sarıgazi, Yenidoğan ve Abdurrahmangazi'de parke ustası. Yeni site ve daireler için laminat parke döşeme ve ücretsiz keşif.",
+    housingNotes: "Samandıra ve Sarıgazi'deki yeni teslim site projelerinde şap nem ölçümü sonrası hızlı kilitli laminat montajı ve lake süpürgelik uygulamaları.",
+    neighborhoods: ['Abdurrahmangazi', 'Akpınar', 'Atatürk', 'Emek', 'Eyüp Sultan', 'Fatih', 'Hilal', 'İnönü', 'Kemal Türkler', 'Meclis', 'Merve', 'Osmangazi', 'Safa', 'Sarıgazi', 'Veysel Karani', 'Yenidoğan'],
     intro: "Sancaktepe'nin hızla büyüyen konut projelerinde Samandıra ve Sarıgazi genelinde kaliteli ve ekonomik parke döşeme hizmeti veriyoruz. Yeni teslim dairelerin zemin hazırlığı, şap kontrolü ve profesyonel laminat montajını titizlikle yürütüyoruz. Sancaktepe parke ustası olarak dayanıklı malzemeler ve kusursuz işçilik sunuyoruz.",
     neighbors: [
       { name: "Çekmeköy", slug: "cekmekoy", region: "istanbul" },
@@ -391,8 +492,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "sultanbeyli",
     name: "Sultanbeyli",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Sultanbeyli Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Sultanbeyli Hasanpaşa, Battalgazi, Mehmet Akif ve Abdurrahmangazi'de parke ustası. Ekonomik laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
+    housingNotes: "Aile apartmanları ve ticari dükkan yenilemelerinde eski zemin sökümü, şap düzeltme ve 8mm–10mm yüksek dayanımlı laminat parke montajı.",
+    neighborhoods: ['Abdurrahmangazi', 'Adil', 'Ahmet Yesevi', 'Akşemsettin', 'Battalgazi', 'Fatih', 'Hamidiye', 'Hasanpaşa', 'Mecidiye', 'Mehmet Akif', 'Mimar Sinan', 'Necip Fazıl', 'Orhangazi', 'Turgut Reis', 'Yavuz Selim'],
     intro: "Sultanbeyli genelinde ev ve dükkan yenilemelerinde bütçe dostu, sağlam ve şık parke döşeme hizmetleri sağlıyoruz. Hasanpaşa, Battalgazi ve Mehmet Akif mahallelerinde kaliteli yerli ve ithal parke seçeneklerini ayağınıza getiriyoruz. Sultanbeyli parke ustası tecrübemizle uzun ömürlü zeminler inşa ediyoruz.",
     neighbors: [
       { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" },
@@ -415,8 +520,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "beykoz",
     name: "Beykoz",
     region: "Anadolu Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Beykoz Parke Ustası | Villa & Laminat Parke Döşeme",
+    metaDescription: "Beykoz Kavacık, Acarkent, Riva ve Çubuklu'da parke ustası. Villa lamine/masif parke, laminat döşeme ve süpürgelik montajı için ücretsiz keşif.",
+    housingNotes: "Acarkent, Beykoz Konakları ve Riva villalarında geniş ebatlı derzli laminat, lamine ve balıksırtı montaj; Kavacık plazalarında akustik ticari zemin uygulamaları.",
+    neighborhoods: ['Kavacık', 'Acarlar (Acarkent)', 'Çubuklu', 'Kanlıca', 'Paşabahçe', 'Riva', 'Göksu', 'Anadolu Hisarı', 'Soğuksu', 'Tokatköy'],
     intro: "Beykoz'un eşsiz yalıları, Riva ve Acarkent'teki prestijli villalarından Kavacık'taki modern ofislere kadar geniş yelpazede parke ustası hizmeti sunuyoruz. Boğaziçi ve Karadeniz ikliminin neme açık yapısında özel izolasyonlu taban uygulamalarıyla ahşabın ömrünü uzatıyoruz. Beykoz parke döşeme çalışmalarımızda lüks ve zarafeti bir arada sunuyoruz.",
     neighbors: [
       { name: "Üsküdar", slug: "uskudar", region: "istanbul" },
@@ -491,8 +600,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "besiktas",
     name: "Beşiktaş",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Beşiktaş Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Beşiktaş Etiler, Levent, Bebek, Ortaköy ve Dikilitaş'ta uzman parke ustası. Laminat ve lamine parke döşeme, lake süpürgelik için ücretsiz keşif.",
+    housingNotes: "Etiler, Levent ve Bebek'teki apartman ve rezidanslarda yüksek darbe sesi yalıtımlı akustik şilte, 10–12 mm derzli laminat ve 45° gönye lake süpürgelik.",
+    neighborhoods: ['Etiler', 'Levent', 'Bebek', 'Ortaköy', 'Akatlar', 'Arnavutköy', 'Gayrettepe', 'Dikilitaş', 'Balmumcu', 'Ulus', 'Abbasağa'],
     intro: "Beşiktaş'ın Levent, Bebek, Etiler ve Ortaköy gibi prestijli semtlerinde lüks konutlar ve kurumsal ofisler için premium parke döşeme hizmeti sunuyoruz. Tarihi apartmanların mimari dokusuna uyumlu lamine, masif ve derzli parke seçeneklerimizle mekanlarınıza değer katıyoruz. Beşiktaş parke ustası kadromuz yüksek ses yalıtımı ve milimetrik işçilik standartlarıyla çalışır.",
     neighbors: [
       { name: "Şişli", slug: "sisli", region: "istanbul" },
@@ -516,8 +629,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "sisli",
     name: "Şişli",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Şişli Parke Ustası | Laminat Parke & Ofis Zemin",
+    metaDescription: "Şişli Nişantaşı, Bomonti, Mecidiyeköy ve Esentepe'de parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
+    housingNotes: "Nişantaşı ve Teşvikiye'nin yüksek tavanlı dairelerinde 10 cm lake süpürgelik ve akustik şilte; Bomonti ve Mecidiyeköy ofislerinde AC5 yoğun trafik zeminleri.",
+    neighborhoods: ['Nişantaşı', 'Teşvikiye', 'Bomonti', 'Mecidiyeköy', 'Esentepe', 'Fulya', 'Kurtuluş', 'Feriköy', 'Halaskargazi', 'Pangaltı'],
     intro: "Şişli'nin Nişantaşı, Bomonti, Teşvikiye ve Mecidiyeköy bölgelerindeki yüksek tavanlı tarihi dairelerde ve modern rezidanslarda parke ustası hizmeti veriyoruz. Hem şık butik mağazalar hem de konforlu evler için çizilmeye dayanıklı modern zemin tasarımları oluşturuyoruz. Şişli parke döşeme ustalarımızla mekanlarınızı estetik ve konforla buluşturuyoruz.",
     neighbors: [
       { name: "Beşiktaş", slug: "besiktas", region: "istanbul" },
@@ -541,8 +658,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "sariyer",
     name: "Sarıyer",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Sarıyer Parke Ustası | Villa & Laminat Parke Döşeme",
+    metaDescription: "Sarıyer Zekeriyaköy, Maslak, İstinye, Tarabya ve Yeniköy'de parke ustası. Villa lamine/laminat parke döşeme ve süpürgelik montajı için ücretsiz keşif.",
+    housingNotes: "Zekeriyaköy ve Tarabya villalarında geniş plank derzli laminat ve yerden ısıtma uyumlu termal şilte; Maslak ofislerinde mesai dışı hızlı montaj.",
+    neighborhoods: ['Zekeriyaköy', 'Maslak', 'İstinye', 'Tarabya', 'Yeniköy', 'Emirgan', 'Reşitpaşa', 'Büyükdere', 'Maden', 'Ayazağa'],
     intro: "Sarıyer'in Zekeriyaköy, Tarabya, Yeniköy, Maslak ve İstinye bölgelerindeki lüks villa ve koru manzaralı konutlarında üst düzey parke döşeme hizmeti sağlıyoruz. Doğal ahşap dokulu lamine ve suya dayanıklı kaliteli laminat parkelerimizle villalarınıza sıcaklık katıyoruz. Sarıyer parke ustası ekibimiz, geniş metrekareli mekanlarda kusursuz derz hizalaması ve süpürgelik işçiliği sunar.",
     neighbors: [
       { name: "Beşiktaş", slug: "besiktas", region: "istanbul" },
@@ -565,8 +686,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "bakirkoy",
     name: "Bakırköy",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Bakırköy Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Bakırköy Ataköy, Florya, Yeşilköy ve Zuhuratbaba'da uzman parke ustası. Sahil nemine dayanıklı laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
+    housingNotes: "Ataköy, Florya ve Yeşilköy sahil hattında deniz nemine karşı buhar bariyerli şilte, suya dirençli AC4 laminat ve polimer/lake süpürgelik uygulamaları.",
+    neighborhoods: ['Ataköy', 'Florya', 'Yeşilköy', 'Yeşilyurt', 'Zuhuratbaba', 'Kartaltepe', 'Osmaniye', 'Sakızağacı', 'Cevizlik', 'İncirli'],
     intro: "Bakırköy'ün Ataköy, Florya, Yeşilköy ve Zuhuratbaba semtlerindeki deniz havasına açık daire ve villalarında profesyonel parke montajı yapıyoruz. Sahil şeridinin neme maruz kalan yapısına dayanıklı AC4 sınıfı laminat parke ve lake süpürgelik kombinasyonlarıyla evinizi yeniliyoruz. Bakırköy parke ustası arayışınızda garantili işçilik sunuyoruz.",
     neighbors: [
       { name: "Küçükçekmece", slug: "kucukcekmece", region: "istanbul" },
@@ -589,8 +714,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "basaksehir",
     name: "Başakşehir",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Başakşehir Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Başakşehir Kayaşehir ve Bahçeşehir'de parke ustası. Yerden ısıtmaya uyumlu laminat parke döşeme, süpürgelik montajı ve zemin yenileme için ücretsiz keşif.",
+    housingNotes: "Bahçeşehir, Kayaşehir ve Başakşehir etaplarındaki yeni nesil sitelerde yerden ısıtmaya tam uyumlu delikli termal şilte ve 8–10 mm derzli laminat.",
+    neighborhoods: ['Bahçeşehir 1. Kısım', 'Bahçeşehir 2. Kısım', 'Kayaşehir', 'Başak', 'Güvercintepe', 'Altınşehir', 'Şahintepe', 'Ziya Gökalp', 'İkitelli'],
     intro: "Başakşehir ve Bahçeşehir'in modern site projelerinde, geniş aile dairelerinde kaliteli parke döşeme hizmetleri gerçekleştiriyoruz. Yerden ısıtma sistemlerine tam uyumlu, ısı transferini engellemeyen şilte ve laminat kombinasyonları uyguluyoruz. Başakşehir parke ustası ekibimiz taahhüt ettiği günde montajı eksiksiz tamamlar.",
     neighbors: [
       { name: "Küçükçekmece", slug: "kucukcekmece", region: "istanbul" },
@@ -615,8 +744,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "beylikduzu",
     name: "Beylikdüzü",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Beylikdüzü Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Beylikdüzü Adnan Kahveci, Beykent, Barış ve Yakuplu'da parke ustası. Laminat parke döşeme, süpürgelik montajı ve parke tamiri için ücretsiz keşif.",
+    housingNotes: "Adnan Kahveci, Beykent ve Gürpınar'daki geniş site dairelerinde hızlı 1 günde montaj, ses yalıtımlı şilte ve beyaz lake süpürgelik uygulamaları.",
+    neighborhoods: ['Adnan Kahveci', 'Barış', 'Büyükşehir', 'Cumhuriyet', 'Dereağzı', 'Gürpınar', 'Kavaklı', 'Marmara', 'Sahil', 'Yakuplu'],
     intro: "Beylikdüzü'nün geniş caddeleri, modern siteleri ve Yakuplu marinası çevresindeki konutlarda estetik parke uygulamaları yapıyoruz. Barış, Adnan Kahveci ve Beykent semtlerinde hem dayanıklı hem de bütçe dostu laminat zemin kaplamaları sağlıyoruz. Beylikdüzü parke ustası ekibimiz kaliteli işçiliği uygun fiyatla buluşturur.",
     neighbors: [
       { name: "Avcılar", slug: "avcilar", region: "istanbul" },
@@ -639,8 +772,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "avcilar",
     name: "Avcılar",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Avcılar Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Avcılar Cihangir, Ambarlı, Denizköşkler ve Gümüşpala'da parke ustası. Kentsel dönüşüm ve sahil daireleri için laminat parke döşeme, ücretsiz keşif.",
+    housingNotes: "Denizköşkler ve Ambarlı sahil hattında nem bariyerli şilte ve suya dirençli laminat; kentsel dönüşüm binalarında şap nem kontrolü ve temiz montaj.",
+    neighborhoods: ['Ambarlı', 'Cihangir', 'Denizköşkler', 'Firuzköy', 'Gümüşpala', 'Merkez', 'Mustafa Kemalpaşa', 'Tahtakale', 'Üniversite'],
     intro: "Avcılar genelinde kentsel dönüşümle inşa edilen yeni binalarda ve mevcut dairelerde profesyonel parke döşeme hizmeti vermekteyiz. Ambarlı, Cihangir ve Denizköşkler'de neme dayanıklı kaliteli laminat zeminleri titizlikle uyguluyoruz. Avcılar parke ustası olarak sağlam işçilik ve müşteri memnuniyeti sunuyoruz.",
     neighbors: [
       { name: "Küçükçekmece", slug: "kucukcekmece", region: "istanbul" },
@@ -664,8 +801,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "kucukcekmece",
     name: "Küçükçekmece",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Küçükçekmece Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Küçükçekmece Atakent, Halkalı, Cennet ve Sefaköy'de parke ustası. Site ve daireler için laminat parke döşeme, süpürgelik ve tamir hizmeti.",
+    housingNotes: "Halkalı ve Atakent büyük site etaplarında site tadilat kurallarına uygun sessiz ve hızlı montaj; göl kenarında nem bariyerli şilte standardı.",
+    neighborhoods: ['Atakent', 'Halkalı Merkez', 'Cennet', 'Sefaköy', 'Kanarya', 'İnönü', 'Kartaltepe', 'Tevfikbey', 'Yeşilova', 'Fatih'],
     intro: "Küçükçekmece Gölü kıyısındaki modern sitelerden Cennet, Halkalı ve Atakent etaplarına kadar her noktada parke döşeme hizmeti sağlıyoruz. Yoğun aile yaşamına uygun, leke tutmayan ve çizilmez laminat parkelerimizle konforlu yaşam alanları oluşturuyoruz. Küçükçekmece parke ustası ekibimiz daima yanınızdadır.",
     neighbors: [
       { name: "Bakırköy", slug: "bakirkoy", region: "istanbul" },
@@ -690,8 +831,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "bahcelievler",
     name: "Bahçelievler",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Bahçelievler Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Bahçelievler Yayla, Şirinevler, Yenibosna ve Soğanlı'da parke ustası. Eski zemin sökümü, şap kontrolü ve laminat parke döşeme için ücretsiz keşif.",
+    housingNotes: "Yayla ve Basın Sitesi'ndeki köklü apartmanlarda mastarlı zemin düzeltme ve eski parke sökümü; yeni dönüşüm dairelerinde derzli laminat montajı.",
+    neighborhoods: ['Bahçelievler Merkez', 'Yayla', 'Şirinevler', 'Yenibosna', 'Soğanlı', 'Kocasinan', 'Siyavuşpaşa', 'Hürriyet', 'Fevzi Çakmak', 'Çobançeşme'],
     intro: "Bahçelievler, Yayla, Şirinevler ve Yenibosna semtlerindeki konutlarda parke yenileme ve montaj işlerini profesyonellikle yürütüyoruz. Eski yapıların zemin düzensizliklerini mastarlı kontrol ve uygun şilte desteğiyle gidererek düzgün bir yüzey elde ediyoruz. Bahçelievler parke ustası arayanlara tecrübeli ekibimizle profesyonel çözümler sunuyoruz.",
     neighbors: [
       { name: "Bakırköy", slug: "bakirkoy", region: "istanbul" },
@@ -715,8 +860,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "bagcilar",
     name: "Bağcılar",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Bağcılar Parke Ustası | Laminat Parke & Ofis Zemin",
+    metaDescription: "Bağcılar Güneşli, Mahmutbey, Basın Ekspres ve Merkez'de parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik montajı için ücretsiz keşif.",
+    housingNotes: "Basın Ekspres ve Güneşli rezidans/ofislerinde çizilmeye dirençli AC4/AC5 ticari laminat; mahalle konutlarında ekonomik ve dayanıklı zemin yenileme.",
+    neighborhoods: ['Güneşli', 'Mahmutbey', 'Bağlar', 'Kirazlı', 'Göztepe', 'Yüzyıl', 'Merkez', 'Barbaros', 'Çınar', 'Fevzi Çakmak'],
     intro: "Bağcılar genelinde Güneşli Basın Ekspres hattındaki rezidanslardan mahalle konutlarına kadar her alanda parke ustası hizmeti veriyoruz. Yüksek dayanımlı ve ekonomik laminat parkelerimizle ev ve iş yerlerinizin havasını değiştiriyoruz. Bağcılar parke döşeme ekibimiz hızlı ve temiz işçilik ilkesiyle çalışır.",
     neighbors: [
       { name: "Bahçelievler", slug: "bahcelievler", region: "istanbul" },
@@ -741,8 +890,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "esenyurt",
     name: "Esenyurt",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Esenyurt Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Esenyurt Mehterçeşme, Pınar, Yeşilkent ve Kıraç'ta parke ustası. Site ve rezidans daireleri için laminat parke döşeme ve süpürgelik montajı.",
+    housingNotes: "Büyük site kompleksleri ve yeni teslim rezidanslarda hızlı ekip organizasyonuyla 1 günde laminat döşeme, yerden ısıtma şiltesi ve lake süpürgelik.",
+    neighborhoods: ['Mehterçeşme', 'Pınar', 'Yeşilkent', 'Güzelyurt', 'Cumhuriyet', 'Fatih', 'Kıraç', 'Saadetdere', 'Turgut Özal', 'Zafer'],
     intro: "Esenyurt'un büyük site komplekslerinde, yeni teslim rezidanslarında ve ticari birimlerinde hızlı parke döşeme hizmeti sağlıyoruz. Geniş metrekareli projelerde deneyimli ekibimizle kısa sürede anahtar teslim zemin kaplamaları gerçekleştiriyoruz. Esenyurt parke ustası ihtiyaçlarınızda en uygun fiyat ve kaliteli malzeme garantisi veriyoruz.",
     neighbors: [
       { name: "Beylikdüzü", slug: "beylikduzu", region: "istanbul" },
@@ -766,8 +919,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "buyukcekmece",
     name: "Büyükçekmece",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Büyükçekmece Parke Ustası | Villa & Laminat Parke",
+    metaDescription: "Büyükçekmece Mimaroba, Sinanoba, Alkent ve Kumburgaz'da parke ustası. Sahil nemine dayanıklı laminat parke döşeme ve villa zemin uygulamaları.",
+    housingNotes: "Mimaroba, Sinanoba ve Alkent villalarında göl/deniz nemine karşı parafinli derzli laminat, geniş plank lamine ve nem bariyerli şilte uygulamaları.",
+    neighborhoods: ['Mimaroba', 'Sinanoba', 'Alkent 2000', 'Dizdariye', 'Fatih', 'Atatürk', 'Cumhuriyet', 'Güzelce', 'Kumburgaz', 'Tepecik'],
     intro: "Büyükçekmece göl ve deniz çevresindeki villalarda, Mimaroba ve Sinanoba konutlarında seçkin parke montajı hizmeti vermekteyiz. Neme açık sahil havasına uygun özel parafinli derzli parkelerle uzun ömürlü mekanlar inşa ediyoruz. Büyükçekmece parke ustası olarak villalarınıza ve dairelerinize şıklık katıyoruz.",
     neighbors: [
       { name: "Beylikdüzü", slug: "beylikduzu", region: "istanbul" },
@@ -791,8 +948,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "beyoglu",
     name: "Beyoğlu",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Beyoğlu Parke Ustası | Laminat & Masif Parke",
+    metaDescription: "Beyoğlu Cihangir, Galata, Karaköy ve Gümüşsuyu'nda parke ustası. Tarihi apartmanlara uygun ses yalıtımlı laminat, masif parke ve süpürgelik montajı.",
+    housingNotes: "Cihangir, Galata ve Gümüşsuyu'ndaki tarihi binalarda alt kata ses geçişini azaltan akustik mantar şilte ve hassas kapı altı kot uyarlamaları.",
+    neighborhoods: ['Cihangir', 'Galata', 'Karaköy', 'Gümüşsuyu', 'Taksim', 'Asmalımescit', 'Firuzağa', 'Kuloğlu', 'Pürtelaş', 'Sütlüce'],
     intro: "Beyoğlu'nun Cihangir, Galata, Karaköy ve Taksim gibi tarihi dokuya sahip semtlerinde aslına uygun zemin yenilemeleri yapıyoruz. Yüksek tavanlı tarihi binaların özel taban yapılarına hassasiyetle yaklaşarak masif, lamine ve laminat parke uyguluyoruz. Beyoğlu parke ustası kadromuz estetik ve tarihi mimariyle uyumlu çalışır.",
     neighbors: [
       { name: "Şişli", slug: "sisli", region: "istanbul" },
@@ -816,8 +977,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "fatih",
     name: "Fatih",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Fatih Parke Ustası | Laminat Parke & Zemin Yenileme",
+    metaDescription: "Fatih Fındıkzade, Çapa, Aksaray, Balat ve Kocamustafapaşa'da parke ustası. Eski zemin düzeltme, laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
+    housingNotes: "Tarihi Yarımada'daki köklü apartmanlarda şap kot farklarının tesviyesi, eski ahşap/halıfleks sökümü ve temiz kilitli laminat montajı.",
+    neighborhoods: ['Fındıkzade', 'Çapa', 'Aksaray', 'Balat', 'Kocamustafapaşa', 'Şehremini', 'Karagümrük', 'Haseki', 'Cerrahpaşa', 'Vefa'],
     intro: "Tarihi Yarımada'nın kalbi Fatih'te, Çapa, Fındıkzade, Aksaray ve Balat semtlerinde güvenilir parke döşeme hizmeti sağlıyoruz. Eski apartman zeminlerindeki kot farklarını ustalıkla gidererek pürüzsüz ve sıcak ahşap zeminler inşa ediyoruz. Fatih parke ustası olarak bütçenize uygun kaliteli malzemelerle hizmetinizdeyiz.",
     neighbors: [
       { name: "Zeytinburnu", slug: "zeytinburnu", region: "istanbul" },
@@ -840,8 +1005,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "kagithane",
     name: "Kâğıthane",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Kâğıthane Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Kâğıthane Seyrantepe, Çeliktepe, Gültepe ve Merkez'de parke ustası. Yeni konut ve ofisler için laminat parke döşeme, süpürgelik montajı, ücretsiz keşif.",
+    housingNotes: "Cendere Vadisi ve Seyrantepe plazalarında AC5 yoğun trafik ticari laminat; Çeliktepe ve Merkez yeni konutlarında hızlı temiz montaj.",
+    neighborhoods: ['Seyrantepe', 'Çeliktepe', 'Gültepe', 'Merkez', 'Hamidiye', 'Çağlayan', 'Gürsel', 'Talatpaşa', 'Ortabayır', 'Yahya Kemal'],
     intro: "Kâğıthane'nin kentsel dönüşümle parlayan Cendere vadisi, Seyrantepe ve Çeliktepe semtlerindeki modern konut ve ofislerde parke ustası hizmeti sunuyoruz. Şık plazalardan aile apartmanlarına kadar her mekana uygun çizilmez laminat parkeler uyguluyoruz. Kâğıthane parke döşeme ekibimiz estetik ve sağlamlığı garanti eder.",
     neighbors: [
       { name: "Şişli", slug: "sisli", region: "istanbul" },
@@ -865,8 +1034,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "eyupsultan",
     name: "Eyüpsultan",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Eyüpsultan Parke Ustası | Göktürk & Merkez Parke",
+    metaDescription: "Eyüpsultan Göktürk, Kemerburgaz, Alibeyköy ve Merkez'de parke ustası. Villa lamine/laminat parke döşeme, süpürgelik ve parke tamiri için ücretsiz keşif.",
+    housingNotes: "Göktürk ve Kemerburgaz villalarında yerden ısıtma uyumlu geniş plank parke ve nem yalıtımlı şilte; Alibeyköy ve Merkez dairelerinde hızlı laminat yenileme.",
+    neighborhoods: ['Göktürk', 'Kemerburgaz', 'Alibeyköy', 'Yeşilpınar', 'Çırçır', 'Rami', 'Defterdar', 'Merkez', 'Karadolap', 'Güzeltepe'],
     intro: "Eyüpsultan'ın tarihi merkezinden Göktürk ve Kemerburgaz'ın seçkin villa yerleşimlerine kadar geniş bir alanda parke döşeme hizmeti sağlıyoruz. Göktürk villalarında lüks lamine ve balıksırtı parkeler uygularken, merkez mahallelerde ekonomik laminat çözümleri sunuyoruz. Eyüpsultan parke ustası olarak her mekana özel titiz işçilik sergiliyoruz.",
     neighbors: [
       { name: "Sarıyer", slug: "sariyer", region: "istanbul" },
@@ -891,8 +1064,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "zeytinburnu",
     name: "Zeytinburnu",
     region: "Avrupa Yakası",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Zeytinburnu Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Zeytinburnu Kazlıçeşme, Seyitnizam, Cevizlibağ ve Merkezefendi'de parke ustası. Sahil rezidansları ve daireler için laminat parke döşeme, ücretsiz keşif.",
+    housingNotes: "Kazlıçeşme sahil rezidanslarında nem bariyerli şilte ve suya dirençli derzli laminat; Merkezefendi ve Cevizlibağ dairelerinde hızlı süpürgelik ve zemin yenileme.",
+    neighborhoods: ['Kazlıçeşme', 'Merkezefendi', 'Seyitnizam', 'Maltepe', 'Beştelsiz', 'Çırpıcı', 'Gökalp', 'Nuripaşa', 'Sümer', 'Veliefendi'],
     intro: "Zeytinburnu sahilindeki lüks projelerden Kazlıçeşme ve merkez mahallelerine kadar tüm konutlarda parke ustası hizmeti sunuyoruz. Sahil hattının nemli havasına karşı dayanıklı zemin kaplamaları uygulayarak evlerinizin şıklığını uzun yıllar koruyoruz. Zeytinburnu parke döşeme ekibimiz profesyonel montaj ve süpürgelik işçiliği ile yanınızdadır.",
     neighbors: [
       { name: "Bakırköy", slug: "bakirkoy", region: "istanbul" },
@@ -1114,9 +1291,11 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "gebze",
     name: "Gebze",
     region: "Kocaeli",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
-    housingNotes: "Mutlukent ve Tatlıkuyu aile sitelerinde dayanıklı laminat parke döşeme; sanayi çevresi yoğun kullanılan konut ve ofislerde sağlam zemin işçiliği.",
+    indexable: true,
+    verified: true,
+    metaTitle: "Gebze Parke Ustası | Laminat Parke & Süpürgelik",
+    metaDescription: "Gebze Mutlukent, Tatlıkuyu, Osman Yılmaz ve Arapçeşme'de parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik montajı için ücretsiz keşif.",
+    housingNotes: "Mutlukent ve Tatlıkuyu aile sitelerinde dayanıklı AC4 laminat parke döşeme; sanayi çevresi yoğun kullanılan konut ve ofislerde AC5 sağlam zemin işçiliği.",
     neighborhoods: ['Hacıhalil', 'Sultan Orhan', 'Osman Yılmaz', 'Arapçeşme', 'Güzeller', 'Tatlıkuyu', 'Barış', 'Mutlukent', 'Köşklü Çeşme', 'Gaziler'],
     intro: "Gebze'nin dinamik sanayi ve konut merkezinde hem fabrikalar ve kurumsal ofisler hem de modern aile daireleri için parke ustası hizmeti veriyoruz. Mutlukent, Tatlıkuyu, Osman Yılmaz ve Yenikent bölgelerinde yoğun yaya trafiğine dayanıklı laminat zeminler kuruyoruz. Saha tecrübemizle Gebze parke döşeme alanında titiz ve özenli hizmet sunuyoruz.",
     neighbors: [
@@ -1146,8 +1325,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "darica",
     name: "Darıca",
     region: "Kocaeli",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Darıca Parke Ustası | Bayramoğlu & Merkez Parke",
+    metaDescription: "Darıca Bayramoğlu, Emek, Osmangazi ve Kazım Karabekir'de parke ustası. Sahil nemine dayanıklı laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
+    housingNotes: "Bayramoğlu yarımadası ve sahil hattındaki villa ve dairelerde deniz nemine karşı buhar bariyerli şilte ve suya dirençli derzli laminat parke.",
+    neighborhoods: ['Bayramoğlu', 'Emek', 'Osmangazi', 'Kazım Karabekir', 'Fevziçakmak', 'Nenehatun', 'Piri Reis', 'Abdi İpekçi', 'Bağlarbaşı'],
     intro: "Darıca'nın sahil şeridi, Bayramoğlu yarımadası ve Emek mahallesindeki konut ve villalarda profesyonel parke montajı yapıyoruz. Deniz kenarındaki nemli hava şartlarına tam dayanıklı parafinli laminat parkelerle zeminlerin kabarmasını önlüyoruz. Darıca parke ustası ekibimiz şık lake süpürgelikler ve garantili işçilik sunar.",
     neighbors: [
       { name: "Gebze", slug: "gebze", region: "kocaeli" },
@@ -1170,8 +1353,12 @@ export const districtData: Record<string, DistrictInfo> = {
     slug: "cayirova",
     name: "Çayırova",
     region: "Kocaeli",
-    indexable: false, // TODO(sahibi onaylayınca tek satırda true yapabilir)
-    verified: false,  // TODO(sahibi kontrol edip onaylayınca true yapacak)
+    indexable: true,
+    verified: true,
+    metaTitle: "Çayırova Parke Ustası | Laminat Parke Döşeme",
+    metaDescription: "Çayırova Özgürlük, Yenimahalle, Akse ve Şekerpınar'da parke ustası. Yeni site ve daireler için laminat parke döşeme, süpürgelik montajı, ücretsiz keşif.",
+    housingNotes: "Şekerpınar, Akse ve Özgürlük mahallelerindeki yeni site projelerinde yerden ısıtma uyumlu termal şilte ve hızlı 1 günde laminat montajı.",
+    neighborhoods: ['Özgürlük', 'Yenimahalle', 'Akse', 'Şekerpınar', 'Atatürk', 'Cumhuriyet', 'Emek', 'İnönü', 'Çayırova Merkez'],
     intro: "Çayırova'nın gelişen modern yerleşimlerinde ve yeni site projelerinde kaliteli laminat parke döşeme hizmeti sağlıyoruz. İstanbul Anadolu Yakası ile Kocaeli bağlantı noktasındaki konumuyla hızlı keşif ve montaj imkanı sunuyoruz. Çayırova parke ustası arayışınızda uzman kadromuz ve uygun fiyatlarımızla hizmetinizdeyiz.",
     neighbors: [
       { name: "Gebze", slug: "gebze", region: "kocaeli" },

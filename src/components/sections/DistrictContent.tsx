@@ -42,6 +42,17 @@ export function DistrictContent({ district }: DistrictContentProps) {
               {district.intro}
             </p>
 
+            {district.housingNotes && (
+              <div className="p-4 sm:p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                  {district.name} Konut Tipi ve Bölgesel Zemin Notu
+                </p>
+                <p className="text-sm text-foreground/80 leading-relaxed">
+                  {district.housingNotes}
+                </p>
+              </div>
+            )}
+
             {/* Hizmet ve Ana Sayfa Hızlı Bağlantıları */}
             <div className="pt-2 text-sm text-foreground/70 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
@@ -67,6 +78,20 @@ export function DistrictContent({ district }: DistrictContentProps) {
                 className="font-medium text-primary hover:underline underline-offset-4 transition-colors"
               >
                 Parke Tamiri
+              </Link>
+              <span>•</span>
+              <Link 
+                href="/hizmetler/eski-parke-sokumu" 
+                className="font-medium text-primary hover:underline underline-offset-4 transition-colors"
+              >
+                Eski Parke Sökümü
+              </Link>
+              <span>•</span>
+              <Link 
+                href="/hizmetler/pvc-lvt-spc-zemin" 
+                className="font-medium text-primary hover:underline underline-offset-4 transition-colors"
+              >
+                SPC & LVT Zemin
               </Link>
               <span>•</span>
               <Link 

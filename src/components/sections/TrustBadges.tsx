@@ -39,7 +39,7 @@ export function TrustBadges() {
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
                 <feature.icon className="w-8 h-8" />
               </div>
-              <h4 className="text-lg font-bold text-foreground">{feature.title}</h4>
+              <h3 className="text-lg font-bold text-foreground">{feature.title}</h3>
               <p className="text-sm text-foreground/70">{feature.description}</p>
             </motion.div>
           ))}

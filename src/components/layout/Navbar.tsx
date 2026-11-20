@@ -27,6 +27,11 @@ export function Navbar() {
     { name: "Laminat Parke Döşeme", href: "/hizmetler/laminat-parke-doseme" },
     { name: "Süpürgelik Montajı", href: "/hizmetler/supurgelik-montaji" },
     { name: "Parke Tamiri ve Bakımı", href: "/hizmetler/parke-tamiri" },
+    { name: "Eski Parke Sökümü", href: "/hizmetler/eski-parke-sokumu" },
+    { name: "PVC, LVT & SPC Zemin", href: "/hizmetler/pvc-lvt-spc-zemin" },
+    { name: "Yerden Isıtmalı Parke", href: "/hizmetler/yerden-isitmali-zemin-parke" },
+    { name: "Ofis & Ticari Zemin", href: "/hizmetler/ofis-ticari-zemin" },
+    { name: "Masif Parke & Sistre Cila", href: "/hizmetler/masif-parke-ve-sistre-cila" },
     { name: "2026 İşçilik Fiyatları", href: "/parke-doseme-fiyatlari" },
   ]
 
@@ -35,10 +40,14 @@ export function Navbar() {
     { name: "Pendik Parke Ustası", href: "/istanbul/pendik" },
     { name: "Kartal Parke Ustası", href: "/istanbul/kartal" },
     { name: "Maltepe Parke Ustası", href: "/istanbul/maltepe" },
-    { name: "Kadıköy Parke Ustası", href: "/istanbul/kadikoy" },
     { name: "Tuzla Parke Ustası", href: "/istanbul/tuzla" },
-    { name: "Ümraniye Parke Ustası", href: "/istanbul/umraniye" },
+    { name: "Kadıköy Parke Ustası", href: "/istanbul/kadikoy" },
     { name: "Ataşehir Parke Ustası", href: "/istanbul/atasehir" },
+    { name: "Ümraniye Parke Ustası", href: "/istanbul/umraniye" },
+    { name: "Beşiktaş Parke Ustası", href: "/istanbul/besiktas" },
+    { name: "Bakırköy Parke Ustası", href: "/istanbul/bakirkoy" },
+    { name: "Başakşehir Parke Ustası", href: "/istanbul/basaksehir" },
+    { name: "Beylikdüzü Parke Ustası", href: "/istanbul/beylikduzu" },
     { name: "Gebze Parke Ustası", href: "/kocaeli/gebze" },
   ]
 

@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
         ]} />
       </div>
 
-      <main className="py-12 lg:py-16 bg-background">
+      <section className="py-12 lg:py-16 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-10">
           
           {/* Taslak Uyarısı (draft: true iken) */}
@@ -188,10 +188,22 @@ export default async function BlogPostPage({ params }: Props) {
                 </Link>
               </Button>
             </div>
+            <div className="pt-4 border-t border-border/40 flex flex-wrap items-center gap-2 text-xs text-foreground/65">
+              <span>Hızlı Bölge Sayfaları:</span>
+              <Link href="/istanbul/pendik" className="text-primary hover:underline font-medium">Pendik Parke Ustası</Link>
+              <span>•</span>
+              <Link href="/istanbul/kartal" className="text-primary hover:underline font-medium">Kartal Parke Ustası</Link>
+              <span>•</span>
+              <Link href="/istanbul/maltepe" className="text-primary hover:underline font-medium">Maltepe Parke Ustası</Link>
+              <span>•</span>
+              <Link href="/istanbul/kadikoy" className="text-primary hover:underline font-medium">Kadıköy Parke Ustası</Link>
+              <span>•</span>
+              <Link href="/istanbul/besiktas" className="text-primary hover:underline font-medium">Beşiktaş Parke Ustası</Link>
+            </div>
           </div>
 
         </div>
-      </main>
+      </section>
     </div>
   );
 }

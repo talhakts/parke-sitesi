@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  const title = `${district.name} Parke Ustası | Laminat Parke & Süpürgelik`;
-  const description = `${district.name} genelinde laminat parke döşeme, süpürgelik montajı ve zemin tamiri. Usta işçiliği, şeffaf fiyatlar ve yerinde ücretsiz keşif için hemen arayın.`;
+  const info = getDistrictInfo(ilce);
+  const title = info?.metaTitle || `${district.name} Parke Ustası | Laminat Parke & Süpürgelik`;
+  const description = info?.metaDescription || `${district.name} genelinde laminat parke döşeme, süpürgelik montajı ve parke tamiri. Usta işçiliği, şeffaf fiyatlar ve yerinde ücretsiz keşif için hemen arayın.`;
   const isIndexable = isDistrictIndexable(district.slug);
 
   return {
@@ -56,11 +57,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parke Ustam",
       locale: "tr_TR",
       type: "website",
+      images: [
+        {
+          url: "/images/hero-bg.webp",
+          width: 1200,
+          height: 630,
+          alt: `${district.name} Parke Ustası ve Kocaeli Parke Döşeme`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: ["/images/hero-bg.webp"],
     },
   };
 }
@@ -149,6 +159,8 @@ export default async function KocaeliDistrictPage({ params }: Props) {
     </h1>
   );
 
+  const heroDescription = `${district.name} (Kocaeli) ve çevre mahallelerde uzman parke ustası ekibimizle laminat parke döşeme, süpürgelik montajı, eski parke sökümü ve zemin tamiri. Yerinde ücretsiz keşif için arayın.`;
+
   return (
     <div className="flex flex-col w-full">
       <script
@@ -160,7 +172,7 @@ export default async function KocaeliDistrictPage({ params }: Props) {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'Kocaeli', href: '/' },
+          { name: 'Kocaeli', href: '/#bolgeler' },
           { name: `${district.name} Parke Ustası` }
         ]} />
       </div>
@@ -168,15 +180,15 @@ export default async function KocaeliDistrictPage({ params }: Props) {
       <Hero 
         imageAlt={`${district.name} parke ustası kocaeli parke döşeme`}
         customH1={h1Heading}
-        description={info.intro}
+        description={heroDescription}
       />
       <TrustBadges />
       <Services />
       <DistrictContent district={info} />
       <PriceCalculator />
       <WhyUs />
-      <Gallery districtName={district.name} />
-      <Testimonials />
+      <Gallery districtName={district.name} districtSlug={district.slug} />
+      <Testimonials districtName={district.name} />
       <Contact initialDistrict={`${district.name} (Kocaeli)`} />
     </div>
   );

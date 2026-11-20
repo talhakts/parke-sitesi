@@ -30,10 +30,13 @@ export function Footer() {
               <li><Link href="/hizmetler/laminat-parke-doseme" className="hover:text-primary transition-colors">Laminat Parke Döşeme</Link></li>
               <li><Link href="/hizmetler/supurgelik-montaji" className="hover:text-primary transition-colors">Süpürgelik Montajı</Link></li>
               <li><Link href="/hizmetler/parke-tamiri" className="hover:text-primary transition-colors">Parke Tamiri ve Bakımı</Link></li>
+              <li><Link href="/hizmetler/eski-parke-sokumu" className="hover:text-primary transition-colors">Eski Parke Sökümü</Link></li>
+              <li><Link href="/hizmetler/pvc-lvt-spc-zemin" className="hover:text-primary transition-colors">PVC, LVT & SPC Zemin</Link></li>
+              <li><Link href="/hizmetler/yerden-isitmali-zemin-parke" className="hover:text-primary transition-colors">Yerden Isıtmalı Parke</Link></li>
+              <li><Link href="/hizmetler/ofis-ticari-zemin" className="hover:text-primary transition-colors">Ofis & Ticari Zemin</Link></li>
+              <li><Link href="/hizmetler/masif-parke-ve-sistre-cila" className="hover:text-primary transition-colors">Masif Parke & Sistre Cila</Link></li>
               <li><Link href="/parke-doseme-fiyatlari" className="hover:text-primary transition-colors">2026 İşçilik Fiyatları</Link></li>
               <li><Link href="/blog" className="hover:text-primary transition-colors">Zemin Rehberi ve Blog</Link></li>
-              <li><Link href="/#hesaplama" className="hover:text-primary transition-colors">Fiyat Hesaplama Aracı</Link></li>
-              <li><Link href="/#sss" className="hover:text-primary transition-colors">Sık Sorulan Sorular</Link></li>
             </ul>
           </div>
 
@@ -76,24 +79,43 @@ export function Footer() {
         </div>
 
         {/* Öncelikli İlçeler */}
-        <div className="mt-12 pt-8 border-t border-background/10">
-          <div className="mb-8">
-            <h4 className="text-sm font-semibold text-white mb-4">Öncelikli Hizmet Bölgelerimiz (Anadolu Yakası & Gebze)</h4>
+        <div className="mt-12 pt-8 border-t border-background/10 space-y-6">
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-3">Öncelikli Hizmet Bölgelerimiz (Anadolu Yakası & Gebze)</h4>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-background/60">
-              <Link href="/istanbul/pendik" className="hover:text-primary transition-colors font-medium text-white/90">Pendik Parke Ustası</Link>
-              <Link href="/istanbul/kartal" className="hover:text-primary transition-colors">Kartal Parke Ustası</Link>
+              <Link href="/istanbul/pendik" className="hover:text-primary transition-colors font-semibold text-white">Pendik Parke Ustası</Link>
+              <Link href="/istanbul/kartal" className="hover:text-primary transition-colors font-semibold text-white">Kartal Parke Ustası</Link>
               <Link href="/istanbul/maltepe" className="hover:text-primary transition-colors">Maltepe Parke Ustası</Link>
               <Link href="/istanbul/tuzla" className="hover:text-primary transition-colors">Tuzla Parke Ustası</Link>
               <Link href="/istanbul/kadikoy" className="hover:text-primary transition-colors">Kadıköy Parke Ustası</Link>
-              <Link href="/istanbul/umraniye" className="hover:text-primary transition-colors">Ümraniye Parke Ustası</Link>
               <Link href="/istanbul/atasehir" className="hover:text-primary transition-colors">Ataşehir Parke Ustası</Link>
+              <Link href="/istanbul/umraniye" className="hover:text-primary transition-colors">Ümraniye Parke Ustası</Link>
               <Link href="/istanbul/sancaktepe" className="hover:text-primary transition-colors">Sancaktepe Parke Ustası</Link>
               <Link href="/istanbul/sultanbeyli" className="hover:text-primary transition-colors">Sultanbeyli Parke Ustası</Link>
               <Link href="/istanbul/cekmekoy" className="hover:text-primary transition-colors">Çekmeköy Parke Ustası</Link>
               <Link href="/istanbul/uskudar" className="hover:text-primary transition-colors">Üsküdar Parke Ustası</Link>
+              <Link href="/istanbul/beykoz" className="hover:text-primary transition-colors">Beykoz Parke Ustası</Link>
               <Link href="/kocaeli/gebze" className="hover:text-primary transition-colors">Gebze Parke Ustası</Link>
               <Link href="/kocaeli/darica" className="hover:text-primary transition-colors">Darıca Parke Ustası</Link>
               <Link href="/kocaeli/cayirova" className="hover:text-primary transition-colors">Çayırova Parke Ustası</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-3">İstanbul Avrupa Yakası Hizmet Bölgeleri</h4>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-background/60">
+              <Link href="/istanbul/besiktas" className="hover:text-primary transition-colors">Beşiktaş Parke Ustası</Link>
+              <Link href="/istanbul/sisli" className="hover:text-primary transition-colors">Şişli Parke Ustası</Link>
+              <Link href="/istanbul/bakirkoy" className="hover:text-primary transition-colors">Bakırköy Parke Ustası</Link>
+              <Link href="/istanbul/sariyer" className="hover:text-primary transition-colors">Sarıyer Parke Ustası</Link>
+              <Link href="/istanbul/basaksehir" className="hover:text-primary transition-colors">Başakşehir Parke Ustası</Link>
+              <Link href="/istanbul/beylikduzu" className="hover:text-primary transition-colors">Beylikdüzü Parke Ustası</Link>
+              <Link href="/istanbul/kucukcekmece" className="hover:text-primary transition-colors">Küçükçekmece Parke Ustası</Link>
+              <Link href="/istanbul/bahcelievler" className="hover:text-primary transition-colors">Bahçelievler Parke Ustası</Link>
+              <Link href="/istanbul/avcilar" className="hover:text-primary transition-colors">Avcılar Parke Ustası</Link>
+              <Link href="/istanbul/eyupsultan" className="hover:text-primary transition-colors">Eyüpsultan Parke Ustası</Link>
+              <Link href="/istanbul/fatih" className="hover:text-primary transition-colors">Fatih Parke Ustası</Link>
+              <Link href="/istanbul/kagithane" className="hover:text-primary transition-colors">Kâğıthane Parke Ustası</Link>
             </div>
           </div>
 

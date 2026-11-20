@@ -36,8 +36,8 @@ export const siteConfig = {
 
   // Hizmet Bölgesi Bilgisi
   serviceAreas: {
-    primary: "İstanbul Anadolu Yakası, Gebze ve Tüm İstanbul",
-    description: "İstanbul (Anadolu & Avrupa Yakası) ve Kocaeli (Gebze, Darıca, Çayırova) genelinde yerinde ücretsiz keşif.",
+    primary: "Pendik, Kartal, İstanbul (Anadolu & Avrupa Yakası) ve Gebze",
+    description: "Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Kocaeli (Gebze, Darıca, Çayırova) genelinde yerinde ücretsiz keşif.",
     cities: ["İstanbul", "Kocaeli"]
   },
 
