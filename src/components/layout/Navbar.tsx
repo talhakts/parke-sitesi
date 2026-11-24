@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Phone, Menu, X, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { motion, AnimatePresence } from 'framer-motion'
 import { siteConfig } from '@/config/site.config'
 import { trackPhoneCall } from '@/lib/analytics'
 
@@ -13,13 +12,43 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesDropdown, setServicesDropdown] = useState(false)
   const [districtsDropdown, setDistrictsDropdown] = useState(false)
+  const scrolledRef = useRef(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
+      const next = window.scrollY > 24
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next
+        setIsScrolled(next)
+      }
     }
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const handlePointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setServicesDropdown(false)
+        setDistrictsDropdown(false)
+        setMobileMenuOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setServicesDropdown(false)
+        setDistrictsDropdown(false)
+        setMobileMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   const serviceSublinks = [
@@ -52,125 +81,164 @@ export function Navbar() {
   ]
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'glass py-3 shadow-md' : 'bg-transparent py-5'}`}>
+    <header
+      ref={headerRef}
+      className={`fixed top-0 left-0 right-0 z-[60] transition-[background-color,border-color,padding,box-shadow] duration-200 ease-out ${
+        isScrolled || mobileMenuOpen
+          ? 'bg-white dark:bg-neutral-950 border-b border-border/80 shadow-sm py-3'
+          : 'bg-gradient-to-b from-background/90 to-transparent border-b border-transparent py-4 lg:py-5'
+      }`}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold tracking-tighter text-foreground drop-shadow-md">
+          <Link
+            href="/"
+            onClick={() => {
+              setServicesDropdown(false)
+              setDistrictsDropdown(false)
+              setMobileMenuOpen(false)
+            }}
+            className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span className="text-2xl font-bold tracking-tight text-foreground">
               Parke<span className="text-primary">Ustam</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-7">
+          <nav className="hidden lg:flex items-center space-x-7" aria-label="Ana Menü">
             {/* Hizmetler Dropdown */}
-            <div 
+            <div
               className="relative"
-              onMouseEnter={() => setServicesDropdown(true)}
+              onMouseEnter={() => {
+                setServicesDropdown(true)
+                setDistrictsDropdown(false)
+              }}
               onMouseLeave={() => setServicesDropdown(false)}
             >
-              <button 
-                className="flex items-center gap-1 text-sm font-semibold transition-colors hover:text-primary text-foreground drop-shadow-sm py-2"
-                onClick={() => setServicesDropdown(!servicesDropdown)}
+              <button
+                type="button"
+                className="flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-primary text-foreground py-2 cursor-pointer"
+                onClick={() => {
+                  setServicesDropdown((prev) => !prev)
+                  setDistrictsDropdown(false)
+                }}
                 aria-expanded={servicesDropdown}
+                aria-haspopup="true"
               >
                 <span>Hizmetlerimiz</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-70 transition-transform duration-150 ${
+                    servicesDropdown ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
 
-              <AnimatePresence>
-                {servicesDropdown && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 w-60 p-2 rounded-2xl glass border border-border/80 shadow-2xl space-y-1 bg-background/95 backdrop-blur-xl"
-                  >
-                    {serviceSublinks.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={() => setServicesDropdown(false)}
-                        className="block px-3 py-2 rounded-xl text-xs font-medium text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div
+                className={`absolute top-full left-0 pt-2 transition-[opacity,transform,visibility] duration-150 ease-out ${
+                  servicesDropdown
+                    ? 'opacity-100 translate-y-0 pointer-events-auto visible'
+                    : 'opacity-0 -translate-y-1 pointer-events-none invisible'
+                }`}
+                aria-hidden={!servicesDropdown}
+              >
+                <div className="w-64 p-2 rounded-2xl bg-card border border-border/80 shadow-[0_14px_36px_-14px_rgba(20,20,19,0.16)] space-y-0.5">
+                  {serviceSublinks.map((sub) => (
+                    <Link
+                      key={sub.name}
+                      href={sub.href}
+                      tabIndex={servicesDropdown ? 0 : -1}
+                      onClick={() => setServicesDropdown(false)}
+                      className="block px-3 py-2 rounded-xl text-[13px] font-medium text-foreground/85 hover:text-primary hover:bg-secondary/80 transition-colors"
+                    >
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Fiyat Rehberi */}
-            <Link 
+            <Link
               href="/parke-doseme-fiyatlari"
-              className="text-sm font-semibold transition-colors hover:text-primary text-foreground drop-shadow-sm"
+              className="text-sm font-semibold transition-colors hover:text-primary text-foreground py-2"
             >
               Fiyat Rehberi
             </Link>
 
             {/* İlçeler Dropdown */}
-            <div 
+            <div
               className="relative"
-              onMouseEnter={() => setDistrictsDropdown(true)}
+              onMouseEnter={() => {
+                setDistrictsDropdown(true)
+                setServicesDropdown(false)
+              }}
               onMouseLeave={() => setDistrictsDropdown(false)}
             >
-              <button 
-                className="flex items-center gap-1 text-sm font-semibold transition-colors hover:text-primary text-foreground drop-shadow-sm py-2"
-                onClick={() => setDistrictsDropdown(!districtsDropdown)}
+              <button
+                type="button"
+                className="flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-primary text-foreground py-2 cursor-pointer"
+                onClick={() => {
+                  setDistrictsDropdown((prev) => !prev)
+                  setServicesDropdown(false)
+                }}
                 aria-expanded={districtsDropdown}
+                aria-haspopup="true"
               >
                 <span>İlçeler</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-70 transition-transform duration-150 ${
+                    districtsDropdown ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
 
-              <AnimatePresence>
-                {districtsDropdown && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 w-64 p-2 rounded-2xl glass border border-border/80 shadow-2xl space-y-1 bg-background/95 backdrop-blur-xl max-h-[80vh] overflow-y-auto"
-                  >
-                    {districtSublinks.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={() => setDistrictsDropdown(false)}
-                        className="block px-3 py-2 rounded-xl text-xs font-medium text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div
+                className={`absolute top-full left-0 pt-2 transition-[opacity,transform,visibility] duration-150 ease-out ${
+                  districtsDropdown
+                    ? 'opacity-100 translate-y-0 pointer-events-auto visible'
+                    : 'opacity-0 -translate-y-1 pointer-events-none invisible'
+                }`}
+                aria-hidden={!districtsDropdown}
+              >
+                <div className="w-64 p-2 rounded-2xl bg-card border border-border/80 shadow-[0_14px_36px_-14px_rgba(20,20,19,0.16)] space-y-0.5 max-h-[75vh] overflow-y-auto overscroll-contain">
+                  {districtSublinks.map((sub) => (
+                    <Link
+                      key={sub.name}
+                      href={sub.href}
+                      tabIndex={districtsDropdown ? 0 : -1}
+                      onClick={() => setDistrictsDropdown(false)}
+                      className="block px-3 py-2 rounded-xl text-[13px] font-medium text-foreground/85 hover:text-primary hover:bg-secondary/80 transition-colors"
+                    >
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Blog */}
-            <Link 
+            <Link
               href="/blog"
-              className="text-sm font-semibold transition-colors hover:text-primary text-foreground drop-shadow-sm"
+              className="text-sm font-semibold transition-colors hover:text-primary text-foreground py-2"
             >
               Blog
             </Link>
 
             {/* İletişim */}
-            <Link 
+            <Link
               href="/#iletisim"
-              className="text-sm font-semibold transition-colors hover:text-primary text-foreground drop-shadow-sm"
+              className="text-sm font-semibold transition-colors hover:text-primary text-foreground py-2"
             >
               İletişim
             </Link>
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
-            <Button 
-              variant="default" 
-              size="lg" 
-              className="rounded-full shadow-lg shadow-primary/20 gap-2 font-semibold" 
+            <Button
+              variant="default"
+              size="lg"
+              className="rounded-full shadow-sm gap-2 font-semibold"
               asChild
               onClick={() => trackPhoneCall('navbar_cta')}
             >
@@ -182,10 +250,12 @@ export function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
-            className="lg:hidden p-2 text-foreground" 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          <button
+            type="button"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-foreground hover:bg-secondary/80 transition-colors"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Menüyü Aç"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -197,88 +267,85 @@ export function Navbar() {
       </div>
 
       {/* Mobile Nav */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl p-5 lg:hidden max-h-[85vh] overflow-y-auto"
-          >
-            <div className="flex flex-col space-y-3">
-              <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary px-2">Hizmetlerimiz</span>
-                {serviceSublinks.map((sub) => (
+      {mobileMenuOpen && (
+        <div className="absolute top-full left-0 right-0 bg-card border-b border-border shadow-xl p-5 pb-10 lg:hidden h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col space-y-3">
+            <div className="space-y-0.5">
+              <span className="block text-xs font-bold uppercase tracking-wider text-primary px-3 py-1">
+                Hizmetlerimiz
+              </span>
+              {serviceSublinks.map((sub) => (
+                <Link
+                  key={sub.name}
+                  href={sub.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
+                >
+                  {sub.name}
+                </Link>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-border/70">
+              <Link
+                href="/parke-doseme-fiyatlari"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
+              >
+                Fiyat Rehberi (2026 İşçilik)
+              </Link>
+            </div>
+
+            <div className="space-y-1 pt-2 border-t border-border/70">
+              <span className="block text-xs font-bold uppercase tracking-wider text-primary px-3 py-1">
+                Popüler İlçeler
+              </span>
+              <div className="grid grid-cols-2 gap-1">
+                {districtSublinks.slice(1, 7).map((sub) => (
                   <Link
                     key={sub.name}
                     href={sub.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block text-foreground font-medium p-2 text-sm hover:bg-muted rounded-xl transition-colors"
+                    className="flex items-center min-h-[44px] px-3 text-foreground/85 text-xs font-medium hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
                   >
-                    {sub.name}
+                    {sub.name.replace(' Parke Ustası', '')}
                   </Link>
                 ))}
               </div>
-
-              <div className="pt-2 border-t border-border/50">
-                <Link
-                  href="/parke-doseme-fiyatlari"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-foreground font-medium p-2 text-sm hover:bg-muted rounded-xl transition-colors"
-                >
-                  Fiyat Rehberi (2026 İşçilik)
-                </Link>
-              </div>
-
-              <div className="space-y-1 pt-2 border-t border-border/50">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary px-2">Popüler İlçeler</span>
-                <div className="grid grid-cols-2 gap-1">
-                  {districtSublinks.slice(1, 7).map((sub) => (
-                    <Link
-                      key={sub.name}
-                      href={sub.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-foreground/80 text-xs p-2 hover:bg-muted rounded-xl transition-colors"
-                    >
-                      {sub.name.replace(' Parke Ustası', '')}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-border/50 space-y-1">
-                <Link
-                  href="/blog"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-foreground font-medium p-2 text-sm hover:bg-muted rounded-xl transition-colors"
-                >
-                  Blog ve Rehber
-                </Link>
-                <Link
-                  href="/#iletisim"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-foreground font-medium p-2 text-sm hover:bg-muted rounded-xl transition-colors"
-                >
-                  İletişim & Keşif Formu
-                </Link>
-              </div>
-
-              <Button 
-                variant="default" 
-                className="w-full mt-4 gap-2 rounded-full h-12" 
-                size="lg" 
-                asChild
-                onClick={() => trackPhoneCall('navbar_mobile_cta')}
-              >
-                <a href={`tel:${siteConfig.phoneRaw}`}>
-                  <Phone className="w-4 h-4" />
-                  Hemen Ara: {siteConfig.phoneFormatted}
-                </a>
-              </Button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="pt-2 border-t border-border/70 space-y-0.5">
+              <Link
+                href="/blog"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
+              >
+                Blog ve Rehber
+              </Link>
+              <Link
+                href="/#iletisim"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
+              >
+                İletişim & Keşif Formu
+              </Link>
+            </div>
+
+            <Button
+              variant="default"
+              className="w-full mt-2 gap-2 rounded-full h-12 font-semibold"
+              size="lg"
+              asChild
+              onClick={() => trackPhoneCall('navbar_mobile_cta')}
+            >
+              <a href={`tel:${siteConfig.phoneRaw}`}>
+                <Phone className="w-4 h-4" />
+                Hemen Ara: {siteConfig.phoneFormatted}
+              </a>
+            </Button>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

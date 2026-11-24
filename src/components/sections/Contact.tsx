@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, Mail, MapPin, Send, CheckCircle2, ArrowRight, MessageSquare, User, MapPinned, Loader2 } from 'lucide-react'
+import { Phone, Mail, MapPin, Send, CheckCircle2, ArrowRight, MessageSquare, User, MapPinned, Loader2, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Reveal } from '@/components/ui/Reveal'
 import { districts } from '@/lib/districts'
 import { siteConfig } from '@/config/site.config'
 import { trackFormSubmission, trackPhoneCall, trackWhatsAppClick } from '@/lib/analytics'
@@ -62,101 +62,100 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
   );
 
   return (
-    <section id="iletisim" className="py-20 bg-muted/30 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/10 blur-[100px] rounded-full pointer-events-none" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          
+    <section id="iletisim" className="py-20 lg:py-24 bg-muted/30 border-t border-border/60">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
           {/* Sol Taraf: İletişim Bilgileri */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <Reveal className="space-y-8">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span>Ücretsiz Keşif &amp; İletişim</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
                 Bizimle <span className="text-primary">İletişime Geçin</span>
               </h2>
-              <p className="text-lg text-foreground/70 leading-relaxed">
+              <p className="text-base sm:text-lg text-foreground/75 leading-relaxed">
                 Ücretsiz keşif talebi, anında işçilik teklifi veya zemin hakkında merak ettiğiniz sorular için formu doldurabilir ya da doğrudan arayabilirsiniz.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 glass rounded-2xl border border-white/20 hover:border-primary/30 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                  <Phone className="w-6 h-6" />
+            <div className="space-y-3.5">
+              <div className="flex items-center gap-4 p-4 sm:p-5 bg-card rounded-2xl border border-border/80 shadow-xs hover:border-primary/40 transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <Phone className="w-5 h-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-foreground/50 uppercase tracking-wider">Telefon / WhatsApp</p>
-                  <a 
-                    href={`tel:${siteConfig.phoneRaw}`} 
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground/55 uppercase tracking-wider">
+                    Telefon / WhatsApp
+                  </p>
+                  <a
+                    href={`tel:${siteConfig.phoneRaw}`}
                     onClick={() => trackPhoneCall('contact_section')}
-                    className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+                    className="min-h-[44px] inline-flex items-center text-lg sm:text-xl font-bold text-foreground hover:text-primary transition-colors"
                   >
                     {siteConfig.phone}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 glass rounded-2xl border border-white/20 hover:border-primary/30 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                  <Mail className="w-6 h-6" />
+              <div className="flex items-center gap-4 p-4 sm:p-5 bg-card rounded-2xl border border-border/80 shadow-xs hover:border-primary/40 transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <Mail className="w-5 h-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-foreground/50 uppercase tracking-wider">E-posta</p>
-                  <a href={`mailto:${siteConfig.email}`} className="text-xl font-bold text-foreground hover:text-primary transition-colors">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground/55 uppercase tracking-wider">
+                    E-posta
+                  </p>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="min-h-[44px] inline-flex items-center text-lg sm:text-xl font-bold text-foreground hover:text-primary transition-colors break-all sm:break-normal"
+                  >
                     {siteConfig.email}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 glass rounded-2xl border border-white/20 hover:border-primary/30 transition-colors">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                  <MapPin className="w-6 h-6" />
+              <div className="flex items-center gap-4 p-4 sm:p-5 bg-card rounded-2xl border border-border/80 shadow-xs hover:border-primary/40 transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <MapPin className="w-5 h-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-foreground/50 uppercase tracking-wider">Hizmet Alanımız</p>
-                  <p className="text-base sm:text-lg font-bold text-foreground">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground/55 uppercase tracking-wider">
+                    Hizmet Alanımız
+                  </p>
+                  <p className="text-base sm:text-lg font-bold text-foreground leading-snug pt-0.5">
                     {siteConfig.serviceAreas.primary}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-2">
+            <div className="p-5 rounded-2xl bg-card border border-border/80 border-l-4 border-l-primary shadow-xs space-y-1.5">
               <p className="font-semibold text-foreground text-sm flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                Çalışma Saatleri & Dönüş Süresi
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-primary shrink-0" />
+                <span>Çalışma Saatleri &amp; Dönüş Süresi</span>
               </p>
-              <p className="text-xs text-foreground/75 leading-relaxed">
+              <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed">
                 {siteConfig.workingHours}. {siteConfig.responseTime}.
               </p>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Sağ Taraf: İletişim Formu */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass p-8 md:p-10 rounded-3xl border border-white/20 shadow-2xl relative"
-          >
-            <AnimatePresence mode="wait">
+          <Reveal delayMs={80}>
+            <div className="bg-card p-6 sm:p-8 md:p-10 rounded-3xl border border-border/80 shadow-xl">
               {!isSubmitted ? (
-                <motion.form 
-                  key="form"
+                <form
                   onSubmit={handleSubmit}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-4"
+                  className="space-y-4 animate-in fade-in duration-300"
                 >
-                  <div className="space-y-1">
-                    <h3 className="text-2xl font-bold text-foreground">Ücretsiz Keşif Formu</h3>
+                  <div className="space-y-1.5 pb-1">
+                    <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                      Ücretsiz Keşif Formu
+                    </h3>
                     <p className="text-sm text-foreground/70">
                       Bilgilerinizi bırakın, parke ustamız size en uygun teklifle ulaşsın.
                     </p>
@@ -174,16 +173,20 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                   />
 
                   {errorMessage && (
-                    <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs font-medium">
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm font-medium"
+                    >
                       {errorMessage}
                     </div>
                   )}
 
                   {/* İsim Alanı */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label htmlFor="contact-name" className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-primary" />
-                      Adınız ve Soyadınız <span className="text-primary">*</span>
+                      <User className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>Adınız ve Soyadınız</span>
+                      <span className="text-primary">*</span>
                     </label>
                     <Input
                       id="contact-name"
@@ -193,15 +196,16 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                       placeholder="Örn: Ahmet Demir"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="h-11 bg-background/60 rounded-xl text-sm"
+                      className="h-12 bg-background border-border/80 rounded-xl text-sm px-3.5"
                     />
                   </div>
 
                   {/* Telefon Alanı */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label htmlFor="contact-phone" className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-primary" />
-                      Telefon Numaranız <span className="text-primary">*</span>
+                      <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>Telefon Numaranız</span>
+                      <span className="text-primary">*</span>
                     </label>
                     <Input
                       id="contact-phone"
@@ -212,15 +216,15 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                       placeholder="Örn: 0535 000 00 00"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="h-11 bg-background/60 rounded-xl text-sm"
+                      className="h-12 bg-background border-border/80 rounded-xl text-sm px-3.5"
                     />
                   </div>
 
                   {/* İlçe Alanı */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label htmlFor="contact-district" className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
-                      <MapPinned className="w-3.5 h-3.5 text-primary" />
-                      Bulunduğunuz İlçe / Bölge
+                      <MapPinned className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>Bulunduğunuz İlçe / Bölge</span>
                     </label>
                     <div className="relative">
                       <input
@@ -231,35 +235,35 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                         placeholder="İlçe seçin veya yazın (Örn: Kadıköy, Gebze...)"
                         value={formData.district}
                         onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                        className="w-full h-11 bg-background/60 rounded-xl border border-input px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 text-foreground"
+                        className="w-full h-12 bg-background rounded-xl border border-border/80 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary text-foreground transition-colors"
                       />
                       <datalist id="district-list">
-                        {districts.map((d, i) => (
-                          <option key={i} value={`${d.name} (${d.region === "Kocaeli" ? "Kocaeli" : "İstanbul"})`} />
+                        {districts.map((d) => (
+                          <option key={d.slug} value={`${d.name} (${d.region === "Kocaeli" ? "Kocaeli" : "İstanbul"})`} />
                         ))}
                       </datalist>
                     </div>
                   </div>
 
                   {/* Mesaj Alanı */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label htmlFor="contact-message" className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-primary" />
-                      Talebiniz / Yaklaşık Metrekare
+                      <MessageSquare className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>Talebiniz / Yaklaşık Metrekare</span>
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={2}
+                      rows={3}
                       placeholder="Örn: 90 m² salon ve odalara laminat parke döşeme + süpürgelik montajı."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-background/60 rounded-xl border border-input p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none text-foreground"
+                      className="w-full min-h-[88px] bg-background rounded-xl border border-border/80 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary resize-none text-foreground transition-colors"
                     />
                   </div>
 
                   {/* KVKK Onay Kutusu */}
                   <div className="pt-1">
-                    <label className="flex items-start gap-2.5 cursor-pointer text-xs text-foreground/75 select-none">
+                    <label className="min-h-[44px] flex items-start gap-3 py-1 cursor-pointer text-xs text-foreground/75 select-none leading-relaxed">
                       <input
                         type="checkbox"
                         checked={formData.kvkkConsent}
@@ -278,21 +282,21 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                   </div>
 
                   {/* Gönder Butonu */}
-                  <Button 
-                    type="submit" 
-                    size="lg" 
+                  <Button
+                    type="submit"
+                    size="lg"
                     disabled={isSubmitting}
-                    className="w-full h-13 rounded-full text-base font-semibold gap-2 shadow-lg shadow-primary/20 hover:scale-[1.01] transition-transform"
+                    className="w-full min-h-[48px] h-12 sm:h-13 rounded-full text-base font-semibold gap-2 shadow-md transition-colors cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin" />
-                        Gönderiliyor...
+                        <span>Gönderiliyor...</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        Ücretsiz Keşif ve Fiyat Teklifi Al
+                        <span>Ücretsiz Keşif ve Fiyat Teklifi Al</span>
                       </>
                     )}
                   </Button>
@@ -303,62 +307,61 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackWhatsAppClick('contact_form_fallback')}
-                      className="text-xs text-foreground/70 hover:text-primary transition-colors inline-flex items-center gap-1"
+                      className="min-h-[44px] text-xs sm:text-sm text-foreground/70 hover:text-primary transition-colors inline-flex items-center justify-center gap-1.5 px-2"
                     >
                       <span>Veya doğrudan WhatsApp üzerinden hızlı teklif isteyin</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
-                </motion.form>
+                </form>
               ) : (
-                <motion.div 
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-6 space-y-5"
-                >
-                  <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                    <CheckCircle2 className="w-10 h-10 text-primary" />
+                <div className="text-center py-8 space-y-6 animate-in fade-in duration-300">
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
+                    <CheckCircle2 className="w-9 h-9 text-primary" />
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-foreground">Talebiniz Başarıyla Alındı!</h3>
-                    <p className="text-foreground/75 text-sm max-w-sm mx-auto">
+                    <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                      Talebiniz Başarıyla Alındı!
+                    </h3>
+                    <p className="text-foreground/75 text-sm sm:text-base max-w-sm mx-auto leading-relaxed">
                       Teşekkür ederiz Sayın <strong className="text-foreground">{formData.name}</strong>. Talebiniz ustamıza iletildi; en kısa sürede telefonla aranarak keşif randevunuz netleştirilecektir.
                     </p>
                   </div>
 
                   <div className="pt-2 space-y-3">
-                    <Button 
-                      size="lg" 
-                      className="w-full h-12 rounded-full gap-2 shadow-lg shadow-primary/20"
+                    <Button
+                      size="lg"
+                      className="w-full min-h-[48px] h-12 rounded-full gap-2 shadow-md"
                       asChild
-                      onClick={() => trackWhatsAppClick('success_screen')}
                     >
-                      <a 
+                      <a
                         href={`https://wa.me/${siteConfig.whatsappRaw}?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackWhatsAppClick('success_screen')}
                       >
-                        WhatsApp&apos;tan Anında Onay Al <ArrowRight className="w-4 h-4" />
+                        <span>WhatsApp&apos;tan Anında Onay Al</span>
+                        <ArrowRight className="w-4 h-4" />
                       </a>
                     </Button>
 
-                    <Button 
-                      variant="ghost" 
+                    <Button
+                      type="button"
+                      variant="ghost"
                       onClick={() => {
                         setIsSubmitted(false);
                         setFormData({ name: '', phone: '', district: initialDistrict, message: '', kvkkConsent: false, honeypot: '' });
                       }}
-                      className="text-xs text-foreground/60 hover:text-foreground"
+                      className="min-h-[44px] text-xs sm:text-sm text-foreground/65 hover:text-foreground cursor-pointer"
                     >
                       Yeni Talep Gönder
                     </Button>
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
-          </motion.div>
+            </div>
+          </Reveal>
 
         </div>
       </div>

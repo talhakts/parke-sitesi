@@ -122,7 +122,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="tr" suppressHydrationWarning className="scroll-smooth">
+    <html lang="tr" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -138,9 +138,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen">
+          <div className="flex flex-col min-h-screen overflow-x-clip">
             <Navbar />
-            <main className="flex-1 pb-16 md:pb-0">
+            <main className="flex-1 pb-24 md:pb-0">
               {children}
             </main>
             <Footer />

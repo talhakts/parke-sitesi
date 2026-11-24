@@ -34,15 +34,16 @@ export function CookieConsent() {
 
   return (
     <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
-      <div className="p-4 rounded-2xl bg-background/95 backdrop-blur-xl border border-border shadow-2xl space-y-3">
+      <div className="p-4 rounded-2xl bg-card text-card-foreground border border-border shadow-2xl space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-primary font-semibold text-sm">
             <Cookie className="w-5 h-5 shrink-0" />
             <span>Çerez ve Gizlilik Tercihleri</span>
           </div>
           <button
+            type="button"
             onClick={() => setIsVisible(false)}
-            className="text-foreground/50 hover:text-foreground p-1 rounded-md"
+            className="text-foreground/50 hover:text-foreground hover:bg-secondary/80 p-1.5 rounded-lg transition-colors"
             aria-label="Kapat"
           >
             <X className="w-4 h-4" />
@@ -61,7 +62,7 @@ export function CookieConsent() {
           <Button
             size="sm"
             onClick={acceptCookies}
-            className="flex-1 h-9 rounded-xl text-xs font-semibold"
+            className="flex-1 h-10 rounded-xl text-xs font-semibold"
           >
             Kabul Ediyorum
           </Button>
@@ -69,7 +70,7 @@ export function CookieConsent() {
             size="sm"
             variant="outline"
             onClick={() => setIsVisible(false)}
-            className="h-9 rounded-xl text-xs"
+            className="h-10 rounded-xl text-xs"
           >
             Kapat
           </Button>

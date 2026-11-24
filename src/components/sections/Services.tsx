@@ -1,10 +1,16 @@
-"use client"
-
 import React from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Hammer, Layers, LayoutGrid, Ruler, Trash2, Briefcase, Home, Store } from 'lucide-react'
+import {
+  Hammer,
+  Layers,
+  LayoutGrid,
+  Ruler,
+  Trash2,
+  Briefcase,
+  Home,
+  Store,
+  ArrowUpRight,
+} from 'lucide-react'
 
 const services = [
   {
@@ -55,58 +61,63 @@ const services = [
     icon: Store,
     href: "/hizmetler/pvc-lvt-spc-zemin",
   }
-]
+] as const
 
 export function Services() {
   return (
-    <section id="hizmetler" className="py-20 bg-background/50 relative">
+    <section id="hizmetler" className="py-20 lg:py-24 bg-background relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl lg:text-5xl font-bold text-foreground mb-4"
-          >
+        <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border/80 text-xs font-semibold uppercase tracking-wider text-primary">
+            Zemin Çözümleri
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
             Profesyonel <span className="text-primary">Hizmetlerimiz</span>
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-foreground/70 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-base sm:text-lg text-foreground/75 leading-relaxed">
             Yaşam alanlarınıza değer katacak, estetik ve dayanıklı zemin kaplama çözümleri sunuyoruz.
-          </motion.p>
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.4 }}
-            >
-              <Link href={service.href} className="block h-full focus:outline-none focus:ring-2 focus:ring-primary rounded-2xl">
-                <Card className="h-full glass border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                      <service.icon className="w-6 h-6" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          {services.map((service, index) => {
+            const indexLabel = String(index + 1).padStart(2, '0')
+            return (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="group relative flex flex-col justify-between rounded-2xl bg-card border border-border/80 p-6 overflow-hidden transition-[border-color,box-shadow,transform] duration-200 hover:border-primary/45 hover:shadow-[0_14px_34px_-16px_rgba(20,20,19,0.16)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-primary scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"
+                />
+
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-secondary border border-border/70 text-primary flex items-center justify-center transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
+                      <service.icon className="w-5 h-5" />
                     </div>
-                    <CardTitle className="text-xl group-hover:text-primary transition-colors">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm text-foreground/70">
-                      {service.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                    <span className="text-xs font-mono font-semibold tracking-widest text-foreground/45 group-hover:text-primary transition-colors duration-200">
+                      {indexLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold tracking-tight text-foreground mb-2.5 group-hover:text-primary transition-colors duration-200">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-foreground/75 leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground/75 group-hover:text-primary transition-colors duration-200">
+                  <span>Detaylı İncele</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
               </Link>
-            </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

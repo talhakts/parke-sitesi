@@ -1,7 +1,8 @@
 "use client"
 
 import React from 'react'
-import { motion } from 'framer-motion'
+import { HelpCircle } from 'lucide-react'
+import { Reveal } from '@/components/ui/Reveal'
 import {
   Accordion,
   AccordionContent,
@@ -46,41 +47,47 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section id="sss" className="py-20 bg-background">
+    <section id="sss" className="py-20 lg:py-24 bg-background border-t border-border/50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-        <div className="text-center mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl lg:text-4xl font-bold text-foreground mb-4"
-          >
-            Sık Sorulan <span className="text-primary">Sorular</span>
-          </motion.h2>
-          <p className="text-foreground/70">
-            Parke döşeme, zemin hazırlığı ve uygulama süreçleri hakkında merak edilenlerin doğru yanıtları.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>Merak Edilenler</span>
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+              Sık Sorulan <span className="text-primary">Sorular</span>
+            </h2>
+            <p className="text-base text-foreground/70 max-w-xl mx-auto">
+              Parke döşeme, zemin hazırlığı ve uygulama süreçleri hakkında merak edilenlerin doğru yanıtları.
+            </p>
+          </div>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <Accordion defaultValue={["item-0"]} className="w-full space-y-4">
+        <Reveal delayMs={80}>
+          <Accordion defaultValue={["item-0"]} className="w-full space-y-3.5">
             {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="glass px-6 rounded-xl border-border/50">
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline hover:text-primary transition-colors">
-                  {faq.question}
+              <AccordionItem
+                key={index}
+                value={`item-${index}`}
+                className="bg-card border border-border/80 px-5 sm:px-6 rounded-2xl shadow-xs hover:border-primary/40 transition-colors"
+              >
+                <AccordionTrigger className="py-4 sm:py-5 min-h-[56px] text-left text-base font-semibold text-foreground hover:no-underline hover:text-primary transition-colors gap-4">
+                  <span className="flex items-center gap-3.5 text-left">
+                    <span className="font-mono text-xs font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-md shrink-0">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
                 </AccordionTrigger>
-                <AccordionContent className="text-foreground/70 leading-relaxed pb-4">
+                <AccordionContent className="text-foreground/75 text-sm sm:text-base leading-relaxed pb-5 sm:pl-12">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </motion.div>
-        
+        </Reveal>
+
         {/* FAQ Schema for SEO */}
         <script
           type="application/ld+json"

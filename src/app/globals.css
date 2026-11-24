@@ -56,70 +56,111 @@
 }
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #1B1B1B;
+  --background: #FAF8F5;
+  --foreground: #141413;
   --card: #FFFFFF;
-  --card-foreground: #1B1B1B;
+  --card-foreground: #141413;
   --popover: #FFFFFF;
-  --popover-foreground: #1B1B1B;
+  --popover-foreground: #141413;
   --primary: #C89B3C;
   --primary-foreground: #FFFFFF;
-  --secondary: #F7F7F7;
-  --secondary-foreground: #1B1B1B;
-  --muted: #F7F7F7;
-  --muted-foreground: #737373;
+  --secondary: #F4F1EA;
+  --secondary-foreground: #141413;
+  --muted: #F4F1EA;
+  --muted-foreground: #6B6860;
   --accent: #E8C56B;
-  --accent-foreground: #1B1B1B;
+  --accent-foreground: #141413;
   --destructive: #ef4444;
   --destructive-foreground: #FFFFFF;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
+  --border: #E7E2D8;
+  --input: #E7E2D8;
   --ring: #C89B3C;
   --radius: 0.75rem;
 
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #1B1B1B;
+  --sidebar: #FAF8F5;
+  --sidebar-foreground: #141413;
   --sidebar-primary: #C89B3C;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F7F7F7;
-  --sidebar-accent-foreground: #1B1B1B;
-  --sidebar-border: #e5e5e5;
+  --sidebar-accent: #F4F1EA;
+  --sidebar-accent-foreground: #141413;
+  --sidebar-border: #E7E2D8;
   --sidebar-ring: #C89B3C;
 }
 
 .dark {
-  --background: #1B1B1B;
-  --foreground: #FFFFFF;
-  --card: #262626;
-  --card-foreground: #FFFFFF;
-  --popover: #262626;
-  --popover-foreground: #FFFFFF;
+  --background: #141413;
+  --foreground: #FAF8F5;
+  --card: #1C1C1A;
+  --card-foreground: #FAF8F5;
+  --popover: #1C1C1A;
+  --popover-foreground: #FAF8F5;
   --primary: #C89B3C;
   --primary-foreground: #FFFFFF;
-  --secondary: #262626;
-  --secondary-foreground: #FFFFFF;
-  --muted: #404040;
-  --muted-foreground: #a3a3a3;
+  --secondary: #242320;
+  --secondary-foreground: #FAF8F5;
+  --muted: #2B2A27;
+  --muted-foreground: #A8A39A;
   --accent: #E8C56B;
-  --accent-foreground: #1B1B1B;
+  --accent-foreground: #141413;
   --destructive: #ef4444;
   --destructive-foreground: #FFFFFF;
-  --border: #404040;
-  --input: #404040;
+  --border: #2E2D29;
+  --input: #2E2D29;
   --ring: #C89B3C;
 
-  --sidebar: #1B1B1B;
-  --sidebar-foreground: #FFFFFF;
+  --sidebar: #141413;
+  --sidebar-foreground: #FAF8F5;
   --sidebar-primary: #C89B3C;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #262626;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #404040;
+  --sidebar-accent: #242320;
+  --sidebar-accent-foreground: #FAF8F5;
+  --sidebar-border: #2E2D29;
   --sidebar-ring: #C89B3C;
 }
 
 @utility glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/20 dark:bg-black/50 dark:border-white/10;
+  @apply bg-white/95 border border-border/80 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-16px_rgba(20,20,19,0.12)] dark:bg-neutral-900/95 dark:border-white/10;
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.reveal-gpu {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-gpu.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+    will-change: auto;
+  }
+
+  .reveal-gpu {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
 }
 
 @layer base {
@@ -129,17 +170,12 @@
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+    overflow-x: clip;
   }
 
-  html {
-    @apply scroll-smooth;
-  }
-
-  @media (max-width: 768px) {
-
-    html,
-    body {
-      overflow-x: hidden;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
   }
 }
