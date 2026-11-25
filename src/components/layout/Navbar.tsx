@@ -66,6 +66,7 @@ export function Navbar() {
 
   const districtSublinks = [
     { name: "Tüm Hizmet Bölgeleri", href: "/#bolgeler" },
+    { name: "Anadolu Yakası Parke Ustası", href: "/istanbul/anadolu-yakasi" },
     { name: "Pendik Parke Ustası", href: "/istanbul/pendik" },
     { name: "Kartal Parke Ustası", href: "/istanbul/kartal" },
     { name: "Maltepe Parke Ustası", href: "/istanbul/maltepe" },

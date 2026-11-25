@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Hero } from '@/components/sections/Hero';
 import { TrustBadges } from '@/components/sections/TrustBadges';
@@ -7,7 +6,8 @@ import { PriceCalculator } from '@/components/sections/PriceCalculator';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Gallery } from '@/components/sections/Gallery';
 import { Contact } from '@/components/sections/Contact';
-import { CheckCircle2, Layers, MapPin, HelpCircle, Briefcase, Home, Sparkles } from 'lucide-react';
+import { ServiceLocalLinks } from '@/components/sections/ServiceLocalLinks';
+import { CheckCircle2, Layers, HelpCircle, Briefcase, Home, Sparkles } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -264,40 +264,10 @@ export default function LaminateFlooringPage() {
             </div>
           </div>
 
-          {/* İlçelere Doğal İç Bağlantılar */}
-          <div className="glass p-8 rounded-3xl border border-border/50 space-y-4">
-            <div className="flex items-center gap-2 text-primary font-bold text-lg">
-              <MapPin className="w-5 h-5 shrink-0" />
-              <h3>Laminat Parke Döşeme Hizmeti Verdiğimiz Başlıca İlçeler</h3>
-            </div>
-            <p className="text-sm text-foreground/70 leading-relaxed">
-              İstanbul genelinde ve özellikle Anadolu Yakası ilçelerimizde yerinde ücretsiz keşif desteği sunuyoruz. İlçe bazlı detaylar için sayfalarımızı ziyaret edebilirsiniz:
-            </p>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {[
-                { name: "Pendik", href: "/istanbul/pendik" },
-                { name: "Kartal", href: "/istanbul/kartal" },
-                { name: "Maltepe", href: "/istanbul/maltepe" },
-                { name: "Tuzla", href: "/istanbul/tuzla" },
-                { name: "Kadıköy", href: "/istanbul/kadikoy" },
-                { name: "Ümraniye", href: "/istanbul/umraniye" },
-                { name: "Ataşehir", href: "/istanbul/atasehir" },
-                { name: "Sancaktepe", href: "/istanbul/sancaktepe" },
-                { name: "Sultanbeyli", href: "/istanbul/sultanbeyli" },
-                { name: "Gebze", href: "/kocaeli/gebze" },
-              ].map((loc, idx) => (
-                <Link
-                  key={idx}
-                  href={loc.href}
-                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-background border border-border hover:border-primary hover:text-primary transition-all shadow-sm"
-                >
-                  {loc.name} Laminat Parke Ustası
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
+
+      <ServiceLocalLinks serviceName="Laminat Parke Döşeme" />
 
       {/* SSS Bölümü */}
       <section className="py-16 bg-muted/20 border-t border-border/40">

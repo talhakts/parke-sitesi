@@ -28,31 +28,92 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Kadıköy Parke Ustası | Laminat Parke & Süpürgelik",
     metaDescription: "Kadıköy Moda, Caddebostan, Suadiye, Bostancı ve Göztepe'de parke ustası. Laminat parke döşeme, lake süpürgelik ve parke tamiri için ücretsiz keşif.",
-    housingNotes: "Moda ve Fenerbahçe'nin tarihi ve yüksek tavanlı apartmanlarında ses yalıtımlı şilte ve 45° gönye lake süpürgelik; sahil şeridinde neme dirençli AC4/32. sınıf parkeler.",
+    customH1Text: "Kadıköy Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Moda ve Fenerbahçe'nin yüksek tavanlı köklü apartmanlarında darbe sesi yalıtımlı şilte ve 8–10 cm 45° gönye lake süpürgelik; Caddebostan, Suadiye ve Bostancı sahil şeridinde neme dirençli AC4/AC5 derzli parkeler.",
     neighborhoods: ['Caferağa (Moda)', 'Fenerbahçe', 'Caddebostan', 'Suadiye', 'Bostancı', 'Erenköy', 'Göztepe', 'Kozyatağı', 'Feneryolu', 'Acıbadem', 'Rasimpaşa', 'Sahrayıcedit'],
-    intro: "Kadıköy'ün tarihi apartmanlarından sahil şeridindeki modern rezidanslarına kadar tüm konut tiplerinde uzman zemin çözümleri sunuyoruz. Moda, Caddebostan, Suadiye ve Fenerbahçe gibi nem ve yoğun kullanıma maruz kalan bölgelerde yüksek dayanımlı laminat ve lamine parke montajı yapıyoruz. Kadıköy parke ustası arayışınızda saha tecrübemizle titiz işçilik ve doğru montaj sağlıyoruz.",
+    intro: "Kadıköy'ün tarihi apartmanlarından Bağdat Caddesi ve sahil şeridindeki yenilenen dairelerine kadar tüm konut tiplerinde uzman zemin çözümleri sunuyoruz. Moda, Caddebostan, Suadiye, Göztepe ve Bostancı'da yüksek dayanımlı laminat, lamine ve suya dayanıklı SPC parke montajı yapıyoruz. Kadıköy parke ustası ekibimiz lazer metre ile ücretsiz keşif, şap nem/mastar kontrolü ve tozsuz süpürgelik işçiliğiyle temiz teslimat sağlar.",
     neighbors: [
       { name: "Üsküdar", slug: "uskudar", region: "istanbul" },
       { name: "Ataşehir", slug: "atasehir", region: "istanbul" },
-      { name: "Maltepe", slug: "maltepe", region: "istanbul" }
+      { name: "Maltepe", slug: "maltepe", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Kadıköy'ün tüm mahallelerine aynı gün ücretsiz keşif ve numune servisi",
-      "Tarihi binalara ve modern dairelere özel ses yalıtımlı zemin şiltesi uygulaması",
-      "Tozsuz sistre cila ve derzli laminat parke montajında 1. sınıf işçilik"
+      "Moda, Caddebostan, Suadiye ve Bostancı dahil tüm Kadıköy'e ücretsiz keşif",
+      "Tarihi ve yüksek katlı apartmanlara özel darbe sesi yalıtımlı zemin şiltesi",
+      "AGT, Çamsan, Vario ve Floorpan başta olmak üzere tüm kilitli sistemlerde 45° gönye işçiliği"
+    ],
+    servicesDetail: [
+      {
+        title: "Kadıköy Laminat Parke Döşeme",
+        desc: "Kadıköy daire ve ofislerinde AC4/AC5 8mm, 10mm ve 12mm derzli laminat parkelerin 8–12 mm duvar genleşme payı bırakılarak sessiz montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Kadıköy Lake Süpürgelik Montajı",
+        desc: "Bağdat Caddesi ve Moda yüksek tavanlı dairelere yakışan 8–10 cm beyaz lake MDF süpürgeliklerde 45° gönye kesim ve mastik bitişi.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Kadıköy Parke Tamiri & Sistre",
+        desc: "Sahil nemi veya sıkışma sebebiyle kabaran, gıcırdayan parkelerin lokal panel değişimi ile kurtarılması ve masif zemin bakımı.",
+        link: "/hizmetler/parke-tamiri"
+      },
+      {
+        title: "Eski Zemin Sökümü ve SPC",
+        desc: "Eski halıfleks veya yıpranmış ahşap parkelerin sökülmesi, şap tesviyesi ve mutfak/antreler için %100 suya dayanıklı SPC montajı.",
+        link: "/hizmetler/eski-parke-sokumu"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Lazer Keşif ve Şap Kontrolü",
+        desc: "Kadıköy'deki adresinizde lazer metre ile net metraj çıkarılır; 2 metrelik mastar ve nem ölçer ile mevcut şap veya eski zemin kontrol edilir."
+      },
+      {
+        title: "Eski Zemin Hazırlığı ve Şilte",
+        desc: "Harç kalıntıları temizlenir; alt kata ayak sesi geçişini azaltan yüksek yoğunluklu akustik ve nem bariyerli şilte serilir."
+      },
+      {
+        title: "Işık Yönünde Kilitli Montaj",
+        desc: "Paneller doğal pencere ışığı açısına göre hizalanır, duvar diplerinde mevsimsel kabarmayı önleyen 8–12 mm dilatasyon boşluğu bırakılır."
+      },
+      {
+        title: "Gönye Süpürgelik & Eşik Profili",
+        desc: "Köşelerde 45 derecelik gönye kesimli lake süpürgelikler uygulanır; seramik geçişlerine uygun alüminyum kot çıtaları sabitlenir."
+      },
+      {
+        title: "Kapı Ayarı ve Temiz Teslim",
+        desc: "Kapı altları yeni zemin kotuna göre kontrol edilir, kesim artıkları çuvallanır ve zemin tertemiz teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Toplam Metrekare: Kadıköy'deki daire veya iş yerinin net alanı büyüdükçe m² birim işçilik maliyeti daha ekonomik hale gelir.",
+      "Eşyalı veya Boş Daire: Eşyalı evlerde mobilyaların oda oda korunarak kaydırılması ek iş gücü gerektirir.",
+      "Eski Parke / Halıfleks Sökümü: Eski kaplamanın sökülüp çuvallanması ve şap düzeltme ihtiyacı toplam süreyi ve bedeli etkiler.",
+      "Süpürgelik Yüksekliği ve Tipi: Standart süpürgelik ile 8–10 cm beyaz lake MDF gönye işçiliği farklıdır.",
+      "Kat ve Nakliye Koşulları: Asansörsüz tarihi Kadıköy apartmanlarında malzeme taşıma planlaması keşifte değerlendirilir."
     ],
     faqs: [
       {
+        question: "Kadıköy'de parke döşeme işçilik fiyatları ortalama ne kadardır?",
+        answer: "Kadıköy'de standart laminat parke döşeme işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Bu rakam kesin değildir; ücretsiz keşif sırasında yapılan ölçüm, şap kontrolü, süpürgelik tül metresi ve eşya durumuna göre net fiyat belirlenir."
+      },
+      {
         question: "Kadıköy'de parke döşeme işlemi ne kadar sürer?",
-        answer: "Kadıköy bölgesindeki standart 2+1 ve 3+1 dairelerde laminat parke montajını genellikle 1 gün içinde tamamlayıp süpürgelikleriyle teslim ediyoruz."
+        answer: "Kadıköy bölgesindeki standart 2+1 ve 3+1 boş dairelerde laminat parke ve süpürgelik montajını genellikle 1 iş günü içinde tamamlayıp teslim ediyoruz."
       },
       {
-        question: "Sahil kesimindeki binalar için hangi parkeyi öneriyorsunuz?",
-        answer: "Kadıköy sahil hattındaki nem oranını dengelemek için AC4/32. sınıf suya ve neme dirençli derzli laminat parkeleri tavsiye ediyoruz."
+        question: "Moda ve Caddebostan sahil binaları için hangi parkeyi öneriyorsunuz?",
+        answer: "Sahil hattındaki yüksek bağıl nem nedeniyle kenarları parafin korumalı AC4/32. sınıf suya dirençli laminat veya mutfak/antre alanları için %100 suya dayanıklı SPC zemin öneriyoruz."
       },
       {
-        question: "Eski parkelerin sökümü ve zemin düzeltme yapıyor musunuz?",
-        answer: "Evet, Kadıköy'deki yenileme projelerinde eski halıfleks veya ahşap zemin sökümünü ve şap düzeltmesini profesyonelce yapıyoruz."
+        question: "Eski apartman dairelerinde alt kata ses gitmemesi için ne yapıyorsunuz?",
+        answer: "Parke altına darbe sesini sönümleyen yüksek yoğunluklu akustik şilte veya mantar/kauçuk esaslı taban sererek adım seslerini belirgin ölçüde azaltıyoruz."
+      },
+      {
+        question: "Kadıköy'de eski parke sökümü ve eşyalı evde değişim yapıyor musunuz?",
+        answer: "Evet, eski halıfleks veya parke sökümünü moloz çuvallamasıyla birlikte yapıyor, eşyalı dairelerde mobilyaları oda oda kaydırarak zemini yeniliyoruz."
       }
     ]
   },
@@ -64,28 +125,93 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Üsküdar Parke Ustası | Laminat Parke Döşeme",
     metaDescription: "Üsküdar Çengelköy, Altunizade, Acıbadem, Beylerbeyi ve Kuzguncuk'ta parke ustası. Neme dayanıklı laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
-    housingNotes: "Kuzguncuk ve Beylerbeyi'ndeki köklü apartmanlarda kapı kotunu bozmayan hassas montaj ve akustik şilte; Altunizade ve Çengelköy sitelerinde derzli laminat uygulamaları.",
+    customH1Text: "Üsküdar Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Kuzguncuk, Beylerbeyi ve Çengelköy'deki Boğaz hattı apartmanlarında yüksek neme karşı bariyerli şilte ve kapı kotunu bozmayan hassas montaj; Altunizade ve Acıbadem sitelerinde derzli laminat ve lake süpürgelik.",
     neighborhoods: ['Altunizade', 'Çengelköy', 'Beylerbeyi', 'Kuzguncuk', 'Acıbadem', 'Bulgurlu', 'Ünalan', 'Kısıklı', 'Salacak', 'Mimar Sinan', 'Valide-i Atik'],
-    intro: "Üsküdar'ın köklü semtleri olan Kuzguncuk, Çengelköy, Beylerbeyi ve Altunizade'de ahşap zemin sıcaklığını modern parke çözümleriyle buluşturuyoruz. Boğaz hattının neme duyarlı havasına uygun 1. sınıf laminat ve masif parke seçeneklerimizle evlerinize estetik katıyoruz. Üsküdar parke döşeme hizmetimizle zeminlerinizi kusursuz ve uzun ömürlü hale getiriyoruz.",
+    intro: "Üsküdar'ın köklü semtleri Kuzguncuk, Çengelköy, Beylerbeyi ve Salacak'tan Altunizade, Acıbadem ve Bulgurlu'daki modern sitelere kadar zemin sıcaklığını titiz usta işçiliğiyle buluşturuyoruz. Boğaz ikliminin nemine dayanıklı AGT, Çamsan, Vario ve Floorpan seri laminatların yanı sıra masif sistre cila ve süpürgelik montajı sunuyoruz. Üsküdar parke ustası ekibimiz ücretsiz keşif ve net işçilik planıyla çalışır.",
     neighbors: [
       { name: "Kadıköy", slug: "kadikoy", region: "istanbul" },
       { name: "Ümraniye", slug: "umraniye", region: "istanbul" },
       { name: "Beykoz", slug: "beykoz", region: "istanbul" },
-      { name: "Ataşehir", slug: "atasehir", region: "istanbul" }
+      { name: "Ataşehir", slug: "atasehir", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Üsküdar genelinde hızlı mobil keşif ve katalog gösterimi",
-      "Tarihi yapılara duyarlı, zemin kotunu bozmayan hassas montaj",
-      "Süpürgelik, kapı altı profilleri ve derzlerde milimetrik işçilik"
+      "Altunizade, Çengelköy, Acıbadem ve tüm Üsküdar mahallelerine ücretsiz keşif",
+      "Boğaz hattındaki yapılara uygun nem bariyerli şilte ve kot koruyan montaj",
+      "Süpürgelik gönyeleri, kapı geçiş profilleri ve derzlerde milimetrik işçilik"
+    ],
+    servicesDetail: [
+      {
+        title: "Üsküdar Laminat Parke Döşeme",
+        desc: "Konut ve çalışma alanlarında neme dirençli HDF çekirdekli, 8–12 mm derzli veya derzsiz laminat parkelerin nizami montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Üsküdar Süpürgelik Montajı",
+        desc: "Eski süpürgeliklerin sökümü ve 6–10 cm beyaz lake veya MDF süpürgeliklerin 45° gönye kesimle duvar köşelerine sıfır oturtulması.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Üsküdar Masif Parke & Sistre Cila",
+        desc: "Köklü Üsküdar apartmanlarındaki doğal ahşap masif ve lamine zeminlerin tozsuz zımparalama ve cila ile yenilenmesi.",
+        link: "/hizmetler/masif-parke-ve-sistre-cila"
+      },
+      {
+        title: "Üsküdar Parke Tamiri & Bakım",
+        desc: "Boğaz nemi veya genleşme boşluğu eksikliğinden kabaran, gıcırdayan parkelerin komple değişime gerek kalmadan lokal tamiri.",
+        link: "/hizmetler/parke-tamiri"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Yerinde Ölçüm ve Nem Analizi",
+        desc: "Üsküdar'daki dairenizde lazer metre ile alan ölçülür, mevcut şap veya eski parkenin düzlük ve rutubet durumu incelenir."
+      },
+      {
+        title: "Alt Zemin ve Buhar Bariyeri",
+        desc: "Zemin pürüzleri temizlenir; betondan yükselebilecek nemi kesen kapalı hücreli nem bariyerli şilte serilir."
+      },
+      {
+        title: "Kilitli Döşeme ve Genleşme Payı",
+        desc: "Parkeler odanın ışık yönüne göre kilitlenir, tüm duvar kenarlarında 8–12 mm genleşme boşluğu bırakılır."
+      },
+      {
+        title: "Süpürgelik ve Eşik Birleşimi",
+        desc: "45° gönye kesimli süpürgelikler ve banyo/mutfak seramik geçiş çıtaları boşluksuz biçimde uygulanır."
+      },
+      {
+        title: "Kapı Kotu ve Temiz Teslimat",
+        desc: "Kapı kanatlarının zemine sürtmediği kontrol edilir, montaj artıkları temizlenerek teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Metrekare Alanı: Üsküdar'da döşenecek toplam alan arttıkça birim m² işçilik bedeli avantajlı hale gelir.",
+      "Boş / Eşyalı Daire: Eşyalı evlerde mobilyaların oda içinde dikkatle kaydırılması ilave çalışma gerektirir.",
+      "Eski Zemin Söküm Durumu: Eski halıfleks veya masif kaplama sökümü ve şap tamir ihtiyacı maliyete yansır.",
+      "Süpürgelik Modeli: Standart profil ile 8–10 cm lake MDF gönye süpürgelik montaj süresi farklıdır.",
+      "Eski Bina Taşıma Koşulları: Asansörsüz binalarda paket taşıma durumu keşifte netleştirilir."
     ],
     faqs: [
       {
+        question: "Üsküdar'da parke döşeme işçilik fiyatları ne kadar?",
+        answer: "Standart laminat parke montaj işçiliği için tahmini aralık 150 – 250 TL/m² düzeyindedir. Kesin tutar; ücretsiz keşif sonrası zemin durumu, eşya varlığı ve süpürgelik tül metresine göre netleştirilir."
+      },
+      {
         question: "Üsküdar'da keşif için ücret alıyor musunuz?",
-        answer: "Hayır, Üsküdar'ın tüm semtlerine ücretsiz keşif hizmeti sunuyoruz. Alanınızı yerinde ölçüp net fiyat veriyoruz."
+        answer: "Hayır, Kuzguncuk, Çengelköy, Altunizade, Acıbadem dahil Üsküdar'ın tüm semtlerine ücretsiz keşif hizmeti sunuyoruz."
       },
       {
         question: "Boğaz kıyısındaki nemli konutlarda hangi parke tercih edilmeli?",
-        answer: "Neme dayanıklı HDF çekirdekli ve kenarları parafin kaplamalı suya dayanıklı laminat parkeler en sağlıklı tercihtir."
+        answer: "Neme dayanıklı HDF çekirdekli ve kenarları parafin kaplamalı AC4 laminat parkeler ya da mutfak/girişlerde %100 suya dayanıklı SPC zeminler en sağlıklı tercihtir."
+      },
+      {
+        question: "Eski parke üzerine direkt laminat parke döşenir mi?",
+        answer: "Alttaki zemin oynama yapmıyor, kuru ve mastar altında düz ise uygun şilte ile kapı kotları kontrol edilerek üzerine uygulama yapılabilir; eğrilik varsa söküm gerekir."
+      },
+      {
+        question: "Üsküdar'da tek oda parke veya kabaran parke tamiri yapıyor musunuz?",
+        answer: "Evet, tek oda yenileme, lokal kabarma onarımı ve süpürgelik değişimi için de Üsküdar genelinde hizmet veriyoruz."
       }
     ]
   },
@@ -97,28 +223,93 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Ataşehir Parke Ustası | Laminat Parke Döşeme",
     metaDescription: "Ataşehir Batı Ataşehir, İçerenköy, Barbaros ve Küçükbakkalköy'de parke ustası. Yerden ısıtma uyumlu laminat parke döşeme ve süpürgelik için ücretsiz keşif.",
-    housingNotes: "Batı Ataşehir ve finans merkezi rezidanslarında akustik ses yalıtımlı AC4/AC5 parke ve yerden ısıtma şiltesi; İçerenköy ve Kayışdağı konutlarında şap kontrolü ve zemin düzeltme.",
+    customH1Text: "Ataşehir Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Batı Ataşehir, Barbaros ve Finans Merkezi rezidanslarında akustik ses yalıtımlı AC4/AC5 parke ve yerden ısıtmaya uygun termal şilte; İçerenköy ve Kayışdağı konutlarında şap kontrolü ve eski zemin yenileme.",
     neighborhoods: ['Atatürk', 'Barbaros', 'Küçükbakkalköy', 'İçerenköy', 'Kayışdağı', 'İnönü', 'Mevlana', 'Örnek', 'Esatpaşa', 'Yeniçamlıca'],
-    intro: "Ataşehir'in modern kuleleri, site içi lüks daireleri ve kurumsal ofisleri için dayanıklı ve estetik parke uygulamaları gerçekleştiriyoruz. Batı Ataşehir, İçerenköy ve Küçükbakkalköy bölgelerinde yoğun yaya trafiğine ve yerden ısıtma sistemlerine tam uyumlu zeminler hazırlıyoruz. Ataşehir parke ustası ekibimiz, taahhüt edilen sürede temiz ve kusursuz teslimat sunar.",
+    intro: "Ataşehir'in yüksek katlı rezidansları, site içi modern daireleri ve kurumsal ofisleri için yerden ısıtma uyumlu, ses yalıtımlı ve dayanıklı parke uygulamaları yapıyoruz. Batı Ataşehir, İçerenköy, Küçükbakkalköy ve Barbaros bölgelerinde AGT, Çamsan, Vario ve Floorpan laminat parkeleri site kurallarına ve çalışma saatlerine uygun şekilde hızlıca uyguluyoruz. Ataşehir parke ustası ekibimiz ücretsiz lazer keşif ile şeffaf işçilik teklifi sunar.",
     neighbors: [
       { name: "Kadıköy", slug: "kadikoy", region: "istanbul" },
       { name: "Ümraniye", slug: "umraniye", region: "istanbul" },
       { name: "Maltepe", slug: "maltepe", region: "istanbul" },
-      { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" }
+      { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Yerden ısıtmalı modern rezidanslara özel termal iletken şilte ve parke seçimi",
-      "Büyük metrekareli Ataşehir ofis projelerinde hafta sonu esnek çalışma imkanı",
-      "Leke tutmayan, çizilmeye dayanıklı 32. ve 33. sınıf ticari laminat seçenekleri"
+      "Yerden ısıtmalı Ataşehir rezidanslarına özel termal iletken delikli şilte uygulaması",
+      "Site yönetimlerinin tadilat saatlerine ve koridor koruma kurallarına tam uyum",
+      "Konut ve ofis projelerinde AC4/AC5 dayanım ve 45° gönye lake süpürgelik işçiliği"
+    ],
+    servicesDetail: [
+      {
+        title: "Ataşehir Yerden Isıtmalı Parke",
+        desc: "Batı Ataşehir sitelerindeki yerden ısıtma sistemlerine uyumlu düşük ısıl dirençli laminat ve delikli alüminyum folyolu şilte montajı.",
+        link: "/hizmetler/yerden-isitmali-zemin-parke"
+      },
+      {
+        title: "Ataşehir Laminat Parke Döşeme",
+        desc: "8mm, 10mm ve 12mm derzli/derzsiz laminat parkelerin çizilmeye dayanıklı AC4/AC5 kilitli sistemle temiz montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Ataşehir Ofis & Ticari Zemin",
+        desc: "Finans Merkezi çevresi ofis, klinik ve mağazalarda yoğun trafiğe dayanıklı ticari laminat ve modüler LVT/SPC çözümleri.",
+        link: "/hizmetler/ofis-ticari-zemin"
+      },
+      {
+        title: "Ataşehir Lake Süpürgelik Montajı",
+        desc: "8 cm ve 10 cm beyaz lake MDF süpürgeliklerin köşelerde 45 derece gönye kesimle duvar diplerine boşluksuz sabitlenmesi.",
+        link: "/hizmetler/supurgelik-montaji"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Lazer Ölçüm ve Termal Kontrol",
+        desc: "Ataşehir'deki daire veya ofisinizde lazer metre ile net alan ölçülür, şap düzlüğü ve yerden ısıtma çalışma durumu kontrol edilir."
+      },
+      {
+        title: "Site Uyumlu Şilte Serimi",
+        desc: "Yüzey süpürülüp temizlendikten sonra daire tipine göre akustik ses yalıtımlı veya delikli termal şilte serilir."
+      },
+      {
+        title: "Kilitli Parke ve Dilatasyon Payı",
+        desc: "Isı genleşmelerinde kabarmayı önlemek için duvar diplerinde 8–12 mm boşluk bırakılarak parkeler ışık yönünde döşenir."
+      },
+      {
+        title: "Gönye Süpürgelik ve Eşik Çıtaları",
+        desc: "Lake veya MDF süpürgelikler 45° gönye testereyle kesilip monte edilir, oda geçiş çıtaları sabitlenir."
+      },
+      {
+        title: "Kontrol ve Temiz Teslimat",
+        desc: "Tüm kapı altları ve kilit birleşimleri kontrol edilir, kesim artıkları çuvallanarak zemin kullanıma hazır teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Toplam Metrekare: Geniş site daireleri ve ofislerde metrekare arttıkça birim m² işçilik maliyeti daha ekonomikleşir.",
+      "Eşyalı / Boş Durum: Eşyalı konutlarda mobilyaların oda içinde güvenle kaydırılması ek iş gücü gerektirir.",
+      "Eski Zemin Sökümü ve Tesviye: Mevcut kaplama sökümü, yapışkan kazıma veya kot farkı düzeltmesi bedeli etkiler.",
+      "Yerden Isıtma & Süpürgelik Tipi: Termal şilte detayları ve 8–10 cm lake süpürgelik gönye işçiliği fiyatlamada dikkate alınır.",
+      "Site Taşıma ve Çalışma Saatleri: Yük asansörü rezervasyonu ve mesai dışı çalışma talepleri keşifte planlanır."
     ],
     faqs: [
       {
-        question: "Yerden ısıtmalı dairelerde parke kabarma yapar mı?",
-        answer: "Doğru şilte ve yerden ısıtmaya onaylı laminat parke kullandığımızda kesinlikle kabarma veya genleşme yaşanmaz."
+        question: "Ataşehir'de parke döşeme işçilik fiyatları ne kadar?",
+        answer: "Ataşehir genelinde standart laminat parke montaj işçiliği için tahmini referans aralığı 150 – 250 TL/m² şeklindedir. Kesin fiyat; ücretsiz keşif sonrası metrekare, şap durumu, süpürgelik metrajı ve eşya durumuna göre netleşir."
+      },
+      {
+        question: "Yerden ısıtmalı Ataşehir dairelerinde parke kabarma yapar mı?",
+        answer: "Montaj öncesi ısıtmanın 48 saat önce kapatılması, ısıya uygun delikli şilte kullanılması ve 8–12 mm genleşme payı bırakılması halinde kabarma yaşanmaz."
       },
       {
         question: "Ataşehir'de site kurallarına ve çalışma saatlerine uyuyor musunuz?",
-        answer: "Evet, sitenizin yönetim kurallarına ve ses kısıtlaması saatlerine harfiyen uyarak hızlıca tamamlıyoruz."
+        answer: "Evet, sitenizin yönetim kurallarına, gürültü saatlerine ve yük asansörü kullanım şartlarına tam uyum sağlayarak çalışıyoruz."
+      },
+      {
+        question: "İçerenköy ve Küçükbakkalköy'de eski parke sökümü yapıyor musunuz?",
+        answer: "Evet, eski parke veya halıfleksi duvara zarar vermeden söküp çuvallıyor, ardından zemini yeni montaja hazır hale getiriyoruz."
+      },
+      {
+        question: "Eşyalı dairelerde parke değişimi mümkün mü?",
+        answer: "Evet, mobilyalarınızı oda oda zarar görmeyecek şekilde kaydırarak evinizi boşaltmadan zemin değişimini tamamlıyoruz."
       }
     ]
   },
@@ -130,28 +321,93 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Maltepe Parke Ustası | Laminat Parke & Süpürgelik",
     metaDescription: "Maltepe Küçükyalı, İdealtepe, Altayçeşme, Bağlarbaşı ve Zümrütevler'de parke ustası. Laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
-    housingNotes: "Bağdat Caddesi uzantısındaki sahil dairelerinde lake süpürgelikli derzli laminat; Zümrütevler ve Başıbüyük hattında şap kot farkı tesviyesi ve nem bariyerli şilte.",
+    customH1Text: "Maltepe Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Bağdat Caddesi uzantısı Küçükyalı, İdealtepe ve Yalı sahil dairelerinde nem bariyerli şilte ve lake süpürgelikli derzli laminat; Zümrütevler, Gülsuyu ve Başıbüyük hattında şap kot farkı tesviyesi ve eski zemin yenileme.",
     neighborhoods: ['Bağlarbaşı', 'Yalı', 'Feyzullah', 'Altayçeşme', 'İdealtepe', 'Küçükyalı', 'Çınar', 'Zümrütevler', 'Başıbüyük', 'Gülsuyu', 'Aydınevler', 'Cevizli'],
-    intro: "Maltepe sahil hattından Başıbüyük ve Zümrütevler sırtlarına kadar tüm konut ve iş yerlerinde profesyonel parke döşeme yapıyoruz. Küçükyalı, İdealtepe ve Altayçeşme'deki daire yenilemelerinde şık renk kartelaları ve kaliteli süpürgeliklerle evinizi dönüştürüyoruz. Maltepe parke ustası kadromuz uzman tecrübesiyle her metrekarede özenli işçilik sunmaktadır.",
+    intro: "Maltepe sahil şeridinden Küçükyalı, İdealtepe, Altayçeşme ve Bağlarbaşı'na, Zümrütevler ve Başıbüyük'ten Cevizli'ye kadar tüm konut ve iş yerlerinde uzman parke döşeme hizmeti veriyoruz. AGT, Çamsan, Yıldız Entegre (Vario) ve Floorpan laminat parkelerin montajını, 45° gönye lake süpürgelik işçiliğini ve kabaran parke tamirini ücretsiz lazer keşif sonrasında şeffaf teklifle tamamlıyoruz.",
     neighbors: [
       { name: "Kadıköy", slug: "kadikoy", region: "istanbul" },
       { name: "Kartal", slug: "kartal", region: "istanbul" },
       { name: "Ataşehir", slug: "atasehir", region: "istanbul" },
-      { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" }
+      { name: "Sancaktepe", slug: "sancaktepe", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Maltepe bölgesinde aynı gün keşif ve detaylı maliyet analizi",
-      "Geniş süpürgelik ve kapı geçiş çıtalarında kusursuz köşe birleşimleri",
-      "Eşyalı dairelerde oda oda taşıyarak zemin yenileme kolaylığı"
+      "Küçükyalı, İdealtepe, Altayçeşme ve Zümrütevler dahil tüm Maltepe'ye ücretsiz keşif",
+      "Sahil nemine dirençli şilte, 8–12 mm genleşme payı ve mastar ile düzlük kontrolü",
+      "Eşyalı dairelerde oda oda kaydırarak 45° gönye süpürgelikli temiz teslimat"
+    ],
+    servicesDetail: [
+      {
+        title: "Maltepe Laminat Parke Döşeme",
+        desc: "Boş ve eşyalı dairelerde 8mm, 10mm ve 12mm derzli/derzsiz AC4-AC5 laminat parkelerin sessiz ve nizami montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Maltepe Süpürgelik Montajı",
+        desc: "6, 8 ve 10 cm beyaz lake, MDF veya polimer süpürgeliklerin köşelerde 45° gönye kesimle duvarlara sıfır oturtulması.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Maltepe Parke Tamiri & Bakımı",
+        desc: "Su teması veya sıkışma nedeniyle kabaran, şişen ve gıcırdayan parkelerin komple yenilenmeden lokal onarımı.",
+        link: "/hizmetler/parke-tamiri"
+      },
+      {
+        title: "Eski Zemin Sökümü ve Hazırlık",
+        desc: "Tadilattaki Maltepe dairelerinde eski halıfleks veya parkelerin sökülmesi, harç kazıma ve moloz çuvallama.",
+        link: "/hizmetler/eski-parke-sokumu"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Yerinde Keşif ve Mastar Kontrolü",
+        desc: "Maltepe'deki adresinizde lazer metre ile net ölçüm yapılır; şaptaki kot farkları ve zemin nemi yerinde test edilir."
+      },
+      {
+        title: "Temizlik ve Nem Bariyerli Şilte",
+        desc: "Yüzey toz ve harç kalıntılarından arındırılır; ses emici ve nem kesici 2–3 mm kapalı hücreli şilte serilir."
+      },
+      {
+        title: "Kilitli Montaj ve Dilatasyon",
+        desc: "Parkeler ışık doğrultusunda kilitlenerek döşenir; duvar kenarlarında 8–12 mm genleşme boşluğu bırakılır."
+      },
+      {
+        title: "45° Gönye Süpürgelik & Profiller",
+        desc: "Lake veya MDF süpürgelikler hassas gönye kesimle uygulanır, oda ve ıslak hacim geçiş çıtaları takılır."
+      },
+      {
+        title: "Kapı Ayarı ve Temiz Teslim",
+        desc: "Kapıların rahat açılıp kapandığı kontrol edilir, kesim atıkları toplanıp zemin tertemiz teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Net Metrekare: Toplam döşeme alanı arttıkça Maltepe genelinde birim m² işçilik bedeli daha avantajlı hale gelir.",
+      "Eşyalı / Boş Daire: Eşyalı dairelerde mobilyaların oda içinde korunup kaydırılması ek iş gücü gerektirir.",
+      "Zemin Hazırlığı & Söküm: Eski parke/halıfleks sökümü ve Zümrütevler gibi eğimli bölgelerde şap tesviye ihtiyacı maliyeti etkiler.",
+      "Süpürgelik Tipi ve Tül Metresi: Standart profil ile 8–10 cm beyaz lake MDF gönye işçiliği arasında fark vardır.",
+      "Kat ve Asansör Durumu: Yüksek katlı ve asansörsüz binalarda paket taşıma süreci keşifte planlanır."
     ],
     faqs: [
       {
-        question: "Maltepe'de eşyalı evlerde parke değişimi yapıyor musunuz?",
-        answer: "Evet, eşyalarınızı özenle odadan odaya kaydırarak günlük yaşamınızı aksatmadan montaj yapıyoruz."
+        question: "Maltepe'de parke döşeme işçilik fiyatları ortalama ne kadardır?",
+        answer: "Maltepe'de standart laminat parke döşeme işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Kesin fiyat; ücretsiz keşif testi sırasında ölçülen net metrekare, şap durumu, eşya varlığı ve süpürgelik seçimine göre verilir."
       },
       {
-        question: "Döşeme sonrası garanti veriyor musunuz?",
-        answer: "Hem malzeme hem de montaj işçiliğimiz için tam memnuniyet ve garanti sağlıyoruz."
+        question: "Maltepe'de eşyalı evlerde parke değişimi yapıyor musunuz?",
+        answer: "Evet, eşyalarınızı özenle oda oda kaydırarak günlük yaşamınızı aksatmadan parke ve süpürgelik yenilemesi yapıyoruz."
+      },
+      {
+        question: "Küçükyalı ve İdealtepe'de keşif hizmetiniz ücretli mi?",
+        answer: "Hayır, Maltepe'nin tüm mahallelerine ücretsiz yerinde keşif yapıp şap durumunu inceledikten sonra net teklif sunuyoruz."
+      },
+      {
+        question: "Maltepe sahil kesiminde parke kabarmaması için neye dikkat ediyorsunuz?",
+        answer: "Şap nem ölçümü yapıyor, nem bariyerli şilte seriyor ve tüm duvar diplerinde 8–12 mm genleşme boşluğu bırakarak sıkışmaya bağlı kabarmayı önlüyoruz."
+      },
+      {
+        question: "Standart bir Maltepe dairesi kaç günde teslim edilir?",
+        answer: "Zemini hazır 80–100 m² boş bir dairenin laminat parke ve süpürgelik montajını genellikle 1 iş günü içinde tamamlayıp teslim ediyoruz."
       }
     ]
   },
@@ -379,24 +635,93 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Tuzla Parke Ustası | Laminat Parke & Süpürgelik",
     metaDescription: "Tuzla Aydınlı, Postane, Yayla, İçmeler ve Tepeören'de parke ustası. Neme dayanıklı laminat parke döşeme, süpürgelik ve tamir için ücretsiz keşif.",
-    housingNotes: "Marina ve sahil hattında neme dirençli derzli parke; Tepeören ve Akfırat müstakil villalarında yerden ısıtma uyumlu geniş planklar ve akustik şilte.",
-    neighborhoods: ['Postane', 'Cami', 'İstasyon', 'Aydınlı', 'Yayla', 'Şifa', 'Mimarsinan', 'İçmeler', 'Tepeören', 'Akfırat'],
-    intro: "Tuzla Marina çevresi, Aydınlı, Postane ve Tepeören villa bölgelerinde modern ve lüks zemin döşeme hizmeti vermekteyiz. Kocaeli sınırına komşu konumuyla Tuzla'da hem konut hem de sanayi/ofis tipi dayanıklı parke montajları yapıyoruz. Tuzla parke ustası ekibimiz nem ve ısı farklarına karşı en dayanıklı ürünleri uzmanlıkla uygular.",
+    customH1Text: "Tuzla Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Marina, Postane ve Yayla sahil hattında deniz nemine karşı buhar bariyerli şilte ve suya dirençli derzli laminat; Tepeören ve Akfırat villalarında yerden ısıtma uyumlu geniş planklar ve 10 cm lake süpürgelik.",
+    neighborhoods: ['Postane', 'Cami', 'İstasyon', 'Aydınlı', 'Yayla', 'Şifa', 'Mimarsinan', 'İçmeler', 'Tepeören', 'Akfırat', 'Orhanlı'],
+    intro: "Tuzla Marina ve Postane sahilinden Aydınlı, Yayla, İçmeler, Şifa ve Tepeören–Akfırat villa sitelerine kadar tüm konut ve ticari alanlarda profesyonel parke döşeme hizmeti veriyoruz. Kocaeli Gebze sınırına komşu konumuyla Tuzla parke ustası ekibimiz; neme dirençli AGT, Çamsan, Vario ve Floorpan laminat parkelerin montajı, yerden ısıtmalı zemin uygulamaları ve lake süpürgelik işçiliğinde yerinde ücretsiz keşif sunar.",
     neighbors: [
       { name: "Pendik", slug: "pendik", region: "istanbul" },
       { name: "Çayırova", slug: "cayirova", region: "kocaeli" },
       { name: "Gebze", slug: "gebze", region: "kocaeli" },
-      { name: "Darıca", slug: "darica", region: "kocaeli" }
+      { name: "Darıca", slug: "darica", region: "kocaeli" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Tuzla villaları ve müstakil evleri için özel masif ve lamine parke montajı",
-      "Gebze ve Çayırova sanayi bölgelerine yakın hızlı servis ağı",
-      "Suya ekstra dayanıklı aqua-stop zemin kaplamaları"
+      "Postane, Aydınlı, İçmeler, Tepeören ve tüm Tuzla mahallelerine ücretsiz keşif",
+      "Marina sahil nemine karşı kapalı hücreli bariyer şilte ve parafinli derzli parkeler",
+      "Tepeören villalarında yerden ısıtma uyumlu termal şilte ve 45° gönye süpürgelik"
+    ],
+    servicesDetail: [
+      {
+        title: "Tuzla Laminat Parke Döşeme",
+        desc: "Konut ve site dairelerinde 8mm, 10mm ve 12mm suya dirençli AC4/AC5 laminat parkelerin doğru dilatasyonla temiz montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Tuzla Villa & Yerden Isıtma Parke",
+        desc: "Tepeören ve Akfırat villaları için yüksek termal iletkenlikli delikli şilte eşliğinde geniş plank parke uygulamaları.",
+        link: "/hizmetler/yerden-isitmali-zemin-parke"
+      },
+      {
+        title: "Tuzla SPC & Suya Dayanıklı Zemin",
+        desc: "Mutfak, kış bahçesi ve sahil yakını giriş holleri için %100 su geçirmez taş-polimer SPC vinil zemin kaplamaları.",
+        link: "/hizmetler/pvc-lvt-spc-zemin"
+      },
+      {
+        title: "Tuzla Süpürgelik & Parke Tamiri",
+        desc: "8–10 cm beyaz lake süpürgelik montajı, kabaran parke kenar traşlaması ve lokal panel değişimi hizmeti.",
+        link: "/hizmetler/parke-tamiri"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Keşif ve Nem Ölçümü",
+        desc: "Tuzla'daki daire veya villanızda lazer metre ile ölçü alınır; sahil veya şap nemi ile yüzey düzlüğü yerinde test edilir."
+      },
+      {
+        title: "Bariyerli veya Termal Şilte Serimi",
+        desc: "Mekana göre yüksek yoğunluklu nem bariyerli şilte ya da yerden ısıtma uyumlu delikli termal şilte uygulanır."
+      },
+      {
+        title: "Kilitli Montaj ve Genleşme Payı",
+        desc: "Paneller ışık açısına göre kilitlenir; yaz-kış nem değişiminde şişme olmaması için kenarlarda 8–12 mm boşluk bırakılır."
+      },
+      {
+        title: "45° Gönye Süpürgelik & Profiller",
+        desc: "Lake veya suya dayanıklı polimer süpürgelikler gönye kesimle monte edilir, kapı eşik profilleri sabitlenir."
+      },
+      {
+        title: "Son Kontrol ve Temiz Teslim",
+        desc: "Kapı altı geçişleri ve kilit birleşimleri kontrol edilir, kesim artıkları çuvallanıp alan temiz teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Toplam Metrekare: Tuzla'daki villa veya dairenin net alanı büyüdükçe m² birim işçilik maliyeti daha avantajlı hale gelir.",
+      "Eşyalı / Boş Durum: Eşyalı evlerde mobilyaların oda içinde kaydırılması ve korunması ek çalışma gerektirir.",
+      "Eski Zemin Sökümü ve Şap: Mevcut kaplamanın sökülmesi, harç kazıma ve kot tesviyesi toplam bedeli etkiler.",
+      "Süpürgelik & Termal Şilte: Lake süpürgelik yüksekliği (6–10 cm) ve özel ısı yalıtımlı şilte seçimi fiyatlamaya yansır.",
+      "Kat ve Taşıma Durumu: Asansörsüz binalarda veya çok katlı villalarda kat içi dağıtım planlanır."
     ],
     faqs: [
       {
-        question: "Tuzla Tepeören villaları için hangi zeminleri öneriyorsunuz?",
-        answer: "Geniş salonlar için 10mm veya 12mm derzli, doğal meşe desenli lüks laminat ya da masif lamine parkeleri öneriyoruz."
+        question: "Tuzla'da parke döşeme işçilik fiyatları ne kadar?",
+        answer: "Tuzla genelinde standart laminat parke döşeme işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Kesin fiyat; ücretsiz keşif sonrası şap durumu, metrekare, eşyalı/boş ev durumu ve süpürgelik metresine göre netleşir."
+      },
+      {
+        question: "Tuzla Tepeören ve Akfırat villaları için hangi zeminleri öneriyorsunuz?",
+        answer: "Geniş salonlar ve yerden ısıtmalı villalar için ısı iletkenliği onaylı 8–10 mm derzli laminat veya doğal ahşap lamine parkeleri delikli termal şilteyle uyguluyoruz."
+      },
+      {
+        question: "Tuzla sahil ve Marina bölgesinde parke kabarması nasıl önlenir?",
+        answer: "Montaj öncesi şap nemini ölçüp nem bariyerli şilte sererek ve duvar kenarlarında 8–12 mm genleşme boşluğu bırakarak nem kaynaklı kabarmaları önlüyoruz."
+      },
+      {
+        question: "Aydınlı ve Şifa mahallelerine ücretsiz keşif yapıyor musunuz?",
+        answer: "Evet, Tuzla'nın tüm mahallelerine ücretsiz keşif yapıyor, lazer metre ile net ölçüm ve şeffaf teklif sunuyoruz."
+      },
+      {
+        question: "Tuzla'da mutfak veya girişler için suya dayanıklı parke yapıyor musunuz?",
+        answer: "Evet, su temasının yoğun olduğu mutfak ve girişlerde ahşap lifi içermeyen %100 suya dayanıklı SPC zemin montajı gerçekleştiriyoruz."
       }
     ]
   },
@@ -408,24 +733,93 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Ümraniye Parke Ustası | Laminat Parke Döşeme",
     metaDescription: "Ümraniye Şerifali, Çakmak, Atakent ve Ihlamurkuyu'da uzman parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik montajı için ücretsiz keşif.",
-    housingNotes: "Şerifali ve Çakmak yeni konut projelerinde hızlı temiz montaj; Alemdağ Caddesi ve Finans Merkezi çevresi ticari ofislerde AC5 dayanımlı parke.",
-    neighborhoods: ['Atakent', 'Atatürk', 'Çakmak', 'Ihlamurkuyu', 'Şerifali', 'Tepeüstü', 'Madenler', 'Armağanevler', 'İstiklal', 'Namık Kemal'],
-    intro: "İstanbul Finans Merkezi'nin kalbinde yer alan Ümraniye'de hem kurumsal iş yerlerine hem de modern aile konutlarına zemin çözümleri sağlıyoruz. Çakmak, Ihlamurkuyu, Atakent ve Şerifali'de kaliteli laminat parke ve süpürgelik uygulamaları yürütüyoruz. Ümraniye parke ustası kadromuzla hızlı, temiz ve uzun yıllar güvenle kullanacağınız zeminler kuruyoruz.",
+    customH1Text: "Ümraniye Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Şerifali, Atakent ve Çakmak yeni konut sitelerinde ses yalıtımlı temiz montaj ve lake süpürgelik; Alemdağ Caddesi, Tepeüstü ve Finans Merkezi çevresi ticari ofislerde AC5 yoğun trafik dayanımlı laminat ve LVT/SPC.",
+    neighborhoods: ['Atakent', 'Atatürk', 'Çakmak', 'Ihlamurkuyu', 'Şerifali', 'Tepeüstü', 'Madenler', 'Armağanevler', 'İstiklal', 'Namık Kemal', 'Yamanevler'],
+    intro: "Ümraniye'nin Şerifali, Çakmak, Atakent, Ihlamurkuyu ve Madenler'deki aile sitelerinden Alemdağ Caddesi ve Finans Merkezi çevresindeki ofis ve mağazalara kadar profesyonel zemin çözümleri sunuyoruz. AGT, Çamsan, Vario ve Floorpan laminat serilerinde AC4/AC5 dayanımlı parke döşeme, 45° gönye süpürgelik ve eski zemin yenileme işleriniz için Ümraniye parke ustası ekibimizle yerinde ücretsiz keşif sağlıyoruz.",
     neighbors: [
       { name: "Üsküdar", slug: "uskudar", region: "istanbul" },
       { name: "Ataşehir", slug: "atasehir", region: "istanbul" },
       { name: "Çekmeköy", slug: "cekmekoy", region: "istanbul" },
-      { name: "Beykoz", slug: "beykoz", region: "istanbul" }
+      { name: "Beykoz", slug: "beykoz", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Finans Merkezi ofisleri için akustik ses yalıtımlı zemin şilteleri",
-      "Geniş metrekarelerde hızlı ekip organizasyonu ile zamanında teslim",
-      "Çizilmeye karşı dayanıklı AC4 ve AC5 sınıfı zemin seçenekleri"
+      "Şerifali, Çakmak, Atakent, Ihlamurkuyu ve tüm Ümraniye mahallelerine ücretsiz keşif",
+      "Konutlar için akustik ses yalıtımlı şilte, ofisler için AC5 tekerlekli sandalye dayanımı",
+      "8–12 mm duvar genleşme payı ve 45° gönye süpürgelik ile temiz teslimat"
+    ],
+    servicesDetail: [
+      {
+        title: "Ümraniye Laminat Parke Döşeme",
+        desc: "Boş veya eşyalı Ümraniye dairelerinde 8mm, 10mm ve 12mm derzli/derzsiz laminat parkelerin hızlı ve nizami montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Ümraniye Ofis & Mağaza Zeminleri",
+        desc: "Finans Merkezi ve Tepeüstü çevresi iş yerleri için hafta sonu veya mesai dışı planlamalı 33. sınıf AC5 zemin döşeme.",
+        link: "/hizmetler/ofis-ticari-zemin"
+      },
+      {
+        title: "Ümraniye Süpürgelik Montajı",
+        desc: "6, 8 ve 10 cm beyaz lake MDF veya PVC süpürgeliklerin köşelerde 45 derece gönye kesimle boşluksuz montajı.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Eski Zemin Sökümü & Tamir",
+        desc: "Eski parke veya halıfleksin temiz sökümü, şap kontrolü, gıcırdayan ve kabaran parkelerin lokal tamiri.",
+        link: "/hizmetler/parke-tamiri"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Lazer Ölçüm ve Şap Kontrolü",
+        desc: "Ümraniye'deki adresinizde lazer metre ile net alan ölçülür, şap düzlüğü ve nem oranı yerinde incelenir."
+      },
+      {
+        title: "Zemin Temizliği ve Şilte Serimi",
+        desc: "Eski zemin artıkları temizlenir, daire veya ofis kullanımına uygun akustik veya nem bariyerli şilte serilir."
+      },
+      {
+        title: "Kilitli Montaj ve Genleşme Payı",
+        desc: "Paneller ışık açısına göre kilitlenir, duvar kenarlarında 8–12 mm dilatasyon boşluğu bırakılarak kabarma önlenir."
+      },
+      {
+        title: "45° Gönye Süpürgelik ve Eşik",
+        desc: "Süpürgelikler gönye testereyle hatasız kesilip monte edilir, oda ve koridor geçiş profilleri takılır."
+      },
+      {
+        title: "Kontrol ve Temiz Teslimat",
+        desc: "Kapı altı boşlukları kontrol edilir, kesim atıkları çuvallanıp mekan kullanıma hazır teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Net Metrekare: Ümraniye'deki konut veya ofis büyüdükçe m² birim işçilik bedeli daha ekonomik hale gelir.",
+      "Eşyalı / Boş Mekan: Eşyalı dairelerde mobilyaların oda oda kaydırılarak korunması ek işçilik gerektirir.",
+      "Söküm ve Zemin Hazırlığı: Eski parke sökümü, yapışkan temizliği ve şap düzeltme ihtiyacı maliyete yansır.",
+      "Süpürgelik Yüksekliği ve Tipi: Standart süpürgelik ile 8–10 cm lake MDF gönye işçiliği arasında fark vardır.",
+      "Ofis Çalışma Takvimi: Ticari projelerde akşam veya hafta sonu çalışma planı keşifte belirlenir."
     ],
     faqs: [
       {
+        question: "Ümraniye'de parke döşeme işçilik fiyatları ne kadardır?",
+        answer: "Ümraniye genelinde standart laminat parke döşeme işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Kesin tutar ücretsiz keşifteki alan ölçümü, zemin durumu ve süpürgelik metrajına göre netleştirilir."
+      },
+      {
         question: "Ofis zeminleri için mesai saatleri dışında montaj yapıyor musunuz?",
-        answer: "Evet, iş yerlerinizin işleyişini aksatmamak için akşam veya hafta sonu montaj planlaması yapabiliyoruz."
+        answer: "Evet, Ümraniye ve Finans Merkezi çevresindeki iş yerlerinin çalışmasını aksatmamak için akşam veya hafta sonu montaj planlaması yapabiliyoruz."
+      },
+      {
+        question: "Şerifali ve Çakmak sitelerinde keşif ücretli mi?",
+        answer: "Hayır, Ümraniye'nin tüm mahallelerine ücretsiz keşif yapıyor, lazer ölçüm sonrası şeffaf fiyat teklifi sunuyoruz."
+      },
+      {
+        question: "Eski apartman zeminlerinde gıcırdama veya çökme önlenebilir mi?",
+        answer: "Evet, montaj öncesi 2 metrelik mastar ile kot farkları tespit edilir, gereken noktalarda tesviye veya uygun şilte desteği sağlanarak gıcırdama önlenir."
+      },
+      {
+        question: "Ümraniye'de kabaran parke tamiri veya tek oda değişimi yapıyor musunuz?",
+        answer: "Evet, sadece tek oda laminat yenileme, lokal şişme/kabarma tamiri ve lake süpürgelik değişimi işleri için de hizmet veriyoruz."
       }
     ]
   },
@@ -466,25 +860,94 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Sancaktepe Parke Ustası | Laminat Parke Döşeme",
     metaDescription: "Sancaktepe Samandıra, Sarıgazi, Yenidoğan ve Abdurrahmangazi'de parke ustası. Yeni site ve daireler için laminat parke döşeme ve ücretsiz keşif.",
-    housingNotes: "Samandıra ve Sarıgazi'deki yeni teslim site projelerinde şap nem ölçümü sonrası hızlı kilitli laminat montajı ve lake süpürgelik uygulamaları.",
+    customH1Text: "Sancaktepe Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Samandıra, Sarıgazi, Abdurrahmangazi ve Yenidoğan'daki yeni teslim site projelerinde şap nem ölçümü sonrası kilitli laminat montajı; eski dairelerde eski parke sökümü, lokal tesviye ve 45° gönye süpürgelik.",
     neighborhoods: ['Abdurrahmangazi', 'Akpınar', 'Atatürk', 'Emek', 'Eyüp Sultan', 'Fatih', 'Hilal', 'İnönü', 'Kemal Türkler', 'Meclis', 'Merve', 'Osmangazi', 'Safa', 'Sarıgazi', 'Veysel Karani', 'Yenidoğan'],
-    intro: "Sancaktepe'nin hızla büyüyen konut projelerinde Samandıra ve Sarıgazi genelinde kaliteli ve ekonomik parke döşeme hizmeti veriyoruz. Yeni teslim dairelerin zemin hazırlığı, şap kontrolü ve profesyonel laminat montajını titizlikle yürütüyoruz. Sancaktepe parke ustası olarak dayanıklı malzemeler ve kusursuz işçilik sunuyoruz.",
+    intro: "Sancaktepe'nin Samandıra, Sarıgazi, Abdurrahmangazi, Osmangazi ve Yenidoğan mahallelerindeki yeni teslim sitelerden yenilenen aile apartmanlarına kadar her mekanda kaliteli laminat parke döşeme hizmeti veriyoruz. Sancaktepe parke ustası ekibimiz; montaj öncesi şap nem/düzlük kontrolü, AGT, Çamsan, Vario ve Floorpan seri parkelerin döşenmesi, lake süpürgelik montajı ve eski zemin sökümü için ücretsiz keşif sunar.",
     neighbors: [
       { name: "Çekmeköy", slug: "cekmekoy", region: "istanbul" },
       { name: "Ataşehir", slug: "atasehir", region: "istanbul" },
       { name: "Maltepe", slug: "maltepe", region: "istanbul" },
       { name: "Kartal", slug: "kartal", region: "istanbul" },
-      { name: "Sultanbeyli", slug: "sultanbeyli", region: "istanbul" }
+      { name: "Sultanbeyli", slug: "sultanbeyli", region: "istanbul" },
+      { name: "Anadolu Yakası", slug: "anadolu-yakasi", region: "istanbul" }
     ],
     highlights: [
-      "Yeni teslim site dairelerine özel toplu ve uygun fiyat avantajı",
-      "Hızlı süpürgelik montajı ve kapı altı sürtme ayarlamaları",
-      "Aynı gün keşif imkanı"
+      "Samandıra, Sarıgazi, Osmangazi ve tüm Sancaktepe'ye yerinde ücretsiz keşif",
+      "Yeni teslim dairelerde şap nem ve mastar düzlük testi sonrası güvenli montaj",
+      "45° gönye kesimli süpürgelik, kapı altı kontrolü ve temiz teslimat"
+    ],
+    servicesDetail: [
+      {
+        title: "Sancaktepe Laminat Parke Döşeme",
+        desc: "8mm, 10mm ve 12mm derzli/derzsiz laminat parkelerin 8–12 mm genleşme payı ve nem bariyerli şilte ile döşenmesi.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Sancaktepe Süpürgelik Montajı",
+        desc: "6–10 cm beyaz lake, MDF ve PVC süpürgeliklerin köşe birleşimlerinde 45 derece gönye kesimli estetik uygulaması.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Sancaktepe Eski Parke Sökümü",
+        desc: "Tadilattaki evlerde yıpranmış parke veya halıflekslerin sökümü, çivi/harç kazıma ve moloz çuvallama.",
+        link: "/hizmetler/eski-parke-sokumu"
+      },
+      {
+        title: "Sancaktepe Parke Tamiri",
+        desc: "Yetersiz dilatasyon veya su teması yüzünden kabaran ve açılan parkelerin lokal tamiri ve parça değişimi.",
+        link: "/hizmetler/parke-tamiri"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Lazer Ölçüm ve Şap Nem Testi",
+        desc: "Sancaktepe'deki adresinizde lazer metre ile ölçüm yapılır; yeni veya mevcut şapın nemi ve mastar düzlüğü kontrol edilir."
+      },
+      {
+        title: "Temizlik ve Şilte Serimi",
+        desc: "Şap üzerindeki harç tümsekleri temizlenir, yüksek yoğunluklu kapalı hücreli nem bariyerli şilte serilir."
+      },
+      {
+        title: "Kilitli Montaj ve Dilatasyon",
+        desc: "Parkeler ışık açısına uygun dizilir ve duvar diplerinde mevsimsel kabarmaya karşı 8–12 mm boşluk bırakılır."
+      },
+      {
+        title: "Gönye Süpürgelik & Eşik Profilleri",
+        desc: "Seçilen süpürgelikler 45° gönye kesimle monte edilir, ıslak hacim geçişlerine kot profilleri sabitlenir."
+      },
+      {
+        title: "Kapı Kontrolü ve Temiz Teslim",
+        desc: "Kapı kanatlarının zemine sürtmediği doğrulanır, kesim atıkları toplanarak daire temiz teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Net Metrekare: Sancaktepe'deki daire veya dükkanın alanı arttıkça birim m² işçilik bedeli daha avantajlı hale gelir.",
+      "Boş / Eşyalı Daire: Eşyalı evlerde mobilyaların oda oda kaydırılması ek iş gücü gerektirir.",
+      "Eski Zemin Sökümü ve Şap: Mevcut parke sökümü, harç kazıma veya şap tesviye ihtiyacı maliyeti etkiler.",
+      "Süpürgelik Yüksekliği ve Tipi: Standart süpürgelik ile 8–10 cm lake MDF gönye işçiliği farklıdır.",
+      "Kat ve Asansör Durumu: Asansörsüz yapılarda paketlerin kata taşınması keşifte değerlendirilir."
     ],
     faqs: [
       {
+        question: "Sancaktepe'de parke döşeme işçilik fiyatları ne kadardır?",
+        answer: "Sancaktepe genelinde standart laminat parke montaj işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Kesin tutar ücretsiz keşif sonrası şap durumu, net metrekare ve süpürgelik seçimine göre belirlenir."
+      },
+      {
         question: "Yeni inşaat dairelerde şap kurumadan parke yapılır mı?",
-        answer: "Hayır, nem ölçümü yapıp şapın tam kuruduğundan emin olduktan sonra montaja geçerek kabarmayı önlüyoruz."
+        answer: "Hayır. Yeni teslim sitelerde mutlaka nem kontrolü yapıp şapın yeterince kuruduğundan emin olduktan sonra nem bariyerli şilte ile montaja geçiyoruz."
+      },
+      {
+        question: "Samandıra ve Sarıgazi'de eşyalı evde parke değişimi yapıyor musunuz?",
+        answer: "Evet, eşyalarınızı zarar vermeden oda oda kaydırarak evinizi boşaltmanıza gerek kalmadan zemini yeniliyoruz."
+      },
+      {
+        question: "Standart bir Sancaktepe dairesinde montaj kaç günde biter?",
+        answer: "Zemin hazırlığı tamamlanmış 80–100 m² boş bir dairede laminat parke ve süpürgelik montajını genellikle 1 iş gününde tamamlıyoruz."
+      },
+      {
+        question: "Sancaktepe'de süpürgelik değişimi veya tek oda tamiri için geliyor musunuz?",
+        answer: "Evet, tek oda laminat döşeme, kabaran parke tamiri ve lake süpürgelik yenileme işleri için de servis veriyoruz."
       }
     ]
   },
@@ -1295,9 +1758,10 @@ export const districtData: Record<string, DistrictInfo> = {
     verified: true,
     metaTitle: "Gebze Parke Ustası | Laminat Parke & Süpürgelik",
     metaDescription: "Gebze Mutlukent, Tatlıkuyu, Osman Yılmaz ve Arapçeşme'de parke ustası. Konut ve ofis laminat parke döşeme, süpürgelik montajı için ücretsiz keşif.",
-    housingNotes: "Mutlukent ve Tatlıkuyu aile sitelerinde dayanıklı AC4 laminat parke döşeme; sanayi çevresi yoğun kullanılan konut ve ofislerde AC5 sağlam zemin işçiliği.",
-    neighborhoods: ['Hacıhalil', 'Sultan Orhan', 'Osman Yılmaz', 'Arapçeşme', 'Güzeller', 'Tatlıkuyu', 'Barış', 'Mutlukent', 'Köşklü Çeşme', 'Gaziler'],
-    intro: "Gebze'nin dinamik sanayi ve konut merkezinde hem fabrikalar ve kurumsal ofisler hem de modern aile daireleri için parke ustası hizmeti veriyoruz. Mutlukent, Tatlıkuyu, Osman Yılmaz ve Yenikent bölgelerinde yoğun yaya trafiğine dayanıklı laminat zeminler kuruyoruz. Saha tecrübemizle Gebze parke döşeme alanında titiz ve özenli hizmet sunuyoruz.",
+    customH1Text: "Gebze Parke Ustası ve Laminat Parke Döşeme",
+    housingNotes: "Mutlukent, Yenikent ve Tatlıkuyu aile sitelerinde dayanıklı AC4 derzli laminat ve gönye lake süpürgelik; Gebze OSB ve sanayi çevresi ofis/mağazalarda yoğun trafik AC5 ve SPC zemin işçiliği.",
+    neighborhoods: ['Hacıhalil', 'Sultan Orhan', 'Osman Yılmaz', 'Arapçeşme', 'Güzeller', 'Tatlıkuyu', 'Barış', 'Mutlukent', 'Köşklü Çeşme', 'Gaziler', 'Yenikent'],
+    intro: "Gebze'nin Mutlukent, Tatlıkuyu, Osman Yılmaz, Hacıhalil ve Arapçeşme mahallelerindeki aile konutlarından organize sanayi bölgesi çevresindeki idari ofislere kadar uzman parke döşeme hizmeti veriyoruz. Pendik ve Tuzla'ya komşu hızlı mobil servisimizle AGT, Çamsan, Vario ve Floorpan laminat parke montajı, 45° gönye süpürgelik, eski zemin sökümü ve parke tamirini ücretsiz keşif sonrası şeffaf fiyatla sunuyoruz.",
     neighbors: [
       { name: "Darıca", slug: "darica", region: "kocaeli" },
       { name: "Çayırova", slug: "cayirova", region: "kocaeli" },
@@ -1306,18 +1770,81 @@ export const districtData: Record<string, DistrictInfo> = {
       { name: "Pendik", slug: "pendik", region: "istanbul" }
     ],
     highlights: [
-      "Mutlukent ve Tatlıkuyu konutlarına aynı gün 30 dakikada ücretsiz keşif",
-      "Organize sanayi ofisleri için hafta sonu hızlı montaj avantajı",
-      "32. ve 33. sınıf çizilmez, leke tutmaz ticari laminat parke çeşitleri"
+      "Mutlukent, Tatlıkuyu, Osman Yılmaz ve tüm Gebze mahallelerine ücretsiz keşif",
+      "Organize sanayi ofisleri için hafta sonu esnek çalışma ve AC5 ticari dayanım",
+      "Nem bariyerli şilte, 8–12 mm genleşme payı ve 45° gönye süpürgelik işçiliği"
+    ],
+    servicesDetail: [
+      {
+        title: "Gebze Laminat Parke Döşeme",
+        desc: "Konut ve yeni sitelerde 8mm, 10mm ve 12mm çizilmeye dirençli AC4/AC5 laminat parkelerin doğru dilatasyonla montajı.",
+        link: "/hizmetler/laminat-parke-doseme"
+      },
+      {
+        title: "Gebze Ofis & Ticari Zemin",
+        desc: "OSB idari binaları, mağazalar ve ofisler için tekerlekli sandalye dayanımlı ticari laminat ve suya dayanıklı SPC çözümleri.",
+        link: "/hizmetler/ofis-ticari-zemin"
+      },
+      {
+        title: "Gebze Süpürgelik Montajı",
+        desc: "6, 8 ve 10 cm lake, MDF ve PVC süpürgeliklerin 45 derece gönye kesimle duvar köşelerine kusursuz oturtulması.",
+        link: "/hizmetler/supurgelik-montaji"
+      },
+      {
+        title: "Eski Zemin Sökümü & Parke Tamiri",
+        desc: "Yıpranmış parkelerin sökülmesi, harç kazıma ve kabaran, açılan parkelerin lokal tamiri.",
+        link: "/hizmetler/parke-tamiri"
+      }
+    ],
+    processSteps: [
+      {
+        title: "Yerinde Keşif ve Mastar Ölçümü",
+        desc: "Gebze'deki konut veya iş yerinizde lazer metre ile net metraj çıkarılır, şap düzlüğü ve nem durumu test edilir."
+      },
+      {
+        title: "Temizlik ve Şilte Uygulaması",
+        desc: "Zemindeki pürüz ve harç kalıntıları kazınır, mekana uygun nem bariyerli veya akustik şilte serilir."
+      },
+      {
+        title: "Kilitli Montaj ve Dilatasyon Payı",
+        desc: "Paneller ışık yönüne uygun döşenir, duvar kenarlarında kabarmayı önleyen 8–12 mm genleşme payı bırakılır."
+      },
+      {
+        title: "45° Gönye Süpürgelik & Eşik",
+        desc: "Seçilen süpürgelikler gönye testereyle boşluksuz kesilip monte edilir, oda ve koridor geçiş profilleri takılır."
+      },
+      {
+        title: "Kapı Kontrolü ve Temiz Teslim",
+        desc: "Kapı altı sürtmeleri kontrol edilir, kesim artıkları çuvallanarak alan kullanıma hazır teslim edilir."
+      }
+    ],
+    priceFactors: [
+      "Toplam Metrekare: Gebze'deki daire veya iş yerinin alanı büyüdükçe m² birim işçilik bedeli avantajlı hale gelir.",
+      "Boş / Eşyalı Mekan: Eşyalı evlerde mobilyaların oda oda kaydırılması ek iş gücü gerektirir.",
+      "Eski Parke Sökümü ve Şap: Mevcut kaplama sökümü, harç temizliği ve lokal tesviye ihtiyacı maliyeti etkiler.",
+      "Süpürgelik Tipi ve Yüksekliği: Standart süpürgelik ile 8–10 cm lake MDF gönye işçiliği farklıdır.",
+      "Kat ve Ofis Çalışma Saatleri: Asansör erişimi ve hafta sonu/mesai dışı ticari montaj talepleri keşifte planlanır."
     ],
     faqs: [
       {
-        question: "Gebze'de keşif için ne kadar beklemem gerekir?",
-        answer: "Gebze merkezli mobil ekiplerimiz sayesinde aynı gün içinde 1-2 saat içinde adresinize ulaşıp keşif yapabiliyoruz."
+        question: "Gebze'de parke döşeme işçilik fiyatları ortalama ne kadar?",
+        answer: "Gebze genelinde standart laminat parke montaj işçiliği için tahmini referans aralığı 150 – 250 TL/m² düzeyindedir. Kesin fiyat ücretsiz keşif sonrası şap durumu, net metrekare, eşya durumu ve süpürgelik seçimine göre belirlenir."
       },
       {
-        question: "Fabrika idari binaları için hangi parkeyi tavsiye edersiniz?",
-        answer: "Tekerlekli sandalyeler ve yoğun ayak trafiği için AC5 33. sınıf ticari laminat parkeleri öneriyoruz."
+        question: "Gebze Mutlukent ve Tatlıkuyu'ya ücretsiz keşif yapıyor musunuz?",
+        answer: "Evet, Gebze, Darıca ve Çayırova'nın tüm mahallelerine ücretsiz yerinde keşif yapıp lazer ölçüm sonrası net teklif veriyoruz."
+      },
+      {
+        question: "Fabrika idari binaları ve ofisler için hangi parkeyi tavsiye edersiniz?",
+        answer: "Tekerlekli sandalye ve yoğun ayak trafiğine karşı AC5 33. sınıf ticari laminat parkeleri veya ıslak temizliğe tam dayanıklı SPC zeminleri öneriyoruz."
+      },
+      {
+        question: "Gebze'de eşyalı evde parke değişimi yapıyor musunuz?",
+        answer: "Evet, evinizi boşaltmanıza gerek kalmadan mobilyaları oda oda dikkatlice kaydırarak parke ve süpürgelik yenilemesi yapıyoruz."
+      },
+      {
+        question: "Gebze'de montaj süresi genellikle ne kadar sürer?",
+        answer: "Zemini hazır 80–100 m² standart bir dairenin laminat parke ve süpürgelik montajı genellikle 1 iş günü içinde tamamlanıp teslim edilir."
       }
     ]
   },

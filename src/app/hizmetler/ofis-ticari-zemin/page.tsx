@@ -6,6 +6,7 @@ import { TrustBadges } from '@/components/sections/TrustBadges';
 import { PriceCalculator } from '@/components/sections/PriceCalculator';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Contact } from '@/components/sections/Contact';
+import { ServiceLocalLinks } from '@/components/sections/ServiceLocalLinks';
 import { Briefcase, CheckCircle2, ArrowRight, HelpCircle } from 'lucide-react';
 import {
   Accordion,
@@ -198,6 +199,8 @@ export default function OfisTicariZeminPage() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceLocalLinks serviceName="Ofis ve Ticari Zemin Döşeme" />
 
       <PriceCalculator />
       <WhyUs />

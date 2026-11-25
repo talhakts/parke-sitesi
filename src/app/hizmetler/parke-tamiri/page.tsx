@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Hero } from '@/components/sections/Hero';
 import { TrustBadges } from '@/components/sections/TrustBadges';
@@ -7,7 +6,8 @@ import { PriceCalculator } from '@/components/sections/PriceCalculator';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Gallery } from '@/components/sections/Gallery';
 import { Contact } from '@/components/sections/Contact';
-import { Wrench, CheckCircle2, ShieldAlert, MapPin, HelpCircle } from 'lucide-react';
+import { ServiceLocalLinks } from '@/components/sections/ServiceLocalLinks';
+import { Wrench, CheckCircle2, ShieldAlert, HelpCircle } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -191,38 +191,10 @@ export default function ParquetRepairPage() {
             </div>
           </div>
 
-          {/* İlçelere Doğal İç Bağlantılar */}
-          <div className="glass p-8 rounded-3xl border border-border/50 space-y-4">
-            <div className="flex items-center gap-2 text-primary font-bold text-lg">
-              <MapPin className="w-5 h-5 shrink-0" />
-              <h3>Parke Tamiri Servisi Sunduğumuz Bölgeler</h3>
-            </div>
-            <p className="text-sm text-foreground/70 leading-relaxed">
-              İstanbul genelinde acil parke kabarması ve su hasarı onarımı için mobil servis sağlıyoruz:
-            </p>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {[
-                { name: "Pendik", href: "/istanbul/pendik" },
-                { name: "Kartal", href: "/istanbul/kartal" },
-                { name: "Maltepe", href: "/istanbul/maltepe" },
-                { name: "Tuzla", href: "/istanbul/tuzla" },
-                { name: "Kadıköy", href: "/istanbul/kadikoy" },
-                { name: "Ümraniye", href: "/istanbul/umraniye" },
-                { name: "Ataşehir", href: "/istanbul/atasehir" },
-                { name: "Gebze", href: "/kocaeli/gebze" },
-              ].map((loc, idx) => (
-                <Link
-                  key={idx}
-                  href={loc.href}
-                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-background border border-border hover:border-primary hover:text-primary transition-all shadow-sm"
-                >
-                  {loc.name} Parke Tamiri Ustası
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
+
+      <ServiceLocalLinks serviceName="Parke Tamiri" />
 
       {/* SSS Bölümü */}
       <section className="py-16 bg-muted/20 border-t border-border/40">

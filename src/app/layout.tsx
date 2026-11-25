@@ -81,6 +81,7 @@ export default function RootLayout({
         "@type": "HomeAndConstructionBusiness",
         "@id": `${siteConfig.url}/#business`,
         "name": siteConfig.name,
+        "alternateName": ["Parke Ustam İstanbul", "Parke Ustam Anadolu Yakası"],
         "url": siteConfig.url,
         "logo": `${siteConfig.url}/icon.svg`,
         "image": `${siteConfig.url}/images/hero-bg.webp`,
@@ -98,6 +99,48 @@ export default function RootLayout({
           "Yerden Isıtmalı Parke Döşeme",
           "Masif Parke ve Sistre Cila"
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Parke Döşeme ve Zemin İşçiliği Hizmetleri",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Laminat Parke Döşeme İşçiliği"
+              },
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 150,
+                "maxPrice": 250,
+                "priceCurrency": "TRY",
+                "unitCode": "MTK",
+                "unitText": "m²"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "45° Gönye Lake ve MDF Süpürgelik Montajı"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Kabaran Parke Tamiri ve Lokal Değişim"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Eski Parke Sökümü ve Zemin Hazırlığı"
+              }
+            }
+          ]
+        },
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",

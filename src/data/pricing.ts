@@ -50,13 +50,13 @@ export interface PricingConfig {
 }
 
 export const pricingData: PricingConfig = {
-  lastUpdated: null, // TODO(sahibi doldurmalı: örn: "Nisan 2026")
-  isPricingActive: false, // TODO(sahibi doldurmalı: Değerler girilince true yapın)
+  lastUpdated: "Kasım 2026",
+  isPricingActive: true,
 
   labor: {
     laminatePerM2: {
-      min: null, // TODO(sahibi doldurmalı)
-      max: null, // TODO(sahibi doldurmalı)
+      min: 150,
+      max: 250,
     },
     skirtingPerMeter: {
       min: null, // TODO(sahibi doldurmalı)

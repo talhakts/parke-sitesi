@@ -79,6 +79,30 @@ export default function PricingGuidePage() {
         "description": "İstanbul genelinde laminat parke döşeme ve süpürgelik montajı işçilik maliyeti hesaplama rehberi."
       },
       {
+        "@type": "Service",
+        "@id": "https://www.parkeustam.com/parke-doseme-fiyatlari#service",
+        "name": "Laminat Parke Döşeme İşçiliği (İstanbul & Kocaeli)",
+        "serviceType": "Laminat Parke Döşeme",
+        "provider": {
+          "@id": "https://www.parkeustam.com/#business"
+        },
+        "areaServed": ["İstanbul Anadolu Yakası", "Pendik", "Kartal", "İstanbul Avrupa Yakası", "Gebze"],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.parkeustam.com/parke-doseme-fiyatlari",
+          "priceCurrency": "TRY",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "minPrice": 150,
+            "maxPrice": 250,
+            "priceCurrency": "TRY",
+            "unitCode": "MTK",
+            "unitText": "m²"
+          },
+          "description": "Tahmini m² laminat parke döşeme işçilik aralığıdır; kesin fiyat yerinde ücretsiz keşif ve şap/nem kontrolü sonrası belirlenir."
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": pricingFaqs.map(faq => ({
           "@type": "Question",
@@ -97,9 +121,9 @@ export default function PricingGuidePage() {
       title: "Laminat Parke Döşeme İşçiliği",
       unit: "1 m²",
       priceRange: isDataReady && pricingData.labor.laminatePerM2.min
-        ? `${pricingData.labor.laminatePerM2.min} - ${pricingData.labor.laminatePerM2.max ?? pricingData.labor.laminatePerM2.min} TL`
+        ? `${pricingData.labor.laminatePerM2.min} – ${pricingData.labor.laminatePerM2.max ?? pricingData.labor.laminatePerM2.min} TL (Tahmini)`
         : "Ücretsiz Keşif ile Netleşir",
-      detail: "Kilitli parke montajı, nem bariyeri ve şilte serimi dahil"
+      detail: "Kilitli parke montajı, nem bariyeri ve şilte serimi dahil (keşifte netleşir)"
     },
     {
       title: "Süpürgelik Montajı (Lake / MDF / PVC)",
@@ -198,6 +222,13 @@ export default function PricingGuidePage() {
             </table>
           </div>
 
+          <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20 text-xs sm:text-sm text-foreground/80 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+            <span>
+              <strong>Bilgilendirme:</strong> Tabloda yer alan <strong>150 – 250 TL/m²</strong> tutarı ortalama standart laminat parke döşeme işçiliği için yaklaşık referans aralığıdır ve kesin taahhüt niteliği taşımaz. Kesin fiyat; ücretsiz yerinde keşif, şap nem/düzlük ölçümü, oda yapısı, süpürgelik tül metresi ve eşya durumuna göre belirlenir.
+            </span>
+          </div>
+
           {/* Örnek Hesaplar (50 m², 80 m², 100 m²) */}
           <div className="space-y-6 pt-4">
             <div>
@@ -205,13 +236,19 @@ export default function PricingGuidePage() {
                 Örnek Daire <span className="text-primary">Maliyet Senaryoları</span>
               </h3>
               <p className="text-sm text-foreground/70 mt-1">
-                Boş daire standart laminat parke döşeme ve süpürgelik montajı için yaklaşık örnek hesaplamalar:
+                Boş daire standart laminat parke döşeme için tahmini referans işçilik aralıkları (süpürgelik ve ek işlemler keşifte netleşir):
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {pricingData.sampleFlats.map((flat, idx) => {
                 const approxSkirting = Math.round(flat.m2 * 0.9);
+                const minFlat = pricingData.labor.laminatePerM2.min
+                  ? flat.m2 * pricingData.labor.laminatePerM2.min
+                  : null;
+                const maxFlat = pricingData.labor.laminatePerM2.max
+                  ? flat.m2 * pricingData.labor.laminatePerM2.max
+                  : minFlat;
                 return (
                   <div key={idx} className="glass p-6 rounded-3xl border border-border/60 hover:border-primary/40 transition-all space-y-4 flex flex-col justify-between shadow-sm">
                     <div className="space-y-3">
@@ -226,11 +263,14 @@ export default function PricingGuidePage() {
                     </div>
 
                     <div className="pt-4 border-t border-border/40 space-y-3">
-                      {isDataReady && pricingData.labor.laminatePerM2.min ? (
+                      {isDataReady && minFlat !== null && maxFlat !== null ? (
                         <div>
-                          <span className="text-xs text-foreground/60 block">Tahmini İşçilik:</span>
+                          <span className="text-xs text-foreground/60 block">Tahmini Laminat İşçiliği:</span>
                           <span className="text-xl font-extrabold text-foreground">
-                            {((flat.m2 * pricingData.labor.laminatePerM2.min) + (approxSkirting * (pricingData.labor.skirtingPerMeter.min ?? 0))).toLocaleString('tr-TR')} TL
+                            {minFlat.toLocaleString('tr-TR')} – {maxFlat.toLocaleString('tr-TR')} TL
+                          </span>
+                          <span className="text-[11px] text-foreground/60 block mt-0.5">
+                            Kesin fiyat keşifte netleşir
                           </span>
                         </div>
                       ) : (

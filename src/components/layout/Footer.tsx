@@ -93,6 +93,7 @@ export function Footer() {
               Öncelikli Hizmet Bölgelerimiz (Anadolu Yakası & Gebze)
             </h4>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#FAF8F5]/75">
+              <Link href="/istanbul/anadolu-yakasi" className="hover:text-primary transition-colors font-semibold text-primary">Anadolu Yakası Geneli</Link>
               <Link href="/istanbul/pendik" className="hover:text-primary transition-colors font-semibold text-[#FAF8F5]">Pendik Parke Ustası</Link>
               <Link href="/istanbul/kartal" className="hover:text-primary transition-colors font-semibold text-[#FAF8F5]">Kartal Parke Ustası</Link>
               <Link href="/istanbul/maltepe" className="hover:text-primary transition-colors">Maltepe Parke Ustası</Link>

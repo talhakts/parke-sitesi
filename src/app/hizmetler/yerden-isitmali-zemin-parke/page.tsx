@@ -6,6 +6,7 @@ import { TrustBadges } from '@/components/sections/TrustBadges';
 import { PriceCalculator } from '@/components/sections/PriceCalculator';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Contact } from '@/components/sections/Contact';
+import { ServiceLocalLinks } from '@/components/sections/ServiceLocalLinks';
 import { Flame, CheckCircle2, ArrowRight, HelpCircle } from 'lucide-react';
 import {
   Accordion,
@@ -194,6 +195,8 @@ export default function YerdenIsitmaliZeminPage() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceLocalLinks serviceName="Yerden Isıtmalı Parke Döşeme" />
 
       <PriceCalculator />
       <WhyUs />

@@ -5,7 +5,7 @@ import { blogPosts } from '@/data/blogPosts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.parkeustam.com';
-  const lastUpdated = new Date('2026-11-20T00:00:00.000Z');
+  const lastUpdated = new Date('2026-11-25T00:00:00.000Z');
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastUpdated,
       changeFrequency: 'weekly',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/istanbul/anadolu-yakasi`,
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/hizmetler/laminat-parke-doseme`,
