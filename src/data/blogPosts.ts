@@ -229,6 +229,59 @@ export const blogPosts: BlogPost[] = [
       title: "2026 Parke Döşeme Fiyat Rehberi",
       href: "/parke-doseme-fiyatlari"
     }
+  },
+  {
+    slug: "sistre-cila-nedir-ne-zaman-yapilir",
+    title: "Sistre Cila Nedir, Ne Zaman Yapılır? Masif Parkeyi Sökmeden Yenileme Rehberi",
+    metaTitle: "Sistre Cila Nedir, Ne Zaman Yapılır? | Masif Parke Yenileme Rehberi",
+    metaDescription: "Masif ve lamine parkelerde tozsuz sistre zımparalama, su bazlı ve çift komponentli cila seçimi, kuruma süreleri ve ne zaman sistre yapılması gerektiği hakkında usta rehberi.",
+    date: "2026-12-02",
+    readTime: "6 dk okuma",
+    category: "Bakım & Yenileme",
+    draft: false,
+    excerpt: "Çizilen, matlaşan veya rengi kararan masif ve lamine parkeleri sökmeden ilk günkü görünümüne kavuşturan tozsuz sistre ve cila sürecinin tüm detayları.",
+    sections: [
+      {
+        heading: "Sistre Cila Nedir ve Hangi Parkelere Yapılır?",
+        paragraphs: [
+          "Sistre cila; zamanla çizilen, matlaşan veya rengi koyulaşan doğal ahşap parkelerin sökülmeden, kademeli zımpara makineleriyle üst katmanının inceltilip temizlenmesi ve ardından koruyucu cila ile yenilenmesi işlemidir. Doğru uygulandığında yıllanmış masif zeminler ilk günkü canlı görünümüne kavuşur.",
+          "Ancak her parke türüne sistre yapılamaz. Bu işlem yalnızca masif ahşap parkelere ve üst gerçek ahşap katmanı en az 3–4 mm kalınlığında olan lamine parkelere uygulanabilir. Laminat parkeler melamin reçine kaplı ince desen kağıdından oluştuğu için zımparalanamaz."
+        ],
+        tips: [
+          "Laminat parkeye sistre yapılmaz; zımparalama laminatın desen tabakasını tamamen bozar.",
+          "Lamine parkelerde işlem öncesi üst ahşap katmanın daha önce kaç kez sistre gördüğü mutlaka kontrol edilmelidir."
+        ]
+      },
+      {
+        heading: "Sistre Cila Ne Zaman Yapılmalıdır?",
+        paragraphs: [
+          "Parke yüzeyindeki koruyucu cila tabakası incelip matlaştığında, özellikle yoğun yürünen koridor ve salon hatlarında ahşap grileşmeye veya kararmaya başlar. Bu aşamada yapılan sistre cila, ahşabın nem ve kir çekerek geri dönülmez şekilde zarar görmesini engeller.",
+          "Eğer zeminde yüzeysel çizikler, güneş kaynaklı renk farklılıkları veya açılmış derz araları varsa parkeyi söktürmek yerine sistre yaptırmak hem daha ekonomik hem de doğaldır. Buna karşılık derin su hasarı, çürüme veya zımpara payı kalmamış panellerde lokal parça değişimi ya da tam yenileme gerekir."
+        ]
+      },
+      {
+        heading: "Tozsuz Sistre ve Cila Süreci Nasıl İşler?",
+        paragraphs: [
+          "Modern uygulamalarda vakumlu toz emiş sistemli sistre makineleri kullanılır. Zımparalama sırasında oluşan tozun büyük bölümü doğrudan filtreli torbalara çekilir; böylece ev içinde geleneksel yöntemlerdeki gibi yoğun toz bulutu oluşmaz.",
+          "Uygulama üç temel aşamada tamamlanır: Önce kalın zımpara ile eski cila ve derin çizikler alınır. Ardından ahşabın kendi ince talaşından hazırlanan macunla derz aralarındaki boşluklar doldurulur ve ince zımpara ile yüzey ipeksi hale getirilir. Son aşamada astar ve katlar arasında ara zımpara yapılarak seçilen cila uygulanır."
+        ]
+      },
+      {
+        heading: "Su Bazlı mı, Çift Komponentli Cila mı? Kuruma Süresi",
+        paragraphs: [
+          "Ev içi kullanımlarda kokusuz olması, zamanla sararma yapmaması ve iç mekan hava kalitesini koruması nedeniyle su bazlı poliüretan cilalar en sık tercih edilen seçenektir. Yoğun yaya trafiği olan geniş salonlarda veya ticari alanlarda ise çizilme direnci daha yüksek çift komponentli cilalar öne çıkar.",
+          "Son kat cila uygulandıktan sonra zemin genellikle 24 saat içinde çorapla hafif yürüyüşe uygun hale gelir. Ağır mobilyaların yerleştirilmesi ve cilanın tam sertleşmeye ulaşması için 48 ila 72 saat beklenmesi önemlidir."
+        ],
+        tips: [
+          "Mobilyaları geri yerleştirirken tüm ayakların altına koruyucu keçe yapıştırın.",
+          "Cilanın tam oturması için ilk 1 hafta halı sermekten ve ıslak paspasla silmekten kaçının."
+        ]
+      }
+    ],
+    relatedService: {
+      title: "Masif Parke ve Sistre Cila Hizmetimiz",
+      href: "/hizmetler/masif-parke-ve-sistre-cila"
+    }
   }
 ];
 
