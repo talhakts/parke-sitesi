@@ -17,14 +17,14 @@ import {
 import { siteConfig } from '@/config/site.config';
 
 export const metadata: Metadata = {
-  title: "PVC, LVT ve SPC Zemin Kaplama | Suya Dayanıklı Parke",
-  description: "Mutfak, banyo ve ıslak hacimler için %100 suya dayanıklı SPC taş çekirdekli vinil ve LVT zemin döşeme hizmeti. Yerinde ücretsiz keşif için arayın.",
+  title: "SPC Zemin Döşeme İstanbul | %100 Suya Dayanıklı LVT & PVC",
+  description: "İstanbul'da %100 suya dayanıklı SPC taş çekirdekli vinil ve LVT zemin döşeme ustası. Mutfak, banyo ve iş yerleri için garantili montaj ve ücretsiz keşif.",
   alternates: {
     canonical: "/hizmetler/pvc-lvt-spc-zemin",
   },
   openGraph: {
-    title: "PVC, LVT ve SPC Zemin Kaplama | Parke Ustam",
-    description: "Islak hacimlere özel %100 suya dayanıklı SPC ve LVT zemin montajı.",
+    title: "SPC Zemin Döşeme İstanbul | %100 Suya Dayanıklı LVT & PVC",
+    description: "İstanbul'da ıslak hacimlere özel %100 suya dayanıklı SPC ve LVT zemin montajı.",
     url: "https://www.parkeustam.com/hizmetler/pvc-lvt-spc-zemin",
     siteName: "Parke Ustam",
     locale: "tr_TR",

@@ -17,14 +17,14 @@ import { pricingData, hasPricingData } from '@/data/pricing';
 import { siteConfig } from '@/config/site.config';
 
 export const metadata: Metadata = {
-  title: "Parke Döşeme Fiyatları 2026 | Güncel İşçilik Rehberi",
-  description: "İstanbul ve Anadolu Yakası 2026 güncel laminat parke döşeme, süpürgelik ve söküm işçilik fiyatları. Şeffaf hesaplama aracı ve ücretsiz yerinde keşif.",
+  title: "Laminat Parke Döşeme Fiyatları 2026 | m² İşçilik: 150–250 TL",
+  description: "2026 İstanbul laminat parke döşeme ve işçilik fiyatları (150–250 TL/m²). 1+1, 2+1, 3+1 daire maliyet hesaplama, süpürgelik & söküm dahil ücretsiz keşif!",
   alternates: {
     canonical: "/parke-doseme-fiyatlari",
   },
   openGraph: {
-    title: "Parke Döşeme Fiyatları 2026 | Güncel İşçilik Rehberi",
-    description: "İstanbul genelinde 2026 laminat parke döşeme ve süpürgelik işçilik maliyeti hesaplama aracı ve şeffaf fiyat tarifesi.",
+    title: "Laminat Parke Döşeme Fiyatları 2026 | m² İşçilik: 150–250 TL",
+    description: "2026 İstanbul laminat parke döşeme ve işçilik fiyatları (150–250 TL/m²). Şeffaf maliyet hesaplama aracı ve ücretsiz yerinde keşif.",
     url: "https://www.parkeustam.com/parke-doseme-fiyatlari",
     siteName: "Parke Ustam",
     locale: "tr_TR",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parke Döşeme Fiyatları 2026 | Güncel İşçilik Rehberi",
-    description: "İstanbul genelinde 2026 laminat parke döşeme ve süpürgelik işçilik maliyeti hesaplama aracı ve şeffaf fiyat tarifesi.",
+    title: "Laminat Parke Döşeme Fiyatları 2026 | m² İşçilik: 150–250 TL",
+    description: "2026 İstanbul laminat parke döşeme ve işçilik fiyatları (150–250 TL/m²). Şeffaf maliyet hesaplama aracı ve ücretsiz yerinde keşif.",
   },
 };
 

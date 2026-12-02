@@ -31,8 +31,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "parke-kabarmasi-neden-olur-ve-nasil-onlenir",
     title: "Parke Kabarması Neden Olur ve Nasıl Önlenir?",
-    metaTitle: "Parke Kabarması Neden Olur ve Nasıl Önlenir? | Usta Rehberi",
-    metaDescription: "Laminat parkelerde kabarma, şişme ve bombe yapma nedenleri. Doğru dilatasyon payı, nem kontrolü ve parke tamiri çözümleri hakkında usta rehberi.",
+    metaTitle: "Parke Neden Kabarır ve Bombe Yapar? (Çözüm & Tamir Rehberi)",
+    metaDescription: "Parke kabarması, şişme ve bombe yapma nedenleri nelerdir? Sökmeden lokal parke tamiri, genleşme payı düzeltme ve nem önleme çözümlerini hemen inceleyin.",
     date: "2026-02-10",
     readTime: "5 dk okuma",
     category: "Bakım & Tamir",
@@ -139,8 +139,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "esyali-evde-parke-degisimi-nasil-yapilir",
     title: "Eşyalı Evde Parke Değişimi Nasıl Yapılır?",
-    metaTitle: "Eşyalı Evde Parke Değişimi Nasıl Yapılır? | Adım Adım Rehber",
-    metaDescription: "Evinizi boşaltmadan oda oda eşya kaydırarak laminat parke yenileme süreci. Toz önlemleri, eşya koruma ve işçilik detayları hakkında usta tavsiyeleri.",
+    metaTitle: "Eşyalı Evde Parke Döşeme Nasıl Yapılır? (1 Günde Teslim)",
+    metaDescription: "Evinizi boşaltmadan oda oda eşya kaydırarak laminat parke döşeme süreci. Tozsuz çalışma, eşya koruma ve 1 günde teslim işçilik detaylarını inceleyin.",
     date: "2026-03-01",
     readTime: "5 dk okuma",
     category: "Uygulama",
@@ -169,8 +169,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "derzli-ve-derzsiz-parke-farki",
     title: "Derzli ve Derzsiz Parke Farkı Nedir? Hangisi Daha Kullanışlı?",
-    metaTitle: "Derzli ve Derzsiz Parke Farkı | Hangisi Daha Kullanışlı?",
-    metaDescription: "V kanallı derzli parkelerin estetik ve dayanıklılık avantajları, temizlik kolaylığı ve derzsiz parkelerle karşılaştırması. Doğru seçim rehberi.",
+    metaTitle: "Derzli mi Derzsiz Parke mi? Hangisi Daha Kullanışlı? (2026)",
+    metaDescription: "Derzli ve derzsiz laminat parke farkları: temizlik kolaylığı, su ve kir tutma durumu, dayanıklılık ve 2026 usta tavsiyeleriyle doğru parkeyi seçin.",
     date: "2026-03-08",
     readTime: "4 dk okuma",
     category: "Tasarım & Seçim",

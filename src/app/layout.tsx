@@ -10,14 +10,14 @@ import { districts } from "@/lib/districts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
-  description: "Pendik, Kartal ve İstanbul Anadolu & Avrupa Yakası'nda uzman parke ustası. Laminat parke döşeme, süpürgelik montajı ve parke tamiri için ücretsiz keşif.",
+  title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+  description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
-    description: "Pendik, Kartal, İstanbul Anadolu ve Avrupa Yakası genelinde uzman işçilikle laminat parke döşeme, süpürgelik montajı ve parke tamiri.",
+    title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+    description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "tr_TR",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "İstanbul Parke Ustası | Pendik, Kartal Parke Döşeme",
-    description: "Pendik, Kartal, İstanbul Anadolu ve Avrupa Yakası genelinde uzman işçilikle laminat parke döşeme, süpürgelik montajı ve parke tamiri.",
+    title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+    description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
     images: ["/images/hero-bg.webp"],
   },
   verification: {
