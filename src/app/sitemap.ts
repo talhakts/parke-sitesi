@@ -3,6 +3,8 @@ import { districts } from '@/lib/districts';
 import { isDistrictIndexable } from '@/lib/districtData';
 import { blogPosts } from '@/data/blogPosts';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.parkeustam.com';
   const lastUpdated = new Date('2026-11-25T00:00:00.000Z');
