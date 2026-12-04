@@ -16,6 +16,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { siteConfig } from '@/config/site.config';
+import { isDistrictIndexable } from '@/lib/districtData';
 
 export const metadata: Metadata = {
   title: "Anadolu Yakası Parke Ustası | Laminat Parke Döşeme",
@@ -160,6 +161,8 @@ const anadoluFaqs = [
 ];
 
 export default function AnadoluYakasiHubPage() {
+  const indexableAnadoluCards = anadoluDistrictCards.filter((d) => isDistrictIndexable(d.slug));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -206,7 +209,7 @@ export default function AnadoluYakasiHubPage() {
 
   const customH1 = (
     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.08]">
-      <span className="block">Anadolu Yakası Parke Ustası</span>
+      <span className="block">Anadolu Yakası Parke Ustası</span>{" "}
       <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent block mt-1">
         ve Laminat Parke Döşeme
       </span>
@@ -223,7 +226,7 @@ export default function AnadoluYakasiHubPage() {
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb
           items={[
-            { name: 'İstanbul', href: '/#bolgeler' },
+            { name: 'İstanbul', href: '/istanbul' },
             { name: 'Anadolu Yakası Parke Ustası' },
           ]}
         />
@@ -263,7 +266,7 @@ export default function AnadoluYakasiHubPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {anadoluDistrictCards.map((d) => (
+            {indexableAnadoluCards.map((d) => (
               <Link
                 key={d.slug}
                 href={`/istanbul/${d.slug}`}

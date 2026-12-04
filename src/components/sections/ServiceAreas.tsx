@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { MapPin, Phone, MessageCircle, Clock, Compass, Ruler, Navigation } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { districts } from '@/lib/districts'
+import { isDistrictIndexable } from '@/lib/districtData'
 import { siteConfig } from '@/config/site.config'
 import { trackPhoneCall, trackWhatsAppClick } from '@/lib/analytics'
 
@@ -32,9 +33,10 @@ export function ServiceAreas() {
       return a.name.localeCompare(b.name, "tr");
     });
 
-  const anadolu = sortByOrder(districts.filter(d => d.region === "Anadolu Yakası"), anadoluOrder);
-  const avrupa = sortByOrder(districts.filter(d => d.region === "Avrupa Yakası"), avrupaOrder);
-  const kocaeli = districts.filter(d => d.region === "Kocaeli");
+  const indexableDistricts = districts.filter(d => isDistrictIndexable(d.slug));
+  const anadolu = sortByOrder(indexableDistricts.filter(d => d.region === "Anadolu Yakası"), anadoluOrder);
+  const avrupa = sortByOrder(indexableDistricts.filter(d => d.region === "Avrupa Yakası"), avrupaOrder);
+  const kocaeli = indexableDistricts.filter(d => d.region === "Kocaeli");
 
   const tabs: { id: RegionTab; label: string; count: number }[] = [
     { id: 'anadolu', label: 'Anadolu Yakası', count: anadolu.length },
@@ -64,6 +66,21 @@ export function ServiceAreas() {
               <p className="text-base sm:text-lg text-foreground/75 max-w-2xl leading-relaxed">
                 Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Kocaeli (Gebze, Darıca, Çayırova) genelinde profesyonel parke ustası ve parke döşeme hizmeti sunuyoruz.
               </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link
+                  href="/istanbul/anadolu-yakasi"
+                  className="text-xs sm:text-sm font-semibold text-primary hover:underline underline-offset-4"
+                >
+                  Anadolu Yakası Parke Ustası →
+                </Link>
+                <span className="text-foreground/30" aria-hidden="true">•</span>
+                <Link
+                  href="/istanbul"
+                  className="text-xs sm:text-sm font-semibold text-foreground/75 hover:text-primary hover:underline underline-offset-4"
+                >
+                  Tüm İstanbul Hizmet Bölgeleri →
+                </Link>
+              </div>
             </div>
 
             {/* Segmented Regional Tab Selector */}

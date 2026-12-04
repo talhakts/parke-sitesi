@@ -89,7 +89,7 @@ export default function MasifParkeSistrePage() {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'Hizmetlerimiz', href: '/#hizmetler' },
+          { name: 'Hizmetlerimiz', href: '/hizmetler' },
           { name: 'Masif Parke & Sistre Cila' }
         ]} />
       </div>
@@ -141,6 +141,13 @@ export default function MasifParkeSistrePage() {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
                 >
                   <span>2026 İşçilik Fiyatlarını İnceleyin</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/blog/sistre-cila-nedir-ne-zaman-yapilir"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/75 hover:text-primary hover:underline underline-offset-4"
+                >
+                  <span>Sistre Cila Nedir, Ne Zaman Yapılır?</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,17 +9,21 @@ import { CookieConsent } from "@/components/layout/CookieConsent";
 import { siteConfig } from "@/config/site.config";
 import { districts } from "@/lib/districts";
 
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
-  description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
+  description:
+    "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
   alternates: {
-    canonical: "/",
+    canonical: `${siteConfig.url}/`,
   },
   openGraph: {
     title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
-    description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
-    url: siteConfig.url,
+    description:
+      "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
+    url: `${siteConfig.url}/`,
     siteName: siteConfig.name,
     locale: "tr_TR",
     type: "website",
@@ -34,7 +39,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
-    description: "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
+    description:
+      "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
     images: ["/images/hero-bg.webp"],
   },
   verification: {
@@ -74,22 +80,73 @@ export default function RootLayout({
     ...kocaeliDistricts.map((d) => `${d.name}, Kocaeli`),
   ];
 
+  // Doldurulmuş sosyal / GBP profillerini sameAs dizisine ekle
+  const sameAs = [
+    siteConfig.social.googleBusinessProfile,
+    siteConfig.social.instagram,
+    siteConfig.social.facebook,
+    siteConfig.social.youtube,
+    siteConfig.social.armut,
+  ].filter(Boolean);
+
+  // PostalAddress yalnızca doğrulanmış gerçek şehir/ülke (ve varsa açık adres) ile oluşturulur
+  const postalAddress = {
+    "@type": "PostalAddress",
+    ...(siteConfig.address.streetAddress
+      ? { streetAddress: siteConfig.address.streetAddress }
+      : {}),
+    addressLocality: siteConfig.address.district || siteConfig.address.city,
+    addressRegion: siteConfig.address.city,
+    ...(siteConfig.address.postalCode
+      ? { postalCode: siteConfig.address.postalCode }
+      : {}),
+    addressCountry: siteConfig.address.country,
+  };
+
+  const geoNode =
+    siteConfig.geo.enabled &&
+    siteConfig.geo.latitude !== null &&
+    siteConfig.geo.longitude !== null
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: siteConfig.geo.latitude,
+          longitude: siteConfig.geo.longitude,
+        }
+      : undefined;
+
+  const aggregateRatingNode =
+    siteConfig.claims.googleRating.enabled &&
+    siteConfig.claims.googleRating.score !== null &&
+    siteConfig.claims.googleRating.reviewCount !== null
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: siteConfig.claims.googleRating.score,
+          reviewCount: siteConfig.claims.googleRating.reviewCount,
+          bestRating: 5,
+          worstRating: 1,
+        }
+      : undefined;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "HomeAndConstructionBusiness",
         "@id": `${siteConfig.url}/#business`,
-        "name": siteConfig.name,
-        "alternateName": ["Parke Ustam İstanbul", "Parke Ustam Anadolu Yakası"],
-        "url": siteConfig.url,
-        "logo": `${siteConfig.url}/icon.svg`,
-        "image": `${siteConfig.url}/images/hero-bg.webp`,
-        "telephone": siteConfig.phoneRaw,
-        "email": siteConfig.email,
-        "priceRange": "₺₺",
-        "areaServed": allAreas,
-        "knowsAbout": [
+        name: siteConfig.name,
+        alternateName: ["Parke Ustam İstanbul", "Parke Ustam Anadolu Yakası"],
+        url: `${siteConfig.url}/`,
+        logo: siteConfig.logoUrl,
+        image: `${siteConfig.url}/images/hero-bg.webp`,
+        telephone: siteConfig.phoneRaw,
+        email: siteConfig.email,
+        priceRange: "₺₺",
+        address: postalAddress,
+        ...(geoNode ? { geo: geoNode } : {}),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        ...(aggregateRatingNode ? { aggregateRating: aggregateRatingNode } : {}),
+        areaServed: allAreas,
+        knowsAbout: [
           "Parke Ustası",
           "Laminat Parke Döşeme",
           "Süpürgelik Montajı",
@@ -97,71 +154,72 @@ export default function RootLayout({
           "Eski Parke Sökümü",
           "SPC ve LVT Zemin Kaplama",
           "Yerden Isıtmalı Parke Döşeme",
-          "Masif Parke ve Sistre Cila"
+          "Masif Parke ve Sistre Cila",
         ],
-        "hasOfferCatalog": {
+        hasOfferCatalog: {
           "@type": "OfferCatalog",
-          "name": "Parke Döşeme ve Zemin İşçiliği Hizmetleri",
-          "itemListElement": [
+          name: "Parke Döşeme ve Zemin İşçiliği Hizmetleri",
+          itemListElement: [
             {
               "@type": "Offer",
-              "itemOffered": {
+              itemOffered: {
                 "@type": "Service",
-                "name": "Laminat Parke Döşeme İşçiliği"
+                name: "Laminat Parke Döşeme İşçiliği",
               },
-              "priceSpecification": {
+              priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                "minPrice": 150,
-                "maxPrice": 250,
-                "priceCurrency": "TRY",
-                "unitCode": "MTK",
-                "unitText": "m²"
-              }
+                minPrice: 150,
+                maxPrice: 250,
+                priceCurrency: "TRY",
+                unitCode: "MTK",
+                unitText: "m²",
+              },
             },
             {
               "@type": "Offer",
-              "itemOffered": {
+              itemOffered: {
                 "@type": "Service",
-                "name": "45° Gönye Lake ve MDF Süpürgelik Montajı"
-              }
+                name: "45° Gönye Lake ve MDF Süpürgelik Montajı",
+              },
             },
             {
               "@type": "Offer",
-              "itemOffered": {
+              itemOffered: {
                 "@type": "Service",
-                "name": "Kabaran Parke Tamiri ve Lokal Değişim"
-              }
+                name: "Kabaran Parke Tamiri ve Lokal Değişim",
+              },
             },
             {
               "@type": "Offer",
-              "itemOffered": {
+              itemOffered: {
                 "@type": "Service",
-                "name": "Eski Parke Sökümü ve Zemin Hazırlığı"
-              }
-            }
-          ]
+                name: "Eski Parke Sökümü ve Zemin Hazırlığı",
+              },
+            },
+          ],
         },
-        "openingHoursSpecification": [
+        openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": siteConfig.openingHoursSchema.days,
-            "opens": siteConfig.openingHoursSchema.opens,
-            "closes": siteConfig.openingHoursSchema.closes
-          }
-        ]
+            dayOfWeek: siteConfig.openingHoursSchema.days,
+            opens: siteConfig.openingHoursSchema.opens,
+            closes: siteConfig.openingHoursSchema.closes,
+          },
+        ],
       },
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
-        "url": siteConfig.url,
-        "name": siteConfig.name,
-        "description": "Pendik, Kartal ve İstanbul genelinde parke ustası ve profesyonel laminat parke döşeme hizmetleri",
-        "publisher": {
-          "@id": `${siteConfig.url}/#business`
+        url: `${siteConfig.url}/`,
+        name: siteConfig.name,
+        description:
+          "Pendik, Kartal ve İstanbul genelinde parke ustası ve profesyonel laminat parke döşeme hizmetleri",
+        publisher: {
+          "@id": `${siteConfig.url}/#business`,
         },
-        "inLanguage": "tr-TR"
-      }
-    ]
+        inLanguage: "tr-TR",
+      },
+    ],
   };
 
   return (
@@ -170,11 +228,25 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData)
+            __html: JSON.stringify(structuredData),
           }}
         />
       </head>
       <body className="font-sans antialiased text-foreground bg-background">
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        )}
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -183,9 +255,7 @@ export default function RootLayout({
         >
           <div className="flex flex-col min-h-screen overflow-x-clip">
             <Navbar />
-            <main className="flex-1 pb-24 md:pb-0">
-              {children}
-            </main>
+            <main className="flex-1 pb-24 md:pb-0">{children}</main>
             <Footer />
             <StickyMobileBar />
             <CookieConsent />

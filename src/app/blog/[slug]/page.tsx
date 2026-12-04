@@ -66,6 +66,7 @@ export default async function BlogPostPage({ params }: Props) {
     "@type": "Article",
     "headline": post.title,
     "description": post.metaDescription,
+    "image": `${siteConfig.url}/images/service-laminate.webp`,
     "datePublished": post.date,
     "dateModified": post.date,
     "author": {
@@ -76,13 +77,19 @@ export default async function BlogPostPage({ params }: Props) {
     "publisher": {
       "@type": "Organization",
       "name": siteConfig.name,
-      "url": siteConfig.url
+      "url": siteConfig.url,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteConfig.url}/logo.png`
+      }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `${siteConfig.url}/blog/${post.slug}`
     }
   };
+
+  const relatedPosts = blogPosts.filter((p) => !p.draft && p.slug !== post.slug).slice(0, 3);
 
   return (
     <div className="flex flex-col w-full">
@@ -149,6 +156,23 @@ export default async function BlogPostPage({ params }: Props) {
                   </p>
                 ))}
 
+                {sec.subsections && sec.subsections.length > 0 && (
+                  <div className="space-y-4 pt-2">
+                    {sec.subsections.map((sub, sIdx) => (
+                      <div key={sIdx} className="space-y-2">
+                        <h3 className="text-xl font-bold text-foreground">
+                          {sub.heading}
+                        </h3>
+                        {sub.paragraphs.map((sp, spIdx) => (
+                          <p key={spIdx} className="leading-relaxed text-base">
+                            {sp}
+                          </p>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {sec.tips && sec.tips.length > 0 && (
                   <div className="p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-2 mt-4">
                     <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
@@ -169,13 +193,13 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </article>
 
-          {/* İlgili Hizmet ve Fiyat Rehberi İç Link Kartı */}
-          <div className="glass p-8 rounded-3xl border border-primary/20 shadow-xl space-y-4">
-            <h3 className="text-xl font-bold text-foreground">Profesyonel Destek mi Arıyorsunuz?</h3>
+          {/* İlgili Hizmetler & Bölgeler CTA Kartı */}
+          <div className="glass p-8 rounded-3xl border border-primary/20 shadow-xl space-y-5">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground">İlgili Hizmetler &amp; Bölgeler</h2>
             <p className="text-sm text-foreground/75 leading-relaxed">
-              Zemin yenileme, parke montajı veya süpürgelik işçiliğiniz için alanında uzman usta kadromuzla yanınızdayız. Lazer metre ile yerinde ücretsiz keşif hizmetimizden faydalanın.
+              Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası ve tüm İstanbul genelinde laminat parke döşeme, süpürgelik montajı, lokal parke tamiri ve sistre cila için lazer metre ile yerinde ücretsiz keşif sunuyoruz.
             </p>
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3 pt-1">
               <Button asChild size="lg" className="w-full sm:w-auto rounded-full font-semibold">
                 <Link href={post.relatedService.href}>
                   <span>{post.relatedService.title}</span>
@@ -187,20 +211,62 @@ export default async function BlogPostPage({ params }: Props) {
                   <span>2026 İşçilik Fiyatlarını Görün</span>
                 </Link>
               </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto rounded-full border-border/80">
+                <Link href="/hizmetler">
+                  <span>Tüm Hizmetlerimiz</span>
+                </Link>
+              </Button>
             </div>
-            <div className="pt-4 border-t border-border/40 flex flex-wrap items-center gap-2 text-xs text-foreground/65">
-              <span>Hızlı Bölge Sayfaları:</span>
-              <Link href="/istanbul/pendik" className="text-primary hover:underline font-medium">Pendik Parke Ustası</Link>
+            {post.contextualLinks && post.contextualLinks.length > 0 && (
+              <div className="pt-3 border-t border-border/40 flex flex-wrap items-center gap-2 text-xs text-foreground/70">
+                <span className="font-semibold text-foreground/85">İlgili Sayfalar:</span>
+                {post.contextualLinks.map((cl, idx) => (
+                  <Link
+                    key={cl.href}
+                    href={cl.href}
+                    className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors font-medium"
+                  >
+                    {cl.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+            <div className="pt-3 border-t border-border/40 flex flex-wrap items-center gap-2 text-xs text-foreground/65">
+              <span>Öncelikli Hizmet Bölgeleri:</span>
+              <Link href="/istanbul/pendik" className="text-primary hover:underline font-semibold">Pendik Parke Ustası</Link>
               <span>•</span>
-              <Link href="/istanbul/kartal" className="text-primary hover:underline font-medium">Kartal Parke Ustası</Link>
+              <Link href="/istanbul/kartal" className="text-primary hover:underline font-semibold">Kartal Parke Ustası</Link>
+              <span>•</span>
+              <Link href="/istanbul/anadolu-yakasi" className="text-primary hover:underline font-medium">Anadolu Yakası</Link>
               <span>•</span>
               <Link href="/istanbul/maltepe" className="text-primary hover:underline font-medium">Maltepe Parke Ustası</Link>
               <span>•</span>
               <Link href="/istanbul/kadikoy" className="text-primary hover:underline font-medium">Kadıköy Parke Ustası</Link>
               <span>•</span>
-              <Link href="/istanbul/besiktas" className="text-primary hover:underline font-medium">Beşiktaş Parke Ustası</Link>
+              <Link href="/istanbul" className="text-primary hover:underline font-medium">Tüm İstanbul</Link>
             </div>
           </div>
+
+          {/* Diğer Faydalı Rehberler */}
+          {relatedPosts.length > 0 && (
+            <div className="space-y-4 pt-2">
+              <h2 className="text-xl font-bold text-foreground">Diğer Faydalı Parke Rehberleri</h2>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {relatedPosts.map((rp) => (
+                  <Link
+                    key={rp.slug}
+                    href={`/blog/${rp.slug}`}
+                    className="group p-4 rounded-2xl bg-card border border-border/80 hover:border-primary/50 transition-all space-y-1.5"
+                  >
+                    <span className="text-[11px] font-semibold text-primary block">{rp.category}</span>
+                    <span className="text-sm font-bold text-foreground group-hover:text-primary transition-colors block leading-snug">
+                      {rp.title}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
         </div>
       </section>

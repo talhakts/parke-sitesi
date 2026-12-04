@@ -7,19 +7,37 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.parkeustam.com';
-  const lastUpdated = new Date('2026-12-02T00:00:00.000Z');
+  const lastUpdated = new Date('2026-12-04T00:00:00.000Z');
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified: lastUpdated,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/istanbul`,
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/istanbul/anadolu-yakasi`,
       lastModified: lastUpdated,
       changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/kocaeli`,
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/hizmetler`,
+      lastModified: lastUpdated,
+      changeFrequency: 'monthly',
       priority: 0.95,
     },
     {
@@ -80,6 +98,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/blog`,
       lastModified: lastUpdated,
       changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/hakkimizda`,
+      lastModified: lastUpdated,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/iletisim`,
+      lastModified: lastUpdated,
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {

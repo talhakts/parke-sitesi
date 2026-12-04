@@ -12,13 +12,25 @@ import { trackFormSubmission, trackPhoneCall, trackWhatsAppClick } from '@/lib/a
 
 interface ContactProps {
   initialDistrict?: string;
+  defaultDistrict?: string;
 }
 
-export function Contact({ initialDistrict = "" }: ContactProps) {
+const PRIORITY_SLUGS = ["pendik", "kartal", "maltepe", "tuzla", "kadikoy", "atasehir", "umraniye"];
+
+export function Contact({ initialDistrict = "", defaultDistrict = "" }: ContactProps) {
+  const resolvedDistrict = defaultDistrict || initialDistrict;
+
+  const sortedDistricts = [
+    ...PRIORITY_SLUGS
+      .map((slug) => districts.find((d) => d.slug === slug))
+      .filter((d): d is (typeof districts)[number] => Boolean(d)),
+    ...districts.filter((d) => !PRIORITY_SLUGS.includes(d.slug)),
+  ];
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    district: initialDistrict,
+    district: resolvedDistrict,
     message: '',
     kvkkConsent: false,
     honeypot: '' // Spam koruma honeypot alanı
@@ -53,12 +65,12 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      trackFormSubmission(formData.district || initialDistrict);
+      trackFormSubmission(formData.district || resolvedDistrict);
     }, 600);
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Merhaba Parke Ustam, web sitenizden keşif ve fiyat teklifi almak istiyorum.\n\nİsim: ${formData.name || 'Belirtilmedi'}\nTelefon: ${formData.phone || 'Belirtilmedi'}\nİlçe: ${formData.district || initialDistrict || 'Belirtilmedi'}\nMesaj / Alan: ${formData.message || 'Belirtilmedi'}`
+    `Merhaba Parke Ustam, web sitenizden keşif ve fiyat teklifi almak istiyorum.\n\nİsim: ${formData.name || 'Belirtilmedi'}\nTelefon: ${formData.phone || 'Belirtilmedi'}\nİlçe: ${formData.district || resolvedDistrict || 'Belirtilmedi'}\nMesaj / Alan: ${formData.message || 'Belirtilmedi'}`
   );
 
   return (
@@ -232,13 +244,17 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                         id="contact-district"
                         type="text"
                         autoComplete="address-level2"
-                        placeholder="İlçe seçin veya yazın (Örn: Kadıköy, Gebze...)"
+                        placeholder={
+                          resolvedDistrict
+                            ? `Örn: ${resolvedDistrict}`
+                            : "İlçe seçin veya yazın (Örn: Pendik, Kartal, Maltepe...)"
+                        }
                         value={formData.district}
                         onChange={(e) => setFormData({ ...formData, district: e.target.value })}
                         className="w-full h-12 bg-background rounded-xl border border-border/80 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary text-foreground transition-colors"
                       />
                       <datalist id="district-list">
-                        {districts.map((d) => (
+                        {sortedDistricts.map((d) => (
                           <option key={d.slug} value={`${d.name} (${d.region === "Kocaeli" ? "Kocaeli" : "İstanbul"})`} />
                         ))}
                       </datalist>
@@ -351,7 +367,7 @@ export function Contact({ initialDistrict = "" }: ContactProps) {
                       variant="ghost"
                       onClick={() => {
                         setIsSubmitted(false);
-                        setFormData({ name: '', phone: '', district: initialDistrict, message: '', kvkkConsent: false, honeypot: '' });
+                        setFormData({ name: '', phone: '', district: resolvedDistrict, message: '', kvkkConsent: false, honeypot: '' });
                       }}
                       className="min-h-[44px] text-xs sm:text-sm text-foreground/65 hover:text-foreground cursor-pointer"
                     >

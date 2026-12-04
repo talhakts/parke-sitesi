@@ -94,10 +94,11 @@ export function WhyUs() {
               <Image
                 src="/images/service-laminate.webp"
                 alt="İstanbul parke döşeme ustası laminat ve lamine parke montajı"
-                fill
+                width={1024}
+                height={1024}
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover object-center"
+                className="w-full h-full object-cover object-center"
               />
               <div
                 aria-hidden="true"

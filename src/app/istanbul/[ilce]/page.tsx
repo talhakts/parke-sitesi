@@ -120,34 +120,19 @@ export default async function DistrictPage({ params }: Props) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "HomeAndConstructionBusiness",
-        "@id": "https://www.parkeustam.com/#business",
-        "name": "Parke Ustam",
-        "url": "https://www.parkeustam.com",
-        "image": "https://www.parkeustam.com/images/hero-bg.webp",
-        "telephone": "+905355067130",
-        "priceRange": "₺₺",
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": `${district.name}, İstanbul`
-        }
-      },
-      {
-        "@type": "Service",
-        "name": `${district.name} Parke Döşeme ve Parke Ustası Hizmeti`,
-        "provider": {
-          "@id": "https://www.parkeustam.com/#business"
-        },
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": `${district.name}, İstanbul`
-        },
-        "description": info.intro,
-        "serviceType": "Laminat Parke Döşeme, Süpürgelik Montajı, Parke Tamiri"
-      }
-    ]
+    "@type": "Service",
+    "@id": `https://www.parkeustam.com/istanbul/${district.slug}#service`,
+    "name": `${district.name} Parke Döşeme ve Parke Ustası Hizmeti`,
+    "url": `https://www.parkeustam.com/istanbul/${district.slug}`,
+    "provider": {
+      "@id": "https://www.parkeustam.com/#business"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": `${district.name}, İstanbul`
+    },
+    "description": info.intro,
+    "serviceType": "Laminat Parke Döşeme, Süpürgelik Montajı, Parke Tamiri"
   };
 
   const h1Heading = info.customH1Text ? (
@@ -156,7 +141,7 @@ export default async function DistrictPage({ params }: Props) {
     </h1>
   ) : (
     <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.1]">
-      <span className="block">{district.name} Parke Ustası</span>
+      <span className="block">{district.name} Parke Ustası </span>
       <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent block">
         ve Laminat Parke Döşeme
       </span>
@@ -176,7 +161,7 @@ export default async function DistrictPage({ params }: Props) {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'İstanbul', href: '/#bolgeler' },
+          { name: 'İstanbul', href: '/istanbul' },
           { name: `${district.name} Parke Ustası` }
         ]} />
       </div>

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Hero } from '@/components/sections/Hero';
 import { TrustBadges } from '@/components/sections/TrustBadges';
@@ -115,7 +116,7 @@ export default function SkirtingInstallationPage() {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'Hizmetlerimiz', href: '/#hizmetler' },
+          { name: 'Hizmetlerimiz', href: '/hizmetler' },
           { name: 'Süpürgelik Montajı' }
         ]} />
       </div>
@@ -161,6 +162,21 @@ export default function SkirtingInstallationPage() {
                     <span>{item}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-sm font-semibold">
+                <Link
+                  href="/blog/derzli-ve-derzsiz-parke-farki"
+                  className="text-primary hover:underline underline-offset-4"
+                >
+                  Derzli ve Derzsiz Parke Seçim Rehberi →
+                </Link>
+                <Link
+                  href="/parke-doseme-fiyatlari"
+                  className="text-foreground/75 hover:text-primary hover:underline underline-offset-4"
+                >
+                  2026 Süpürgelik & İşçilik Fiyatları →
+                </Link>
               </div>
             </div>
 

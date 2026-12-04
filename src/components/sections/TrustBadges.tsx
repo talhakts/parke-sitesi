@@ -40,9 +40,9 @@ export function TrustBadges() {
                 <span className="block text-[11px] font-mono font-semibold tracking-widest text-primary">
                   {feature.index}
                 </span>
-                <h3 className="text-base sm:text-lg font-bold tracking-tight text-foreground">
+                <p className="text-base sm:text-lg font-bold tracking-tight text-foreground">
                   {feature.title}
-                </h3>
+                </p>
                 <p className="text-sm text-foreground/75 leading-relaxed">
                   {feature.description}
                 </p>

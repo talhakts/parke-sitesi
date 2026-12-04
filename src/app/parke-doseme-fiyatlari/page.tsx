@@ -6,7 +6,8 @@ import { TrustBadges } from '@/components/sections/TrustBadges';
 import { PriceCalculator } from '@/components/sections/PriceCalculator';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Contact } from '@/components/sections/Contact';
-import { CircleDollarSign, MapPin, HelpCircle, AlertCircle, Trash2, Layers, Calendar, ArrowRight, MessageCircle } from 'lucide-react';
+import { CircleDollarSign, MapPin, HelpCircle, AlertCircle, Trash2, Layers, Calendar, ArrowRight, MessageCircle, BookOpen } from 'lucide-react';
+import { blogPosts } from '@/data/blogPosts';
 import {
   Accordion,
   AccordionContent,
@@ -465,6 +466,37 @@ export default function PricingGuidePage() {
               <Link href="/hizmetler/eski-parke-sokumu" className="text-primary font-semibold text-xs whitespace-nowrap hover:underline">
                 Ayrıntılı Rehber →
               </Link>
+            </div>
+          </div>
+
+          {/* Faydalı Parke Rehberleri */}
+          <div className="glass p-8 rounded-3xl border border-border/50 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-primary font-bold text-lg">
+                <BookOpen className="w-5 h-5 shrink-0" />
+                <h3>Faydalı Parke Rehberleri</h3>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary hover:underline underline-offset-4"
+              >
+                <span>Tüm Blog Yazıları</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {blogPosts.filter((p) => !p.draft).slice(0, 6).map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group p-4 rounded-2xl bg-background/70 border border-border/60 hover:border-primary/50 transition-all space-y-1.5"
+                >
+                  <span className="text-[11px] font-semibold text-primary block">{post.category}</span>
+                  <span className="text-sm font-bold text-foreground group-hover:text-primary transition-colors block leading-snug">
+                    {post.title}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
 

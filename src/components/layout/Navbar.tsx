@@ -6,6 +6,7 @@ import { Phone, Menu, X, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { siteConfig } from '@/config/site.config'
 import { trackPhoneCall } from '@/lib/analytics'
+import { isDistrictIndexable } from '@/lib/districtData'
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -52,7 +53,7 @@ export function Navbar() {
   }, [])
 
   const serviceSublinks = [
-    { name: "Tüm Hizmetler", href: "/#hizmetler" },
+    { name: "Tüm Hizmetler", href: "/hizmetler" },
     { name: "Laminat Parke Döşeme", href: "/hizmetler/laminat-parke-doseme" },
     { name: "Süpürgelik Montajı", href: "/hizmetler/supurgelik-montaji" },
     { name: "Parke Tamiri ve Bakımı", href: "/hizmetler/parke-tamiri" },
@@ -64,22 +65,26 @@ export function Navbar() {
     { name: "2026 İşçilik Fiyatları", href: "/parke-doseme-fiyatlari" },
   ]
 
-  const districtSublinks = [
-    { name: "Tüm Hizmet Bölgeleri", href: "/#bolgeler" },
+  const rawDistrictSublinks = [
+    { name: "Tüm İstanbul Bölgeleri", href: "/istanbul" },
     { name: "Anadolu Yakası Parke Ustası", href: "/istanbul/anadolu-yakasi" },
-    { name: "Pendik Parke Ustası", href: "/istanbul/pendik" },
-    { name: "Kartal Parke Ustası", href: "/istanbul/kartal" },
-    { name: "Maltepe Parke Ustası", href: "/istanbul/maltepe" },
-    { name: "Tuzla Parke Ustası", href: "/istanbul/tuzla" },
-    { name: "Kadıköy Parke Ustası", href: "/istanbul/kadikoy" },
-    { name: "Ataşehir Parke Ustası", href: "/istanbul/atasehir" },
-    { name: "Ümraniye Parke Ustası", href: "/istanbul/umraniye" },
-    { name: "Beşiktaş Parke Ustası", href: "/istanbul/besiktas" },
-    { name: "Bakırköy Parke Ustası", href: "/istanbul/bakirkoy" },
-    { name: "Başakşehir Parke Ustası", href: "/istanbul/basaksehir" },
-    { name: "Beylikdüzü Parke Ustası", href: "/istanbul/beylikduzu" },
-    { name: "Gebze Parke Ustası", href: "/kocaeli/gebze" },
+    { name: "Pendik Parke Ustası", href: "/istanbul/pendik", slug: "pendik" },
+    { name: "Kartal Parke Ustası", href: "/istanbul/kartal", slug: "kartal" },
+    { name: "Maltepe Parke Ustası", href: "/istanbul/maltepe", slug: "maltepe" },
+    { name: "Tuzla Parke Ustası", href: "/istanbul/tuzla", slug: "tuzla" },
+    { name: "Kadıköy Parke Ustası", href: "/istanbul/kadikoy", slug: "kadikoy" },
+    { name: "Ataşehir Parke Ustası", href: "/istanbul/atasehir", slug: "atasehir" },
+    { name: "Ümraniye Parke Ustası", href: "/istanbul/umraniye", slug: "umraniye" },
+    { name: "Beşiktaş Parke Ustası", href: "/istanbul/besiktas", slug: "besiktas" },
+    { name: "Bakırköy Parke Ustası", href: "/istanbul/bakirkoy", slug: "bakirkoy" },
+    { name: "Başakşehir Parke Ustası", href: "/istanbul/basaksehir", slug: "basaksehir" },
+    { name: "Beylikdüzü Parke Ustası", href: "/istanbul/beylikduzu", slug: "beylikduzu" },
+    { name: "Gebze Parke Ustası", href: "/kocaeli/gebze", slug: "gebze" },
   ]
+
+  const districtSublinks = rawDistrictSublinks.filter(
+    (item) => !item.slug || isDistrictIndexable(item.slug)
+  )
 
   return (
     <header
@@ -226,9 +231,17 @@ export function Navbar() {
               Blog
             </Link>
 
+            {/* Hakkımızda */}
+            <Link
+              href="/hakkimizda"
+              className="text-sm font-semibold transition-colors hover:text-primary text-foreground py-2"
+            >
+              Hakkımızda
+            </Link>
+
             {/* İletişim */}
             <Link
-              href="/#iletisim"
+              href="/iletisim"
               className="text-sm font-semibold transition-colors hover:text-primary text-foreground py-2"
             >
               İletişim
@@ -324,7 +337,14 @@ export function Navbar() {
                 Blog ve Rehber
               </Link>
               <Link
-                href="/#iletisim"
+                href="/hakkimizda"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
+              >
+                Hakkımızda
+              </Link>
+              <Link
+                href="/iletisim"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center min-h-[44px] px-3 text-foreground font-medium text-sm hover:bg-secondary/80 hover:text-primary rounded-xl transition-colors"
               >

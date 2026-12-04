@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { siteConfig } from '@/config/site.config'
-import { ShieldCheck, AlertCircle } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni | Parke Ustam",
@@ -34,18 +34,11 @@ export default function AydinlatmaMetniPage() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs sm:text-sm flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-            <div>
-              <strong>Önemli Bilgilendirme (Şablon Metin):</strong> Bu metin standart bilgilendirme amacıyla hazırlanmıştır. İşletme sahibi tarafından kendi yasal unvan, MERSİS/vergi numarası ve veri sorumlusu irtibat detayları eklenerek hukuk danışmanı veya avukata kontrol ettirilmelidir.
-            </div>
-          </div>
-
           <article className="prose prose-neutral dark:prose-invert max-w-none space-y-6 text-foreground/80 leading-relaxed text-sm sm:text-base">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Veri Sorumlusu</h2>
               <p>
-                6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca, <strong>{siteConfig.name}</strong> (&ldquo;İşletme&rdquo;) olarak, veri sorumlusu sıfatıyla, kişisel verilerinizi aşağıda açıklanan amaçlar kapsamında; hukuka ve dürüstlük kurallarına uygun şekilde işleyebilecek, kaydedebilecek, saklayabilecek ve mevzuatın izin verdiği hallerde üçüncü kişilere aktarabilecektir.
+                6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca, <strong>{siteConfig.legalName}</strong> ({siteConfig.name}) olarak, veri sorumlusu sıfatıyla, kişisel verilerinizi aşağıda açıklanan amaçlar kapsamında; hukuka ve dürüstlük kurallarına uygun şekilde işleyebilecek, kaydedebilecek, saklayabilecek ve mevzuatın izin verdiği hallerde üçüncü kişilere aktarabilecektir.
               </p>
             </section>
 

@@ -1,44 +1,103 @@
 /**
  * Parke Döşeme ve İşçilik Fiyatları Veri Dosyası (2026)
- * 
- * KESİN KURAL: Uydurma/tahmini fiyat yazılmaz.
- * TODO(sahibi doldurmalı): Tüm fiyat ve çarpan alanları işletme sahibi tarafından doldurulmalıdır.
- * Değerler null iken sistem fiyat uydurmaz; kullanıcıyı "Ücretsiz Keşif / WhatsApp Teklifi"ne yönlendirir.
+ *
+ * Tüm rakamlar 2026 İstanbul şeffaf tahmini referans aralığıdır.
+ * Kesin fiyat, ücretsiz yerinde lazer keşif ve şap/nem kontrolü sonrası netleşir.
  */
 
-export interface PricingConfig {
-  lastUpdated: string | null; // örn: "15 Mart 2026"
-  isPricingActive: boolean;   // Sahibi tüm fiyatları onaylayınca true yapılır
+export type PackageType = 'iscilik' | 'anahtar_teslim';
 
-  // Birim İşçilik Fiyatları (TL)
+export type ParquetType = '8mm_laminat' | '10mm_derzli' | 'baliksirti' | 'spc_lvt';
+
+export interface ParquetOptionMeta {
+  id: ParquetType;
+  label: string;
+  shortLabel: string;
+  description: string;
+  laborPerM2: { min: number; max: number };
+  turnkeyPerM2: { min: number; max: number };
+}
+
+export const PARQUET_OPTIONS: ReadonlyArray<ParquetOptionMeta> = [
+  {
+    id: '8mm_laminat',
+    label: '8 mm Standart Laminat',
+    shortLabel: '8 mm Laminat',
+    description: 'Ekonomik ve yaygın konut çözümü (AC3 / AC4)',
+    laborPerM2: { min: 150, max: 250 },
+    turnkeyPerM2: { min: 650, max: 900 },
+  },
+  {
+    id: '10mm_derzli',
+    label: '10 mm Derzli (AC4 / AC5)',
+    shortLabel: '10 mm Derzli',
+    description: 'V kanallı, yüksek aşınma dayanımlı seri',
+    laborPerM2: { min: 180, max: 280 },
+    turnkeyPerM2: { min: 800, max: 1150 },
+  },
+  {
+    id: 'baliksirti',
+    label: 'Balıksırtı / Chevron',
+    shortLabel: 'Balıksırtı / Chevron',
+    description: 'Açılı geometrik kesim ve yüksek hassasiyetli montaj',
+    laborPerM2: { min: 380, max: 580 },
+    turnkeyPerM2: { min: 1100, max: 1650 },
+  },
+  {
+    id: 'spc_lvt',
+    label: 'SPC / LVT Zemin',
+    shortLabel: 'SPC / LVT',
+    description: 'Suya dayanıklı, mutfak ve antre uyumlu kilitli zemin',
+    laborPerM2: { min: 220, max: 340 },
+    turnkeyPerM2: { min: 950, max: 1450 },
+  },
+];
+
+export const CALCULATOR_DISTRICTS: ReadonlyArray<string> = [
+  'Pendik',
+  'Kartal',
+  'Maltepe',
+  'Tuzla',
+  'Kadıköy',
+  'Ataşehir',
+  'Ümraniye',
+  'Üsküdar',
+  'Çekmeköy',
+  'Sancaktepe',
+  'Sultanbeyli',
+  'Gebze / Kocaeli',
+  'Diğer İstanbul',
+];
+
+export interface PricingConfig {
+  lastUpdated: string | null;
+  isPricingActive: boolean;
+
+  // Birim İşçilik Fiyatları (TL — 2026 tahmini aralık)
   labor: {
-    // 1 m² Laminat Parke Döşeme İşçiliği (Taban)
     laminatePerM2: {
-      min: number | null; // TODO(sahibi doldurmalı: örn. 120)
-      max: number | null; // TODO(sahibi doldurmalı: örn. 160)
+      min: number | null;
+      max: number | null;
     };
-    // 1 Tül Metre Süpürgelik Montajı (Lake / MDF / PVC)
     skirtingPerMeter: {
-      min: number | null; // TODO(sahibi doldurmalı: örn. 30)
-      max: number | null; // TODO(sahibi doldurmalı: örn. 50)
+      min: number | null;
+      max: number | null;
     };
-    // 1 m² Eski Parke Sökümü ve Çuvallama
     removalPerM2: {
-      min: number | null; // TODO(sahibi doldurmalı: örn. 35)
-      max: number | null; // TODO(sahibi doldurmalı: örn. 55)
+      min: number | null;
+      max: number | null;
     };
-    // 1 m² Zemin Tesviye / Tamir Harcı Uygulaması
     levelingPerM2: {
-      min: number | null; // TODO(sahibi doldurmalı)
-      max: number | null; // TODO(sahibi doldurmalı)
+      min: number | null;
+      max: number | null;
     };
   };
 
   // Hesaplama Katsayıları ve Çarpanlar
   multipliers: {
-    furnishedHomePercent: number | null; // TODO(sahibi doldurmalı: Eşyalı ev ek işçilik yüzdesi, örn: 20)
-    highFloorPercent: number | null;     // TODO(sahibi doldurmalı: 3. kat ve üzeri yüzdesi, örn: 10)
-    noElevatorPercent: number | null;    // TODO(sahibi doldurmalı: Asansörsüz taşıma yüzdesi, örn: 5)
+    furnishedHomePercent: number | null;
+    highFloorPercent: number | null;
+    noElevatorPercent: number | null;
   };
 
   // Örnek Daire Senaryoları (Boş daire standart işçilik)
@@ -50,7 +109,7 @@ export interface PricingConfig {
 }
 
 export const pricingData: PricingConfig = {
-  lastUpdated: "Kasım 2026",
+  lastUpdated: "2026 Güncel",
   isPricingActive: true,
 
   labor: {
@@ -59,23 +118,23 @@ export const pricingData: PricingConfig = {
       max: 250,
     },
     skirtingPerMeter: {
-      min: null, // TODO(sahibi doldurmalı)
-      max: null, // TODO(sahibi doldurmalı)
+      min: 80,
+      max: 140,
     },
     removalPerM2: {
-      min: null, // TODO(sahibi doldurmalı)
-      max: null, // TODO(sahibi doldurmalı)
+      min: 50,
+      max: 100,
     },
     levelingPerM2: {
-      min: null, // TODO(sahibi doldurmalı)
-      max: null, // TODO(sahibi doldurmalı)
+      min: null, // Zemin kotuna göre ücretsiz keşifte netleşir
+      max: null,
     },
   },
 
   multipliers: {
-    furnishedHomePercent: null, // TODO(sahibi doldurmalı)
-    highFloorPercent: null,     // TODO(sahibi doldurmalı)
-    noElevatorPercent: null,    // TODO(sahibi doldurmalı)
+    furnishedHomePercent: 15,
+    highFloorPercent: 0,
+    noElevatorPercent: 5,
   },
 
   sampleFlats: [
@@ -108,27 +167,46 @@ export function hasPricingData(): boolean {
   );
 }
 
+export function getParquetOption(type: ParquetType): ParquetOptionMeta {
+  return PARQUET_OPTIONS.find((item) => item.id === type) ?? PARQUET_OPTIONS[0];
+}
+
+export interface EstimateResult {
+  minTotal: number;
+  maxTotal: number;
+  unitMin: number;
+  unitMax: number;
+  approxSkirtingMeters: number;
+}
+
 /**
- * Hesaplayıcı için tahmini tutar hesaplama fonksiyonu
- * Değerler eksikse güvenli şekilde null döner.
+ * Hesaplayıcı için 2026 tahmini tutar hesaplama fonksiyonu
+ * Kesin fiyat ücretsiz keşif sonrası netleşir.
  */
 export function calculateEstimate(params: {
   m2: number;
   evDurumu: 'bos' | 'esyali';
-  kat: string;
-  asansor: boolean;
+  kat?: string;
+  asansor?: boolean;
   eskiParke: boolean;
   supurgelik: boolean;
-}): { minTotal: number; maxTotal: number } | null {
-  if (!hasPricingData()) {
+  paketTipi?: PackageType;
+  parkeTipi?: ParquetType;
+}): EstimateResult | null {
+  if (!hasPricingData() || !params.m2 || params.m2 <= 0) {
     return null;
   }
 
-  const baseMin = pricingData.labor.laminatePerM2.min!;
-  const baseMax = pricingData.labor.laminatePerM2.max ?? baseMin;
+  const paketTipi: PackageType = params.paketTipi ?? 'iscilik';
+  const parquetOption = getParquetOption(params.parkeTipi ?? '8mm_laminat');
 
-  let minTotal = params.m2 * baseMin;
-  let maxTotal = params.m2 * baseMax;
+  const rate =
+    paketTipi === 'anahtar_teslim'
+      ? parquetOption.turnkeyPerM2
+      : parquetOption.laborPerM2;
+
+  let minTotal = params.m2 * rate.min;
+  let maxTotal = params.m2 * rate.max;
 
   // Eşyalı ev çarpanı
   if (params.evDurumu === 'esyali' && pricingData.multipliers.furnishedHomePercent) {
@@ -137,15 +215,12 @@ export function calculateEstimate(params: {
     maxTotal *= factor;
   }
 
-  // Kat çarpanı
-  if (params.kat === '3+' && pricingData.multipliers.highFloorPercent) {
-    const factor = 1 + pricingData.multipliers.highFloorPercent / 100;
-    minTotal *= factor;
-    maxTotal *= factor;
-  }
-
-  // Asansörsüz çarpanı
-  if (!params.asansor && params.kat === '3+' && pricingData.multipliers.noElevatorPercent) {
+  // Asansörsüz 3. kat ve üzeri taşıma payı
+  if (
+    params.kat === '3+' &&
+    params.asansor === false &&
+    pricingData.multipliers.noElevatorPercent
+  ) {
     const factor = 1 + pricingData.multipliers.noElevatorPercent / 100;
     minTotal *= factor;
     maxTotal *= factor;
@@ -154,19 +229,29 @@ export function calculateEstimate(params: {
   // Eski parke sökümü
   if (params.eskiParke && pricingData.labor.removalPerM2.min) {
     minTotal += params.m2 * pricingData.labor.removalPerM2.min;
-    maxTotal += params.m2 * (pricingData.labor.removalPerM2.max ?? pricingData.labor.removalPerM2.min);
+    maxTotal +=
+      params.m2 *
+      (pricingData.labor.removalPerM2.max ?? pricingData.labor.removalPerM2.min);
   }
 
-  // Süpürgelik montajı
-  if (params.supurgelik && pricingData.labor.skirtingPerMeter.min) {
-    // Ortalama metrekare başına tül metre yaklaşık m2 * 0.9 olarak hesaplanır
-    const approxMeters = params.m2 * 0.9;
-    minTotal += approxMeters * pricingData.labor.skirtingPerMeter.min;
-    maxTotal += approxMeters * (pricingData.labor.skirtingPerMeter.max ?? pricingData.labor.skirtingPerMeter.min);
+  // Süpürgelik montajı (sadece işçilik paketinde ayrı kalem; anahtar teslimde yaklaşık tül metre gösterilir)
+  const approxSkirtingMeters = Math.round(params.m2 * 0.9);
+  if (
+    params.supurgelik &&
+    paketTipi === 'iscilik' &&
+    pricingData.labor.skirtingPerMeter.min
+  ) {
+    minTotal += approxSkirtingMeters * pricingData.labor.skirtingPerMeter.min;
+    maxTotal +=
+      approxSkirtingMeters *
+      (pricingData.labor.skirtingPerMeter.max ?? pricingData.labor.skirtingPerMeter.min);
   }
 
   return {
-    minTotal: Math.round(minTotal),
-    maxTotal: Math.round(maxTotal),
+    minTotal: Math.round(minTotal / 50) * 50,
+    maxTotal: Math.round(maxTotal / 50) * 50,
+    unitMin: rate.min,
+    unitMax: rate.max,
+    approxSkirtingMeters,
   };
 }

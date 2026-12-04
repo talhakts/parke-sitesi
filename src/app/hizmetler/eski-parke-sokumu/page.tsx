@@ -89,7 +89,7 @@ export default function EskiParkeSokumuPage() {
 
       <div className="pt-20 bg-background/80 border-b border-border/30">
         <Breadcrumb items={[
-          { name: 'Hizmetlerimiz', href: '/#hizmetler' },
+          { name: 'Hizmetlerimiz', href: '/hizmetler' },
           { name: 'Eski Parke Sökümü' }
         ]} />
       </div>
@@ -140,13 +140,22 @@ export default function EskiParkeSokumuPage() {
                 <span className="text-foreground/80">
                   Söküm işçilik maliyetlerini ve hesaplama faktörlerini inceleyin:
                 </span>
-                <Link
-                  href="/parke-doseme-fiyatlari#eski-parke-sokumu"
-                  className="inline-flex items-center gap-1 font-semibold text-primary hover:underline underline-offset-4 shrink-0"
-                >
-                  <span>Söküm Fiyat Rehberi</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <Link
+                    href="/parke-doseme-fiyatlari#eski-parke-sokumu"
+                    className="inline-flex items-center gap-1 font-semibold text-primary hover:underline underline-offset-4"
+                  >
+                    <span>Söküm Fiyat Rehberi</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/blog/parke-doseme-maliyeti-nelere-gore-degisir"
+                    className="inline-flex items-center gap-1 font-semibold text-foreground/75 hover:text-primary hover:underline underline-offset-4"
+                  >
+                    <span>Maliyet Rehberi</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
 

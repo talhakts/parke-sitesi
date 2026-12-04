@@ -42,10 +42,11 @@ export function Hero({
           <Image
             src="/images/hero-bg.webp"
             alt={imageAlt}
-            fill
+            width={1024}
+            height={1024}
             priority
             fetchPriority="high"
-            className="object-cover object-center"
+            className="w-full h-full object-cover object-center"
             sizes="100vw"
           />
         </div>
@@ -73,10 +74,10 @@ export function Hero({
               customH1
             ) : (
               <h1 className="text-4xl sm:text-5xl lg:text-[4rem] xl:text-[4.25rem] font-bold tracking-tight text-foreground leading-[1.08]">
-                <span className="block">{title}</span>
+                <span className="block">{title}</span>{" "}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                   {highlight}
-                </span>
+                </span>{" "}
                 <span className="block">{subtitle}</span>
               </h1>
             )}

@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { MapPin, CheckCircle, HelpCircle, ArrowRight, Home, Wrench, Shield, Layers, CircleDollarSign } from 'lucide-react'
-import { DistrictInfo } from '@/lib/districtData'
+import { DistrictInfo, isDistrictIndexable } from '@/lib/districtData'
 import {
   Accordion,
   AccordionContent,
@@ -25,6 +25,10 @@ const quickServiceLinks = [
 ];
 
 export function DistrictContent({ district }: DistrictContentProps) {
+  const indexableNeighbors = (district.neighbors ?? []).filter(
+    (neighbor) => neighbor.slug === "anadolu-yakasi" || isDistrictIndexable(neighbor.slug)
+  );
+
   return (
     <section className="py-16 lg:py-20 bg-muted/25 border-y border-border/60">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-16">
@@ -232,10 +236,10 @@ export function DistrictContent({ district }: DistrictContentProps) {
         {/* 6. Hizmet Verilen Mahalleler (Varsa) */}
         {district.neighborhoods && district.neighborhoods.length > 0 && (
           <div className="bg-card p-6 sm:p-8 rounded-2xl border border-border/80 shadow-xs space-y-4">
-            <h4 className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
+            <h3 className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
               <MapPin className="w-5 h-5 text-primary shrink-0" />
               <span>{district.name} Genelinde Hizmet Verdiğimiz Mahalleler</span>
-            </h4>
+            </h3>
             <p className="text-sm text-foreground/75">
               {district.name} ilçesindeki mahallelerde randevulu yerinde ücretsiz keşif ve planlı montaj hizmeti sunuyoruz:
             </p>
@@ -253,13 +257,13 @@ export function DistrictContent({ district }: DistrictContentProps) {
         )}
 
         {/* 7. Komşu İlçelere Doğal İç Linkler */}
-        {district.neighbors && district.neighbors.length > 0 && (
+        {indexableNeighbors.length > 0 && (
           <div className="bg-card p-6 sm:p-8 rounded-2xl border border-border/80 shadow-sm space-y-4">
             <div className="flex items-center gap-2 text-primary font-semibold">
               <MapPin className="w-5 h-5 shrink-0" />
-              <h4 className="text-foreground tracking-tight">
+              <h3 className="text-foreground tracking-tight">
                 {district.name} ve Çevresinde Hizmet Verdiğimiz Komşu İlçeler
-              </h4>
+              </h3>
             </div>
 
             <p className="text-sm text-foreground/75 leading-relaxed">
@@ -267,7 +271,7 @@ export function DistrictContent({ district }: DistrictContentProps) {
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-2">
-              {district.neighbors.map((neighbor) => {
+              {indexableNeighbors.map((neighbor) => {
                 const neighborRegion = neighbor.region === "kocaeli" ? "Kocaeli" : "İstanbul";
                 const href = `/${neighbor.region}/${neighbor.slug}`;
                 return (

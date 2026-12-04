@@ -36,8 +36,10 @@ export function BeforeAfter() {
           <Image
             src={beforeAfter.afterSrc}
             alt={beforeAfter.afterAlt}
-            fill
-            className="object-cover"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            className="w-full h-full object-cover"
             sizes="(max-width: 1024px) 100vw, 960px"
           />
           <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md z-20 pointer-events-none">
@@ -52,8 +54,10 @@ export function BeforeAfter() {
             <Image
               src={beforeAfter.beforeSrc}
               alt={beforeAfter.beforeAlt}
-              fill
-              className="object-cover"
+              width={1024}
+              height={1024}
+              loading="lazy"
+              className="w-full h-full object-cover"
               sizes="(max-width: 1024px) 100vw, 960px"
             />
             <div className="absolute top-4 left-4 bg-card border border-border/80 text-foreground text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md">
