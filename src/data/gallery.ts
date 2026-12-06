@@ -1,8 +1,8 @@
 /**
  * Galeri ve İş Fotoğrafları Veri Dosyası
- * 
+ *
  * KURAL: Uydurma referans veya kalıp tekrar alt metinleri eklenmez.
- * TODO(sahibi doldurmalı): Gerçek saha uygulama fotoğrafları ve önce/sonra kareleri buraya eklenmelidir.
+ * Tüm görseller gerçek saha uygulamalarından seçilmiş optimize WebP karelerdir.
  */
 
 export interface GalleryItem {
@@ -18,7 +18,7 @@ export interface GalleryItem {
 }
 
 export const galleryConfig = {
-  // TODO(sahibi doldurmalı): Gerçek önce/sonra fotoğrafları eklenince true yapılacak
+  // Gerçek önce/sonra eşleşmeli fotoğraf çiftleri eklenince true yapılacak
   hasRealBeforeAfter: false,
   beforeAfter: {
     title: "Eski Zemin Sökümü ve Yeni Derzli Parke Uygulaması",
@@ -33,56 +33,102 @@ export const galleryConfig = {
 export const galleryItems: GalleryItem[] = [
   {
     id: 1,
-    title: "Salon Kilitli Laminat Montajı",
-    alt: "Geniş pencere ışığı altında montajı tamamlanmış açık meşe laminat parke yüzeyi",
-    src: "/images/gallery/g1.webp",
+    title: "Geniş Salon Laminat Parke Döşeme",
+    alt: "Gün ışığı alan geniş salonda montajı tamamlanmış sıcak meşe tonlu laminat parke ve temiz duvar birleşimleri",
+    src: "/images/gallery/pendik-salon-laminat-parke-doseme.webp",
+    width: 1400,
+    height: 1050,
+    district: "pendik",
     service: "Laminat Parke",
-    isRealPhoto: false
+    isRealPhoto: true
   },
   {
     id: 2,
-    title: "Derzli Plank Zemin Uygulaması",
-    alt: "Oda duvar birleşimlerinde genleşme payı bırakılarak döşenen V kanallı derzli parke detayı",
-    src: "/images/gallery/g2.webp",
-    district: "pendik",
-    service: "Derzli Parke",
-    isRealPhoto: false
+    title: "45° Gönye Lake Süpürgelik Köşe Birleşimi",
+    alt: "45 derece gönye kesimle kolon köşesine sıfır oturtulmuş beyaz lake süpürgelik ve açık gri laminat parke detayı",
+    src: "/images/gallery/kartal-lake-supurgelik-45-gonye-kesim.webp",
+    width: 1050,
+    height: 1400,
+    district: "kartal",
+    service: "Lake Süpürgelik",
+    isRealPhoto: true
   },
   {
     id: 3,
-    title: "Lake Süpürgelik Köşe Birleşimi",
-    alt: "45 derece gönye kesimle duvar köşesine sıfır oturtulmuş beyaz lake süpürgelik işçiliği",
-    src: "/images/gallery/g3.webp",
-    district: "kartal",
-    service: "Lake Süpürgelik",
-    isRealPhoto: false
+    title: "Açık Gri Derzli Laminat Parke Uygulaması",
+    alt: "Boş ve aydınlık odada beyaz süpürgelikleriyle birlikte teslim edilen açık gri tonlu derzli laminat parke zemini",
+    src: "/images/gallery/maltepe-acik-gri-derzli-laminat-parke.webp",
+    width: 1050,
+    height: 1400,
+    district: "maltepe",
+    service: "Derzli Parke",
+    isRealPhoto: true
   },
   {
     id: 4,
-    title: "Modern Konut Zemin Yenileme",
-    alt: "Mobilyasız boş salonda süpürgelikleriyle birlikte teslim edilen gri tonlu parke uygulaması",
-    src: "/images/gallery/g4.webp",
-    district: "kadikoy",
-    service: "Zemin Yenileme",
-    isRealPhoto: false
+    title: "Doğal Meşe Laminat Parke Montajı",
+    alt: "Salon zemininde kesintisiz hatla döşenmiş doğal meşe desenli laminat parke ve uyumlu süpürgelik montajı",
+    src: "/images/gallery/gebze-mese-laminat-parke-montaji.webp",
+    width: 1050,
+    height: 1400,
+    district: "gebze",
+    service: "Laminat Montaj",
+    isRealPhoto: true
   },
   {
     id: 5,
-    title: "Kapı Eşiği ve Geçiş Profili",
-    alt: "Oda ile koridor kot farkını eşitleyen alüminyum geçiş çıtası ve süpürgelik montajı",
-    src: "/images/gallery/g5.webp",
-    district: "maltepe",
-    service: "Süpürgelik & Profil",
-    isRealPhoto: false
+    title: "Modern Salon Zemin Yenileme",
+    alt: "Koyu yeşil duvarlı salonda sıcak ahşap dokulu laminat parke uygulaması ve süpürgelik bitişi",
+    src: "/images/gallery/kadikoy-salon-ahsap-tonlu-parke-yenileme.webp",
+    width: 1050,
+    height: 1400,
+    district: "kadikoy",
+    service: "Zemin Yenileme",
+    isRealPhoto: true
   },
   {
     id: 6,
-    title: "Koridor Parke Döşeme İşçiliği",
-    alt: "Uzun antre zemininde doğrusal eksende döşenmiş ahşap desenli laminat parkeler",
-    src: "/images/gallery/g6.webp",
-    district: "gebze",
+    title: "Antre ve Kapı Geçişi Parke İşçiliği",
+    alt: "Oda ve koridor kapı geçişinde kot farkı bırakmadan döşenen açık gri laminat parke ve kapı pervazı bitişi",
+    src: "/images/gallery/tuzla-antre-koridor-laminat-parke.webp",
+    width: 1050,
+    height: 1400,
+    district: "tuzla",
+    service: "Laminat Parke",
+    isRealPhoto: true
+  },
+  {
+    id: 7,
+    title: "Beyaz Süpürgelik ve Gri Parke Bitişi",
+    alt: "Köşe birleşimleri temiz bitirilmiş beyaz lake süpürgelik ve açık gri laminat parke uygulaması",
+    src: "/images/gallery/atasehir-beyaz-supurgelik-ve-gri-parke.webp",
+    width: 1050,
+    height: 1400,
+    district: "atasehir",
+    service: "Lake Süpürgelik",
+    isRealPhoto: true
+  },
+  {
+    id: 8,
+    title: "Oda İçi Derzli Parke Uygulaması",
+    alt: "Pencere ışığı altında derz hatları belirgin, temiz teslim edilmiş ceviz-meşe tonlu laminat parke zemini",
+    src: "/images/gallery/pendik-oda-derzli-parke-uygulamasi.webp",
+    width: 1050,
+    height: 1400,
+    district: "pendik",
+    service: "Derzli Parke",
+    isRealPhoto: true
+  },
+  {
+    id: 9,
+    title: "Hassas Kilit Sistemi Montaj İşçiliği",
+    alt: "Saha uygulamasında kilitli laminat parke plakalarının lastik çekiç ve takozla hassas birleştirilmesi",
+    src: "/images/gallery/kartal-laminat-parke-montaj-isciligi.webp",
+    width: 1050,
+    height: 1400,
+    district: "kartal",
     service: "Laminat Montaj",
-    isRealPhoto: false
+    isRealPhoto: true
   }
 ];
 
