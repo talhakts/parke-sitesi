@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "Süpürgelik Montajı ve Değişimi - Parke Ustam",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Süpürgelik Montajı ve Değişimi | İstanbul Parke Ustam",
     description: "45 derecelik hassas gönye kesimleriyle kusursuz lake ve MDF süpürgelik montajı hizmeti.",
+    images: ["/images/hero-bg.webp"],
   },
 };
 
@@ -74,10 +83,7 @@ export default function SkirtingInstallationPage() {
         "name": "Süpürgelik Montajı ve Değişimi",
         "serviceType": "Lake Süpürgelik Montajı, MDF Süpürgelik, Gönye Köşe Kesimi",
         "provider": {
-          "@type": "HomeAndConstructionBusiness",
-          "name": "Parke Ustam",
-          "url": "https://www.parkeustam.com",
-          "telephone": "+905355067130"
+          "@id": "https://www.parkeustam.com/#business"
         },
         "areaServed": [
           "İstanbul",

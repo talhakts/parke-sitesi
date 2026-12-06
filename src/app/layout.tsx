@@ -13,14 +13,14 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+  title: "Parke Ustam | İstanbul Laminat Parke Ustası & Ücretsiz Keşif",
   description:
     "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
   alternates: {
     canonical: `${siteConfig.url}/`,
   },
   openGraph: {
-    title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+    title: "Parke Ustam | İstanbul Laminat Parke Ustası & Ücretsiz Keşif",
     description:
       "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
     url: `${siteConfig.url}/`,
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
         url: "/images/hero-bg.webp",
         width: 1200,
         height: 630,
-        alt: "İstanbul Parke Ustası - Laminat Parke Döşeme ve Süpürgelik Montajı",
+        alt: "Parke Ustam - İstanbul Laminat Parke Döşeme ve Süpürgelik Montajı",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "İstanbul Parke Ustası | Laminat Parke Döşeme & Ücretsiz Keşif",
+    title: "Parke Ustam | İstanbul Laminat Parke Ustası & Ücretsiz Keşif",
     description:
       "İstanbul Anadolu ve Avrupa Yakası'nda garantili parke ustası. Laminat parke döşeme (150–250 TL/m²), 45° lake süpürgelik ve tamir için aynı gün ücretsiz keşif.",
     images: ["/images/hero-bg.webp"],

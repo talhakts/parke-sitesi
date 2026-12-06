@@ -77,10 +77,10 @@ export const siteConfig: SiteConfig = {
   email: "info@parkeustam.com",
 
   // Çalışma Saatleri ve Dönüş Süresi
-  workingHours: "Haftanın 7 Günü: 08:00 – 21:00",
+  workingHours: "Haftanın 7 Günü: 09:00 – 20:00",
   openingHoursSchema: {
-    opens: "08:00",
-    closes: "21:00",
+    opens: "09:00",
+    closes: "20:00",
     days: [
       "Monday",
       "Tuesday",
@@ -91,23 +91,23 @@ export const siteConfig: SiteConfig = {
       "Sunday",
     ],
   },
-  responseTime: "Mesai saatleri (08:00 – 21:00) içerisinde en kısa sürede dönüş",
+  responseTime: "Mesai saatleri (09:00 – 20:00) içerisinde en kısa sürede dönüş",
 
   // Hizmet Bölgesi Bilgisi
   serviceAreas: {
-    primary: "Pendik, Kartal, İstanbul (Anadolu & Avrupa Yakası) ve Gebze",
+    primary: "Pendik, Kartal, Maltepe, İstanbul (Anadolu & Avrupa Yakası) ve Gebze",
     description:
-      "Pendik ve Kartal başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Kocaeli (Gebze, Darıca, Çayırova) genelinde yerinde ücretsiz keşif.",
+      "Pendik, Kartal ve Maltepe başta olmak üzere İstanbul Anadolu Yakası, Avrupa Yakası ve Kocaeli (Gebze, Darıca, Çayırova) genelinde yerinde ücretsiz keşif.",
     cities: ["İstanbul", "Kocaeli"],
   },
 
-  // Konum / Adres (Google İşletme Profili video doğrulaması tamamlandığında açık adres & koordinat eklenecektir)
+  // Konum / Adres (Google İşletme Profili doğrulaması ile güncel)
   address: {
-    streetAddress: "", // TODO(GBP onay sonrası doldurulacak)
-    district: "", // TODO(GBP onay sonrası örn. "Pendik")
+    streetAddress: "", // TODO(açık cadde/sokak adresi gerekirse doldurulacak)
+    district: "Pendik",
     city: "İstanbul",
     region: "Anadolu Yakası",
-    postalCode: "", // TODO(GBP onay sonrası doldurulacak)
+    postalCode: "", // TODO(posta kodu gerekirse doldurulacak)
     country: "TR",
     hasPhysicalStore: false,
   },
@@ -121,21 +121,21 @@ export const siteConfig: SiteConfig = {
 
   // Resmi Profil & Sosyal Bağlantılar (Doldurulanlar JSON-LD sameAs içine otomatik eklenir)
   social: {
-    googleBusinessProfile: "", // TODO(GBP onay sonrası Google Haritalar profil linki)
-    googleMapsEmbedUrl: "", // TODO(GBP onay sonrası Google Maps iframe embed URL)
+    googleBusinessProfile: "https://share.google/DZapqr3MrUZLAcokP",
+    googleMapsEmbedUrl: "", // TODO(Google Maps iframe embed URL gerekirse eklenecek)
     instagram: "",
     facebook: "",
     youtube: "",
     armut: "",
   },
 
-  // Doğrulanabilir Sosyal Kanıtlar (GBP onaylanana kadar kapalı kalır)
+  // Doğrulanabilir Sosyal Kanıtlar (Google İşletme Profili verileri)
   claims: {
     googleRating: {
-      enabled: false, // TODO(GBP onay ve ilk yorumlar sonrası true yapılacak)
-      score: null,
-      reviewCount: null,
-      profileUrl: "",
+      enabled: true,
+      score: 5.0,
+      reviewCount: 7,
+      profileUrl: "https://share.google/DZapqr3MrUZLAcokP",
     },
     experienceYears: null,
     warrantyPeriod: "Uygulama ve işçilik güvencesi",

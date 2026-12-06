@@ -10,6 +10,8 @@ export interface GalleryItem {
   title: string;
   alt: string; // Doğal ve görsele özgü açıklama
   src: string;
+  width?: number; // Opsiyonel doğal genişlik (Gallery <Image fill /> ile her oranı destekler)
+  height?: number; // Opsiyonel doğal yükseklik
   district?: string; // İlçe özel eşleşmesi (küçük harf slug)
   service: string;
   isRealPhoto: boolean; // Sahibi gerçek iş fotoğrafı ekleyince true

@@ -30,18 +30,27 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "2026 Laminat Parke Döşeme ve İşçilik Fiyatları - Parke Ustam",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Laminat Parke Döşeme Fiyatları 2026 | m² İşçilik: 150–250 TL",
     description: "2026 İstanbul laminat parke döşeme ve işçilik fiyatları (150–250 TL/m²). Şeffaf maliyet hesaplama aracı ve ücretsiz yerinde keşif.",
+    images: ["/images/hero-bg.webp"],
   },
 };
 
 const pricingFaqs = [
   {
     question: "Verilen fiyatlara malzeme dahil midir?",
-    answer: "Sitemizdeki fiyat hesaplama aracı ve temel fiyat bilgilendirmelerimiz profesyonel 'işçilik' bedellerini kapsar. Müşterilerimiz parkeyi diledikleri yapı market veya markadan kendileri temin edebilir; ya da talep edilirse kaliteli anlaşmalı üreticilerimizden malzeme dahil anahtar teslim teklif sunuyoruz."
+    answer: "Sitemizdeki fiyat hesaplama aracı hem sadece profesyonel 'işçilik' hem de malzeme dahil 'Anahtar Teslim (Malzeme + İşçilik)' paketlerini ayrı ayrı hesaplamanızı sağlar. Müşterilerimiz parkeyi diledikleri yapı market veya markadan kendileri temin ederek sadece işçilik hizmeti alabilir; ya da talep edilirse anlaşmalı üreticilerimizden malzeme dahil anahtar teslim teklif sunuyoruz."
   },
   {
     question: "Net fiyat ne zaman kesinleşir?",

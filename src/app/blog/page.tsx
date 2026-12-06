@@ -10,6 +10,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blog",
   },
+  openGraph: {
+    title: "Parke & Zemin Rehberi Blog | Parke Ustam",
+    description: "Laminat parke döşeme, süpürgelik montajı, zemin bakımı ve parke kabarması gibi konularda usta tavsiyeleri ve teknik rehberler.",
+    url: "https://www.parkeustam.com/blog",
+    siteName: "Parke Ustam",
+    locale: "tr_TR",
+    type: "website",
+    images: [
+      {
+        url: "/images/service-laminate.webp",
+        width: 1200,
+        height: 630,
+        alt: "Parke Ustam Zemin ve Parke Rehberi Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Parke & Zemin Rehberi Blog | Parke Ustam",
+    description: "Laminat parke döşeme, süpürgelik montajı, zemin bakımı ve parke kabarması gibi konularda usta tavsiyeleri ve teknik rehberler.",
+    images: ["/images/service-laminate.webp"],
+  },
 }
 
 export default function BlogIndexPage() {

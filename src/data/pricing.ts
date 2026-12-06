@@ -57,6 +57,7 @@ export const CALCULATOR_DISTRICTS: ReadonlyArray<string> = [
   'Pendik',
   'Kartal',
   'Maltepe',
+  'Gebze',
   'Tuzla',
   'Kadıköy',
   'Ataşehir',
@@ -65,9 +66,30 @@ export const CALCULATOR_DISTRICTS: ReadonlyArray<string> = [
   'Çekmeköy',
   'Sancaktepe',
   'Sultanbeyli',
-  'Gebze / Kocaeli',
+  'Beykoz',
+  'Darıca',
+  'Çayırova',
   'Diğer İstanbul',
+  'Diğer Kocaeli',
 ];
+
+export function resolveCalculatorDistrict(defaultDistrict?: string): string {
+  const trimmed = defaultDistrict?.trim();
+  if (!trimmed) return 'Pendik';
+  const normalized = trimmed.toLocaleLowerCase('tr-TR');
+  const exactMatch = CALCULATOR_DISTRICTS.find(
+    (item) => item.toLocaleLowerCase('tr-TR') === normalized
+  );
+  return exactMatch ?? trimmed;
+}
+
+export function getCalculatorDistrictOptions(defaultDistrict?: string): string[] {
+  const resolved = resolveCalculatorDistrict(defaultDistrict);
+  if (CALCULATOR_DISTRICTS.includes(resolved)) {
+    return [...CALCULATOR_DISTRICTS];
+  }
+  return [resolved, ...CALCULATOR_DISTRICTS];
+}
 
 export interface PricingConfig {
   lastUpdated: string | null;
@@ -177,6 +199,12 @@ export interface EstimateResult {
   unitMin: number;
   unitMax: number;
   approxSkirtingMeters: number;
+  baseMin: number;
+  baseMax: number;
+  skirtingMin: number;
+  skirtingMax: number;
+  removalMin: number;
+  removalMax: number;
 }
 
 /**
@@ -205,14 +233,14 @@ export function calculateEstimate(params: {
       ? parquetOption.turnkeyPerM2
       : parquetOption.laborPerM2;
 
-  let minTotal = params.m2 * rate.min;
-  let maxTotal = params.m2 * rate.max;
+  let baseMin = params.m2 * rate.min;
+  let baseMax = params.m2 * rate.max;
 
   // Eşyalı ev çarpanı
   if (params.evDurumu === 'esyali' && pricingData.multipliers.furnishedHomePercent) {
     const factor = 1 + pricingData.multipliers.furnishedHomePercent / 100;
-    minTotal *= factor;
-    maxTotal *= factor;
+    baseMin *= factor;
+    baseMax *= factor;
   }
 
   // Asansörsüz 3. kat ve üzeri taşıma payı
@@ -222,30 +250,37 @@ export function calculateEstimate(params: {
     pricingData.multipliers.noElevatorPercent
   ) {
     const factor = 1 + pricingData.multipliers.noElevatorPercent / 100;
-    minTotal *= factor;
-    maxTotal *= factor;
+    baseMin *= factor;
+    baseMax *= factor;
   }
 
   // Eski parke sökümü
+  let removalMin = 0;
+  let removalMax = 0;
   if (params.eskiParke && pricingData.labor.removalPerM2.min) {
-    minTotal += params.m2 * pricingData.labor.removalPerM2.min;
-    maxTotal +=
+    removalMin = params.m2 * pricingData.labor.removalPerM2.min;
+    removalMax =
       params.m2 *
       (pricingData.labor.removalPerM2.max ?? pricingData.labor.removalPerM2.min);
   }
 
   // Süpürgelik montajı (sadece işçilik paketinde ayrı kalem; anahtar teslimde yaklaşık tül metre gösterilir)
   const approxSkirtingMeters = Math.round(params.m2 * 0.9);
+  let skirtingMin = 0;
+  let skirtingMax = 0;
   if (
     params.supurgelik &&
     paketTipi === 'iscilik' &&
     pricingData.labor.skirtingPerMeter.min
   ) {
-    minTotal += approxSkirtingMeters * pricingData.labor.skirtingPerMeter.min;
-    maxTotal +=
+    skirtingMin = approxSkirtingMeters * pricingData.labor.skirtingPerMeter.min;
+    skirtingMax =
       approxSkirtingMeters *
       (pricingData.labor.skirtingPerMeter.max ?? pricingData.labor.skirtingPerMeter.min);
   }
+
+  const minTotal = baseMin + removalMin + skirtingMin;
+  const maxTotal = baseMax + removalMax + skirtingMax;
 
   return {
     minTotal: Math.round(minTotal / 50) * 50,
@@ -253,5 +288,11 @@ export function calculateEstimate(params: {
     unitMin: rate.min,
     unitMax: rate.max,
     approxSkirtingMeters,
+    baseMin: Math.round(baseMin / 50) * 50,
+    baseMax: Math.round(baseMax / 50) * 50,
+    skirtingMin: Math.round(skirtingMin / 50) * 50,
+    skirtingMax: Math.round(skirtingMax / 50) * 50,
+    removalMin: Math.round(removalMin / 50) * 50,
+    removalMax: Math.round(removalMax / 50) * 50,
   };
 }

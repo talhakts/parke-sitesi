@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: "Fiyatlarınıza malzeme dahil mi?",
-    answer: "Sitemizdeki fiyat hesaplama aracı ve genel fiyat bilgilendirmeleri sadece profesyonel 'işçilik' bedelini gösterir. Kullanılacak parkenin sınıfı (AC3, AC4, AC5), kalınlığı (8mm, 10mm, 12mm) ve süpürgelik tipine göre malzeme teminini siz yapabilir veya malzeme dahil anahtar teslim teklif alabilirsiniz."
+    answer: "Sitemizdeki fiyat hesaplama aracı hem sadece profesyonel 'işçilik' hem de malzeme dahil 'Anahtar Teslim (Malzeme + İşçilik)' seçeneklerini ayrı ayrı hesaplamanıza imkân tanır. İsterseniz parke ve süpürgelikleri kendiniz temin edip sadece montaj işçiliği alabilir, isterseniz malzeme dahil anahtar teslim teklif isteyebilirsiniz."
   },
   {
     question: "Keşif hizmetiniz ücretli mi?",

@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/service-laminate.webp",
+        width: 1200,
+        height: 630,
+        alt: "Laminat Parke Döşeme Ustası - Parke Ustam",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Laminat Parke Döşeme Ustası | İstanbul Parke Ustam",
     description: "İstanbul genelinde profesyonel laminat parke döşeme, süpürgelik montajı ve zemin çözümleri.",
+    images: ["/images/service-laminate.webp"],
   },
 };
 
@@ -74,10 +83,7 @@ export default function LaminateFlooringPage() {
         "name": "Laminat Parke Döşeme Hizmeti",
         "serviceType": "Laminat Parke Döşeme, Kilitli Zemin Montajı",
         "provider": {
-          "@type": "HomeAndConstructionBusiness",
-          "name": "Parke Ustam",
-          "url": "https://www.parkeustam.com",
-          "telephone": "+905355067130"
+          "@id": "https://www.parkeustam.com/#business"
         },
         "areaServed": [
           "İstanbul",

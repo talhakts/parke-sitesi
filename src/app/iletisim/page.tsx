@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site.config";
 export const metadata: Metadata = {
   title: "İletişim & Ücretsiz Keşif Randevusu | Parke Ustam",
   description:
-    "Pendik, Kartal ve İstanbul genelinde ücretsiz parke keşfi için hemen arayın veya WhatsApp üzerinden ulaşın. Haftanın 7 günü 08:00 – 21:00 hizmet.",
+    "Pendik, Kartal, Maltepe ve İstanbul genelinde ücretsiz parke keşfi için hemen arayın veya WhatsApp üzerinden ulaşın. Haftanın 7 günü 09:00 – 20:00 hizmet.",
   alternates: {
     canonical: "/iletisim",
   },

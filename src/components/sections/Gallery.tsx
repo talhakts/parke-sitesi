@@ -214,11 +214,10 @@ export function Gallery({ districtName, districtSlug }: GalleryProps) {
                   <Image
                     src={project.src}
                     alt={project.alt}
-                    width={project.src.includes('g1.') ? 1530 : 2040}
-                    height={project.src.includes('g1.') ? 2040 : 1144}
+                    fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10 pointer-events-none" />
@@ -300,11 +299,10 @@ export function Gallery({ districtName, districtSlug }: GalleryProps) {
               <Image
                 src={activeProject.src}
                 alt={activeProject.alt}
-                width={activeProject.src.includes('g1.') ? 1530 : 2040}
-                height={activeProject.src.includes('g1.') ? 2040 : 1144}
+                fill
                 loading="lazy"
                 sizes="(max-width: 1024px) 95vw, 1024px"
-                className="w-full h-full object-contain"
+                className="object-contain"
               />
 
               {filteredProjects.length > 1 && (

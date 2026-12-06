@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "Parke Tamiri ve Onarımı - Parke Ustam",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Parke Tamiri ve Onarımı | İstanbul Parke Ustam",
     description: "Kabaran ve hasar gören parkelerinizi komple yenilemeden tasarruflu lokal tamir çözümleri.",
+    images: ["/images/hero-bg.webp"],
   },
 };
 
@@ -74,10 +83,7 @@ export default function ParquetRepairPage() {
         "name": "Parke Tamiri ve Bakımı Hizmeti",
         "serviceType": "Laminat Parke Tamiri, Kabarma Düzeltme, Su Hasarı Onarımı",
         "provider": {
-          "@type": "HomeAndConstructionBusiness",
-          "name": "Parke Ustam",
-          "url": "https://www.parkeustam.com",
-          "telephone": "+905355067130"
+          "@id": "https://www.parkeustam.com/#business"
         },
         "areaServed": [
           "İstanbul",

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { Phone, Mail, MapPin, Send, CheckCircle2, ArrowRight, MessageSquare, User, MapPinned, Loader2, Clock } from 'lucide-react'
+import { Phone, Mail, MapPin, MessageCircle, CheckCircle2, ArrowRight, MessageSquare, User, MapPinned, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Reveal } from '@/components/ui/Reveal'
@@ -36,9 +36,19 @@ export function Contact({ initialDistrict = "", defaultDistrict = "" }: ContactP
     honeypot: '' // Spam koruma honeypot alanı
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const buildWhatsAppUrl = () => {
+    const text = encodeURIComponent(
+      `Merhaba Parke Ustam, web sitenizden ücretsiz keşif ve fiyat teklifi almak istiyorum.\n\n` +
+      `• İsim: ${formData.name.trim() || 'Belirtilmedi'}\n` +
+      `• Telefon: ${formData.phone.trim() || 'Belirtilmedi'}\n` +
+      `• İlçe: ${formData.district.trim() || resolvedDistrict || 'Belirtilmedi'}\n` +
+      `• Alan / Talep: ${formData.message.trim() || 'Belirtilmedi'}`
+    );
+    return `https://wa.me/${siteConfig.whatsappRaw}?text=${text}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,19 +69,14 @@ export function Contact({ initialDistrict = "", defaultDistrict = "" }: ContactP
       return;
     }
 
-    setIsSubmitting(true);
-
-    // Simüle edilmiş güvenli form gönderimi
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      trackFormSubmission(formData.district || resolvedDistrict);
-    }, 600);
+    const whatsappUrl = buildWhatsAppUrl();
+    trackFormSubmission(formData.district.trim() || resolvedDistrict);
+    trackWhatsAppClick('contact_form_submit');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setIsSubmitted(true);
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `Merhaba Parke Ustam, web sitenizden keşif ve fiyat teklifi almak istiyorum.\n\nİsim: ${formData.name || 'Belirtilmedi'}\nTelefon: ${formData.phone || 'Belirtilmedi'}\nİlçe: ${formData.district || resolvedDistrict || 'Belirtilmedi'}\nMesaj / Alan: ${formData.message || 'Belirtilmedi'}`
-  );
+  const whatsappUrl = buildWhatsAppUrl();
 
   return (
     <section id="iletisim" className="py-20 lg:py-24 bg-muted/30 border-t border-border/60">
@@ -301,64 +306,68 @@ export function Contact({ initialDistrict = "", defaultDistrict = "" }: ContactP
                   <Button
                     type="submit"
                     size="lg"
-                    disabled={isSubmitting}
-                    className="w-full min-h-[48px] h-12 sm:h-13 rounded-full text-base font-semibold gap-2 shadow-md transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] h-12 sm:h-13 rounded-full text-base font-semibold gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md transition-colors cursor-pointer"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                        <span>Gönderiliyor...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5" />
-                        <span>Ücretsiz Keşif ve Fiyat Teklifi Al</span>
-                      </>
-                    )}
+                    <MessageCircle className="w-5 h-5 fill-white" />
+                    <span>WhatsApp ile Keşif Talebi Gönder</span>
                   </Button>
 
                   <div className="text-center pt-1">
                     <a
-                      href={`https://wa.me/${siteConfig.whatsappRaw}?text=${whatsappMessage}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick('contact_form_fallback')}
+                      href={`tel:${siteConfig.phoneRaw}`}
+                      onClick={() => trackPhoneCall('contact_form_fallback')}
                       className="min-h-[44px] text-xs sm:text-sm text-foreground/70 hover:text-primary transition-colors inline-flex items-center justify-center gap-1.5 px-2"
                     >
-                      <span>Veya doğrudan WhatsApp üzerinden hızlı teklif isteyin</span>
+                      <span>Veya doğrudan arayın: {siteConfig.phone}</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
                 </form>
               ) : (
                 <div className="text-center py-8 space-y-6 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
-                    <CheckCircle2 className="w-9 h-9 text-primary" />
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 flex items-center justify-center">
+                    <CheckCircle2 className="w-9 h-9" />
                   </div>
 
                   <div className="space-y-2">
                     <h3 className="text-2xl font-bold tracking-tight text-foreground">
-                      Talebiniz Başarıyla Alındı!
+                      WhatsApp Keşif Mesajınız Hazır!
                     </h3>
                     <p className="text-foreground/75 text-sm sm:text-base max-w-sm mx-auto leading-relaxed">
-                      Teşekkür ederiz Sayın <strong className="text-foreground">{formData.name}</strong>. Talebiniz ustamıza iletildi; en kısa sürede telefonla aranarak keşif randevunuz netleştirilecektir.
+                      Teşekkür ederiz Sayın <strong className="text-foreground">{formData.name}</strong>. Bilgilerinizle hazırlanan mesaj WhatsApp&apos;ta açıldı. Açılır pencere engellendiyse aşağıdaki butonla tek tıkla gönderebilir veya doğrudan arayabilirsiniz.
                     </p>
                   </div>
 
                   <div className="pt-2 space-y-3">
                     <Button
                       size="lg"
-                      className="w-full min-h-[48px] h-12 rounded-full gap-2 shadow-md"
+                      className="w-full min-h-[48px] h-12 rounded-full gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md"
                       asChild
                     >
                       <a
-                        href={`https://wa.me/${siteConfig.whatsappRaw}?text=${whatsappMessage}`}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => trackWhatsAppClick('success_screen')}
+                        onClick={() => trackWhatsAppClick('contact_success_fallback')}
                       >
-                        <span>WhatsApp&apos;tan Anında Onay Al</span>
+                        <MessageCircle className="w-4 h-4 fill-white" />
+                        <span>WhatsApp&apos;ta Mesajı Gönder</span>
                         <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </Button>
+
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="w-full min-h-[48px] h-12 rounded-full gap-2 border-border/90 text-foreground hover:border-primary/50 hover:text-primary"
+                      asChild
+                    >
+                      <a
+                        href={`tel:${siteConfig.phoneRaw}`}
+                        onClick={() => trackPhoneCall('contact_success_fallback')}
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Doğrudan Ara: {siteConfig.phone}</span>
                       </a>
                     </Button>
 
@@ -367,11 +376,10 @@ export function Contact({ initialDistrict = "", defaultDistrict = "" }: ContactP
                       variant="ghost"
                       onClick={() => {
                         setIsSubmitted(false);
-                        setFormData({ name: '', phone: '', district: resolvedDistrict, message: '', kvkkConsent: false, honeypot: '' });
                       }}
                       className="min-h-[44px] text-xs sm:text-sm text-foreground/65 hover:text-foreground cursor-pointer"
                     >
-                      Yeni Talep Gönder
+                      Bilgileri Düzenle
                     </Button>
                   </div>
                 </div>

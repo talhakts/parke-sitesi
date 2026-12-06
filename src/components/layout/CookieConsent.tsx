@@ -11,13 +11,13 @@ export function CookieConsent() {
   useEffect(() => {
     try {
       const consent = localStorage.getItem('parke_cookie_consent')
-      if (!consent) {
-        // İlk girişte ufak bir gecikmeyle göster
+      const dismissed = sessionStorage.getItem('parke_cookie_dismissed')
+      if (!consent && !dismissed) {
         const timer = setTimeout(() => setIsVisible(true), 1200)
         return () => clearTimeout(timer)
       }
     } catch {
-      // LocalStorage erişim kısıtlıysa sessizce geç
+      // Depolama erişimi kısıtlıysa sessizce geç
     }
   }, [])
 
@@ -30,50 +30,47 @@ export function CookieConsent() {
     setIsVisible(false)
   }
 
+  const dismissBanner = () => {
+    try {
+      sessionStorage.setItem('parke_cookie_dismissed', '1')
+    } catch {
+      // ignore
+    }
+    setIsVisible(false)
+  }
+
   if (!isVisible) return null
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
-      <div className="p-4 rounded-2xl bg-card text-card-foreground border border-border shadow-2xl space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2 text-primary font-semibold text-sm">
-            <Cookie className="w-5 h-5 shrink-0" />
-            <span>Çerez ve Gizlilik Tercihleri</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsVisible(false)}
-            className="text-foreground/50 hover:text-foreground hover:bg-secondary/80 p-1.5 rounded-lg transition-colors"
-            aria-label="Kapat"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <p className="text-xs text-foreground/75 leading-relaxed">
-          Sitemizde deneyiminizi geliştirmek ve ziyaretçi istatistiklerini analiz edebilmek için çerezler kullanılmaktadır. Detaylı bilgi için{' '}
-          <Link href="/gizlilik-politikasi" className="text-primary underline underline-offset-2 hover:text-primary/80">
-            Gizlilik ve Çerez Politikamızı
-          </Link>{' '}
-          inceleyebilirsiniz.
+    <div
+      role="region"
+      aria-label="Çerez bildirimi"
+      className="fixed bottom-[76px] md:bottom-4 left-3 right-3 md:left-auto md:right-4 md:max-w-sm z-40 animate-in fade-in slide-in-from-bottom-3 duration-300"
+    >
+      <div className="px-3.5 py-2.5 rounded-xl bg-card/95 backdrop-blur-md text-card-foreground border border-border/90 shadow-lg flex items-center gap-2.5">
+        <Cookie className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+        <p className="text-[11px] sm:text-xs text-foreground/80 leading-snug flex-1 min-w-0">
+          Deneyiminiz için çerez kullanıyoruz.{' '}
+          <Link href="/gizlilik-politikasi" className="text-primary underline underline-offset-2 hover:text-primary/80 whitespace-nowrap">
+            Detaylar
+          </Link>
         </p>
-
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex items-center gap-1 shrink-0">
           <Button
             size="sm"
             onClick={acceptCookies}
-            className="flex-1 h-10 rounded-xl text-xs font-semibold"
+            className="h-8 px-3 rounded-lg text-xs font-semibold cursor-pointer"
           >
-            Kabul Ediyorum
+            Kabul Et
           </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setIsVisible(false)}
-            className="h-10 rounded-xl text-xs"
+          <button
+            type="button"
+            onClick={dismissBanner}
+            className="text-foreground/50 hover:text-foreground hover:bg-secondary/80 p-1.5 rounded-lg transition-colors cursor-pointer"
+            aria-label="Çerez bildirimini kapat"
           >
-            Kapat
-          </Button>
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </div>

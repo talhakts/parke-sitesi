@@ -31,11 +31,12 @@ import { cn } from '@/lib/utils'
 import { siteConfig } from '@/config/site.config'
 import { trackCalculatorUsage, trackPhoneCall, trackWhatsAppClick } from '@/lib/analytics'
 import {
-  CALCULATOR_DISTRICTS,
   PARQUET_OPTIONS,
   calculateEstimate,
+  getCalculatorDistrictOptions,
   getParquetOption,
   hasPricingData,
+  resolveCalculatorDistrict,
   type EstimateResult,
   type PackageType,
   type ParquetType,
@@ -60,10 +61,11 @@ interface PriceCalculatorProps {
 }
 
 export function PriceCalculator({ defaultDistrict }: PriceCalculatorProps = {}) {
-  const initialDistrict =
-    defaultDistrict && CALCULATOR_DISTRICTS.includes(defaultDistrict)
-      ? defaultDistrict
-      : "Pendik";
+  const initialDistrict = resolveCalculatorDistrict(defaultDistrict);
+  const districtOptions = useMemo(
+    () => getCalculatorDistrictOptions(defaultDistrict),
+    [defaultDistrict]
+  );
 
   const [estimateResult, setEstimateResult] = useState<EstimateResult | null>(() =>
     calculateEstimate({
@@ -195,7 +197,16 @@ export function PriceCalculator({ defaultDistrict }: PriceCalculatorProps = {}) 
                       </span>
                       <span className="text-xl text-primary font-bold">TL</span>
                     </div>
-                    <p className="text-xs text-foreground/65 mt-3 leading-relaxed">
+                    <p className="text-xs font-medium text-foreground/80 mt-2.5 leading-relaxed bg-muted/50 rounded-lg px-3 py-2 border border-border/60">
+                      {currentValues.m2} m² {currentValues.paketTipi === 'anahtar_teslim' ? 'anahtar teslim' : 'döşeme'} ({displayedEstimate.baseMin.toLocaleString('tr-TR')}–{displayedEstimate.baseMax.toLocaleString('tr-TR')} TL)
+                      {displayedEstimate.skirtingMin > 0 && (
+                        <> + ~{displayedEstimate.approxSkirtingMeters} mtül süpürgelik ({displayedEstimate.skirtingMin.toLocaleString('tr-TR')}–{displayedEstimate.skirtingMax.toLocaleString('tr-TR')} TL)</>
+                      )}
+                      {displayedEstimate.removalMin > 0 && (
+                        <> + söküm ({displayedEstimate.removalMin.toLocaleString('tr-TR')}–{displayedEstimate.removalMax.toLocaleString('tr-TR')} TL)</>
+                      )}
+                    </p>
+                    <p className="text-xs text-foreground/65 mt-2.5 leading-relaxed">
                       * 2026 şeffaf tahmini fiyat aralığıdır. Kesin fiyat, yerinde ücretsiz lazer keşif ve şap/nem ölçümü sonrası yazılı olarak netleşir.
                     </p>
                   </>
@@ -238,7 +249,7 @@ export function PriceCalculator({ defaultDistrict }: PriceCalculatorProps = {}) 
 
                 <div className="flex flex-col gap-3 mt-6">
                   <Button
-                    className="w-full gap-2 rounded-xl h-12 font-semibold bg-[#25D366] hover:bg-[#20ba59] text-white shadow-sm transition-colors"
+                    className="w-full min-w-0 gap-2 rounded-xl min-h-[48px] h-auto py-3 px-4 font-semibold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm transition-colors whitespace-normal text-center"
                     asChild
                     onClick={handleWhatsAppOfferClick}
                   >
@@ -247,18 +258,19 @@ export function PriceCalculator({ defaultDistrict }: PriceCalculatorProps = {}) 
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <MessageCircle className="w-4 h-4 fill-white" />
-                      <span>Tek Tıkla WhatsApp Teklif Gönder</span>
+                      <MessageCircle className="w-4 h-4 fill-white shrink-0" />
+                      <span>WhatsApp&apos;tan Teklif İste</span>
                     </a>
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full gap-2 rounded-xl h-11 font-semibold border-border/90 text-foreground hover:border-primary/50 hover:text-primary transition-colors"
+                    className="w-full min-w-0 gap-2 rounded-xl min-h-[44px] h-auto py-2.5 px-4 font-semibold border-border/90 text-foreground hover:border-primary/50 hover:text-primary transition-colors whitespace-normal text-center"
                     asChild
                     onClick={() => trackPhoneCall('calculator_result')}
                   >
                     <a href={`tel:${siteConfig.phoneRaw}`}>
-                      <Phone className="w-4 h-4" /> Ustayı Ara: {siteConfig.phoneFormatted}
+                      <Phone className="w-4 h-4 shrink-0" />
+                      <span>Ustayı Ara: {siteConfig.phoneFormatted}</span>
                     </a>
                   </Button>
                 </div>
@@ -444,7 +456,7 @@ export function PriceCalculator({ defaultDistrict }: PriceCalculatorProps = {}) 
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                {CALCULATOR_DISTRICTS.map((district) => (
+                                {districtOptions.map((district) => (
                                   <SelectItem key={district} value={district}>
                                     {district}
                                   </SelectItem>

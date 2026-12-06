@@ -44,11 +44,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: siteConfig.name,
       locale: "tr_TR",
       type: "article",
+      images: [
+        {
+          url: "/images/service-laminate.webp",
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.metaTitle,
       description: post.metaDescription,
+      images: ["/images/service-laminate.webp"],
     },
   };
 }

@@ -29,6 +29,20 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "Masif Parke Döşeme ve Sistre Cila - Parke Ustam",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Masif Parke Döşeme ve Sistre Cila | Parke Ustam",
+    description: "Doğal ahşap masif parke montajı ve profesyonel tozsuz sistre cila hizmeti.",
+    images: ["/images/hero-bg.webp"],
   },
 };
 

@@ -174,7 +174,7 @@ export default async function DistrictPage({ params }: Props) {
       <TrustBadges />
       <Services />
       <DistrictContent district={info} />
-      <PriceCalculator />
+      <PriceCalculator defaultDistrict={district.name} />
       <WhyUs />
       <Gallery districtName={district.name} districtSlug={district.slug} />
       <Testimonials districtName={district.name} />

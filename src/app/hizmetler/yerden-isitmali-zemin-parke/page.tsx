@@ -29,6 +29,20 @@ export const metadata: Metadata = {
     siteName: "Parke Ustam",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1200,
+        height: 630,
+        alt: "Yerden Isıtmalı Zemin Parke Döşeme - Parke Ustam",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yerden Isıtmalı Zemin Parke Döşeme | Parke Ustam",
+    description: "Yerden ısıtma sistemlerine özel termal iletken şilte ve profesyonel parke montajı.",
+    images: ["/images/hero-bg.webp"],
   },
 };
 
